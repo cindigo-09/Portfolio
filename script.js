@@ -83,14 +83,14 @@ const PROJECTS = [
         <rect x="8" y="8" width="284" height="159" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <circle cx="96" cy="90" r="48" stroke="currentColor" stroke-opacity="0.14" stroke-width="8"/>
         <path d="M58 119 A48 48 0 1 1 134 119" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>
-        <text x="96" y="86" text-anchor="middle" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">34.2°C</text>
-        <text x="96" y="105" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">NORMAL RANGE</text>
+        <text x="96" y="86" text-anchor="middle" fill="currentColor" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="22" font-weight="700">34.2°C</text>
+        <text x="96" y="105" text-anchor="middle" fill="var(--accent)" font-family="Inter, Open Sans, sans-serif" font-size="9" font-weight="600">NORMAL RANGE</text>
         <rect x="166" y="34" width="110" height="28" rx="7" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.35"/>
-        <text x="178" y="51" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">PROBE: DS18B20</text>
+        <text x="178" y="51" fill="var(--accent)" font-family="Inter, Open Sans, sans-serif" font-size="9">PROBE: DS18B20</text>
         <rect x="166" y="72" width="110" height="28" rx="7" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.14"/>
-        <text x="178" y="89" fill="currentColor" fill-opacity="0.8" font-family="JetBrains Mono, monospace" font-size="9">A2DP: VOICE OK</text>
+        <text x="178" y="89" fill="currentColor" fill-opacity="0.8" font-family="Inter, Open Sans, sans-serif" font-size="9">A2DP: VOICE OK</text>
         <rect x="166" y="110" width="110" height="28" rx="7" fill="var(--amber)" fill-opacity="0.12" stroke="var(--amber)" stroke-opacity="0.35"/>
-        <text x="178" y="127" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="9">HOT LIMIT: 40°C</text>
+        <text x="178" y="127" fill="var(--amber)" font-family="Inter, Open Sans, sans-serif" font-size="9">HOT LIMIT: 40°C</text>
       </svg>
     `
   },
@@ -134,12 +134,12 @@ const PROJECTS = [
         <rect x="42" y="34" width="58" height="96" rx="12" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
         <rect x="48" y="70" width="46" height="54" rx="7" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-opacity="0.7"/>
         <rect x="61" y="22" width="20" height="12" rx="3" fill="currentColor" fill-opacity="0.35"/>
-        <text x="122" y="54" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">68%</text>
-        <text x="184" y="54" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">340 g</text>
+        <text x="122" y="54" fill="currentColor" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="24" font-weight="700">68%</text>
+        <text x="184" y="54" fill="var(--accent)" font-family="Inter, Open Sans, sans-serif" font-size="11">340 g</text>
         <rect x="122" y="68" width="146" height="8" rx="4" fill="currentColor" fill-opacity="0.1"/>
         <rect x="122" y="68" width="99" height="8" rx="4" fill="var(--accent)"/>
-        <text x="122" y="98" fill="currentColor" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9">SCALE: HX711 LIVE</text>
-        <text x="122" y="116" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="9">SYNC: 300ms CLOUD PUSH</text>
+        <text x="122" y="98" fill="currentColor" fill-opacity="0.75" font-family="Inter, Open Sans, sans-serif" font-size="9">SCALE: HX711 LIVE</text>
+        <text x="122" y="116" fill="currentColor" fill-opacity="0.55" font-family="Inter, Open Sans, sans-serif" font-size="9">SYNC: 300ms CLOUD PUSH</text>
       </svg>
     `
   },
@@ -182,7 +182,7 @@ const PROJECTS = [
       <svg viewBox="0 0 300 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <rect x="28" y="30" width="244" height="30" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16"/>
-        <text x="42" y="49" fill="currentColor" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9.5">"late-night rain, calm focus..."</text>
+        <text x="42" y="49" fill="currentColor" fill-opacity="0.75" font-family="Inter, Open Sans, sans-serif" font-size="9.5">"late-night rain, calm focus..."</text>
         <g fill="var(--sky)">
           <rect x="40" y="96" width="8" height="28" rx="4" fill-opacity="0.45"/>
           <rect x="56" y="82" width="8" height="42" rx="4" fill-opacity="0.75"/>
@@ -191,8 +191,8 @@ const PROJECTS = [
           <rect x="104" y="78" width="8" height="46" rx="4" fill-opacity="0.9"/>
           <rect x="120" y="92" width="8" height="32" rx="4" fill-opacity="0.5"/>
         </g>
-        <text x="150" y="93" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">Mood Match Ready</text>
-        <text x="150" y="111" fill="var(--sky)" font-family="JetBrains Mono, monospace" font-size="9">OPENROUTER + JAMENDO</text>
+        <text x="150" y="93" fill="currentColor" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="600">Mood Match Ready</text>
+        <text x="150" y="111" fill="var(--sky)" font-family="Inter, Open Sans, sans-serif" font-size="9">OPENROUTER + JAMENDO</text>
       </svg>
     `
   },
@@ -236,15 +236,15 @@ const PROJECTS = [
       <svg viewBox="0 0 300 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <rect x="26" y="34" width="66" height="40" rx="8" fill="var(--sky)" fill-opacity="0.14" stroke="var(--sky)" stroke-opacity="0.45"/>
-        <text x="59" y="57" text-anchor="middle" fill="var(--sky)" font-family="JetBrains Mono, monospace" font-size="9">ESP32</text>
+        <text x="59" y="57" text-anchor="middle" fill="var(--sky)" font-family="Inter, Open Sans, sans-serif" font-size="9">ESP32</text>
         <path d="M92 54 H116" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8"/>
         <rect x="116" y="34" width="70" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22"/>
-        <text x="151" y="57" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9">API + AI</text>
+        <text x="151" y="57" text-anchor="middle" fill="currentColor" font-family="Inter, Open Sans, sans-serif" font-size="9">API + AI</text>
         <path d="M186 54 H210" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8"/>
         <rect x="210" y="34" width="64" height="40" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.45"/>
-        <text x="242" y="57" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">FLUTTER</text>
+        <text x="242" y="57" text-anchor="middle" fill="var(--accent)" font-family="Inter, Open Sans, sans-serif" font-size="9">FLUTTER</text>
         <rect x="26" y="94" width="248" height="38" rx="9" fill="var(--accent)" fill-opacity="0.1" stroke="var(--accent)" stroke-opacity="0.34"/>
-        <text x="42" y="117" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">QA SUITE: 115 TEST CASES VERIFIED</text>
+        <text x="42" y="117" fill="var(--accent)" font-family="Inter, Open Sans, sans-serif" font-size="10" font-weight="600">QA SUITE: 115 TEST CASES VERIFIED</text>
       </svg>
     `
   },
@@ -287,17 +287,17 @@ const PROJECTS = [
       <svg viewBox="0 0 300 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <rect x="26" y="28" width="116" height="44" rx="9" fill="var(--amber)" fill-opacity="0.14" stroke="var(--amber)" stroke-opacity="0.4"/>
-        <text x="38" y="46" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="8.5">ROOM CODE</text>
-        <text x="38" y="63" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">482 910</text>
+        <text x="38" y="46" fill="var(--amber)" font-family="Inter, Open Sans, sans-serif" font-size="8.5">ROOM CODE</text>
+        <text x="38" y="63" fill="currentColor" font-family="Inter, Open Sans, sans-serif" font-size="14" font-weight="600">482 910</text>
         <rect x="154" y="28" width="120" height="44" rx="9" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.16"/>
-        <text x="166" y="46" fill="currentColor" fill-opacity="0.65" font-family="JetBrains Mono, monospace" font-size="8.5">AI PARSER</text>
-        <text x="166" y="62" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">PDF → 10 MCQs</text>
+        <text x="166" y="46" fill="currentColor" fill-opacity="0.65" font-family="Inter, Open Sans, sans-serif" font-size="8.5">AI PARSER</text>
+        <text x="166" y="62" fill="var(--accent)" font-family="Inter, Open Sans, sans-serif" font-size="10">PDF → 10 MCQs</text>
         <rect x="26" y="86" width="76" height="44" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.15"/>
-        <text x="64" y="112" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9">CRAM</text>
+        <text x="64" y="112" text-anchor="middle" fill="currentColor" font-family="Inter, Open Sans, sans-serif" font-size="9">CRAM</text>
         <rect x="112" y="86" width="76" height="44" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.15"/>
-        <text x="150" y="112" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9">PARTY</text>
+        <text x="150" y="112" text-anchor="middle" fill="currentColor" font-family="Inter, Open Sans, sans-serif" font-size="9">PARTY</text>
         <rect x="198" y="86" width="76" height="44" rx="8" fill="var(--amber)" fill-opacity="0.14" stroke="var(--amber)" stroke-opacity="0.4"/>
-        <text x="236" y="112" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="9">2v2 TEAM</text>
+        <text x="236" y="112" text-anchor="middle" fill="var(--amber)" font-family="Inter, Open Sans, sans-serif" font-size="9">2v2 TEAM</text>
       </svg>
     `
   }
@@ -414,6 +414,27 @@ function openMediaDb() {
   });
 }
 
+function mergeMediaWithConfig(savedRecord) {
+  const staticConfig = normalizeMediaState(window.PORTFOLIO_MEDIA);
+  const saved = normalizeMediaState(savedRecord);
+  const merged = createEmptyMedia();
+
+  merged.profile.avatar = staticConfig.profile.avatar || saved.profile.avatar;
+  merged.profile.avatarName = staticConfig.profile.avatar
+    ? staticConfig.profile.avatarName
+    : saved.profile.avatarName;
+  merged.profile.gallery = staticConfig.profile.gallery.length
+    ? staticConfig.profile.gallery
+    : saved.profile.gallery;
+
+  for (const project of PROJECTS) {
+    merged.projects[project.id] = staticConfig.projects[project.id].length
+      ? staticConfig.projects[project.id]
+      : saved.projects[project.id];
+  }
+  return merged;
+}
+
 async function loadSavedMedia() {
   try {
     const db = await openMediaDb();
@@ -424,12 +445,12 @@ async function loadSavedMedia() {
       req.onerror = () => reject(req.error);
     });
     if (record) {
-      mediaState = normalizeMediaState(record);
+      mediaState = mergeMediaWithConfig(record);
     }
   } catch {
     try {
       const fallback = localStorage.getItem(MEDIA_RECORD_KEY);
-      if (fallback) mediaState = normalizeMediaState(JSON.parse(fallback));
+      if (fallback) mediaState = mergeMediaWithConfig(JSON.parse(fallback));
     } catch {
       /* ignore storage restrictions */
     }
