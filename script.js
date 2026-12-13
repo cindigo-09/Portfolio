@@ -46,26 +46,26 @@ const PROJECTS = [
     id: 'safedegrees',
     num: '01',
     title: 'SafeDegrees',
-    tagline: 'Real-time ESP32 water temperature monitoring & accessibility alarm ecosystem.',
-    category: 'IOT · MOBILE · CLOUD',
+    tagline: 'Real-time ESP32 water temperature monitor and voice alarm for users with dysesthesia.',
+    category: 'IoT, mobile, and cloud',
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'iot'],
-    codeLabel: 'ESP32 + Flutter',
+    codeLabel: 'ESP32 and Flutter',
     repoUrl: 'https://github.com/cindigo-09/SafeDegrees-ESP32_Project',
     liveUrl: 'https://safedegrees.onrender.com/',
     liveLabel: 'Live website',
     summary:
-      'Monitors water temperature in real time using a waterproof DS18B20 probe and an ESP32 microcontroller, alerting users through a Flutter mobile app, cloud dashboard, and paired Bluetooth A2DP speaker when water gets too hot or cold.',
+      'SafeDegrees reads water temperature in real time with a waterproof DS18B20 probe and an ESP32 microcontroller. It alerts the user through a Flutter mobile app, a cloud dashboard, and a Bluetooth A2DP speaker when water is too hot or too cold.',
     highlights: [
-      'Built for users with dysesthesia, pairing spoken Bluetooth alerts ("It’s hot!" / "It’s cold!") with clear visual dials and mobile notifications.',
-      'Auto-discovers the ESP32 on local Wi-Fi via mDNS and UDP broadcast, then switches to the Render + Supabase cloud dashboard when on mobile data.',
-      'Includes an Android home-screen widget, PDF event history export, demo/test mode, and automated signed APK builds through GitHub Actions.'
+      'It plays spoken Bluetooth alerts saying "It\'s hot!" or "It\'s cold!" alongside a visual dial and mobile alerts for users with dysesthesia.',
+      'The Flutter app discovers the ESP32 on local Wi-Fi through mDNS and UDP broadcast. It switches to the Render and Supabase cloud dashboard when the phone uses mobile data.',
+      'The release includes an Android home-screen widget, PDF event history export, a demo mode, and automated signed APK builds in GitHub Actions.'
     ],
     architecture:
-      'Waterproof DS18B20 Probe → ESP32-WROOM-32 Firmware (Captive Wi-Fi Portal, HTTP API, Bluetooth A2DP Voice) → Flutter Mobile Client (Android/iOS) + Node.js & Supabase Cloud Dashboard deployed on Render.',
+      'The waterproof DS18B20 probe sends temperature readings to the ESP32 firmware, which runs a captive Wi-Fi portal, HTTP API, and Bluetooth A2DP audio output. The Flutter mobile app and a Node.js and Supabase dashboard on Render display live data and alert history.',
     roleDetails:
-      'Worked as Programmer across the ESP32 firmware, Flutter mobile UI & local/cloud telemetry sync, Node.js ingestion pipeline, PDF export, and GitHub Actions APK release automation.',
+      'I programmed the ESP32 firmware, the Flutter mobile app, local and cloud telemetry sync, the Node.js ingestion service, PDF export, and GitHub Actions APK release builds.',
     stack: [
       'Flutter',
       'Dart',
@@ -98,26 +98,26 @@ const PROJECTS = [
     id: 'restocksense',
     num: '02',
     title: 'RestockSense',
-    tagline: 'ESP32 + HX711 load-cell monitor for real-time facility handsoap & supply tracking.',
-    category: 'IOT · WEB SERVICE',
+    tagline: 'ESP32 and HX711 load-cell monitor that tracks facility soap dispenser levels.',
+    category: 'IoT and web service',
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'iot'],
-    codeLabel: 'ESP32 + HX711',
+    codeLabel: 'ESP32 and HX711',
     repoUrl: 'https://github.com/cindigo-09/RestockSense-ESP32_Project',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'Monitors facility handsoap and dispenser supply levels in real time using an ESP32 DevKit paired with an HX711 load cell scale, streaming smoothed gram and fill-percentage readings to a clean web dashboard so maintenance teams know when to refill.',
+      'RestockSense weighs handsoap dispensers with an ESP32 DevKit and an HX711 load cell. It sends smoothed gram and fill-percentage readings to a web dashboard so staff know when to refill.',
     highlights: [
-      'Zero-config captive-portal Wi-Fi setup (RestockSense AP and restocksense.local) plus physical BOOT-button Wi-Fi reset.',
-      'Tuned weight smoothing filters out sensor noise while snapping immediately to real dispense changes.',
-      'Lightweight Node.js web service paired with a custom animated SVG dispenser dashboard ready for Render.'
+      'The firmware hosts a captive Wi-Fi portal at restocksense.local for setup and resets Wi-Fi credentials with the physical BOOT button.',
+      'Weight smoothing filters out sensor noise while registering real dispense drops right away.',
+      'A Node.js web service on Render renders an SVG dispenser gauge updated every 300 milliseconds.'
     ],
     architecture:
-      'HX711 24-bit Load Cell ADC → ESP32 Firmware (Captive Wi-Fi Portal, mDNS, 300 ms Cloud Push) → Node.js HTTP Service & Live Browser Dashboard.',
+      'The HX711 24-bit amplifier reads the 5kg load cell and passes raw values to the ESP32 firmware. The ESP32 handles captive Wi-Fi setup, mDNS discovery, and 300 millisecond HTTP pushes to a Node.js web dashboard.',
     roleDetails:
-      'Programmed the ESP32 + HX711 firmware, Wi-Fi provisioning portal, Node.js telemetry server, and interactive frontend dashboard.',
+      'I programmed the ESP32 and HX711 firmware, the Wi-Fi provisioning portal, the Node.js telemetry server, and the browser dashboard.',
     stack: [
       'ESP32',
       'C++ / Arduino',
@@ -147,26 +147,26 @@ const PROJECTS = [
     id: 'musika-ai',
     num: '03',
     title: 'Musika.AI',
-    tagline: 'Mood-driven AI web music player solving curation fatigue through NLP.',
-    category: 'AI · FULL-STACK WEB',
+    tagline: 'Web music player that matches mood prompts to playable tracks with AI.',
+    category: 'AI and full-stack web',
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'ai-web'],
-    codeLabel: 'React + OpenRouter',
+    codeLabel: 'React and OpenRouter',
     repoUrl: 'https://github.com/cindigo-09/musika.ai',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'Web music player that reduces curation fatigue by matching natural-language mood prompts to playable tracks using OpenRouter AI and the Jamendo streaming API.',
+      'Musika.AI is a web music player that matches natural-language mood prompts to playable tracks. It uses OpenRouter AI to parse the prompt and the Jamendo API to stream music.',
     highlights: [
-      'Integrates OpenRouter AI for natural-language mood interpretation and Jamendo API for playable music discovery.',
-      'Full-stack React 19 + Vite frontend connected to a Node.js / Express 5 backend and Supabase persistence.',
-      'Features interactive listening analytics via Chart.js plus PDF and CSV export workflows.'
+      'OpenRouter AI parses user mood prompts and queries the Jamendo API for playable tracks.',
+      'The app pairs a React 19 and Vite frontend with an Express 5 backend and Supabase storage.',
+      'It includes listening analytics charts built with Chart.js and exports playlists to PDF and CSV.'
     ],
     architecture:
-      'React 19 + Vite SPA (Bootstrap, Chart.js, jsPDF, PapaParse) → Node.js / Express 5 REST API → Supabase + OpenRouter AI + Jamendo Streaming API, configured for Vercel & Render.',
+      'The React 19 and Vite client calls a Node.js and Express 5 REST API hosted on Render. The server connects to Supabase, OpenRouter AI, and the Jamendo streaming API while Vercel hosts the frontend.',
     roleDetails:
-      'Programmed full-stack features across the React frontend and Express/Supabase backend, integrating AI mood curation, analytics, and deployment routing.',
+      'I programmed the React views, Express and Supabase routes, AI mood matching, Chart.js analytics, PDF and CSV exports, and Vercel and Render deployment configs.',
     stack: [
       'React 19',
       'Vite',
@@ -200,27 +200,27 @@ const PROJECTS = [
     id: 'aquagas',
     num: '04',
     pinned: true,
-    title: 'AquaGas (Capstone)',
-    tagline: 'Smart AI-IoT biogas monitoring ecosystem with methane yield prediction & collection routing.',
-    category: 'THESIS · CAPSTONE · AI-IOT · QA',
-    role: 'QA Tester & Supporting Programmer',
+    title: 'AquaGas capstone',
+    tagline: 'AI-IoT biogas monitor with methane yield prediction and collection routing.',
+    category: 'Capstone, AI-IoT, and QA',
+    role: 'QA Tester and Supporting Programmer',
     roleTone: 'hybrid',
     filters: ['qa', 'iot', 'ai-web'],
-    codeLabel: 'AI-IoT · 115 QA Cases',
+    codeLabel: 'AI-IoT, 115 QA cases',
     repoUrl: 'https://github.com/cindigo-09/AquaGas-CAPSTONE',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'Capstone AI-IoT platform that tracks organic waste conversion efficiency, monitors live biogas readings from ESP32 sensors, predicts methane yield via Python FastAPI, and computes waste collection routes.',
+      'AquaGas tracks organic waste conversion and live biogas telemetry from ESP32 sensors. A Python FastAPI service predicts methane yield and calculates waste collection routes.',
     highlights: [
-      'Executed and validated structured QA across 115 documented unit, integration, and end-to-end test cases.',
-      'Contributed supporting programming work alongside the primary developers across Flutter and backend flows.',
-      'Built with Flutter, TypeScript/Express, Python FastAPI, PostgreSQL/TimescaleDB, Redis, ESP32, and Docker.'
+      'I ran and verified 115 documented unit, integration, and end-to-end test cases.',
+      'I contributed supporting code fixes across the Flutter client and backend routes.',
+      'The stack uses Flutter, TypeScript, Express, Python FastAPI, PostgreSQL with TimescaleDB, Redis, ESP32, and Docker.'
     ],
     architecture:
-      'ESP32-WROOM-32D Telemetry → Node.js / Express Gateway (REST + WebSockets) → Python FastAPI AI Microservice + Redis Pub/Sub + PostgreSQL / TimescaleDB → Flutter Mobile Client.',
+      'ESP32 sensors send gas and pressure readings to a Node.js and Express gateway over REST and WebSockets. The gateway connects to a Python FastAPI model, Redis pub/sub, PostgreSQL with TimescaleDB, and the Flutter mobile app.',
     roleDetails:
-      'Served primarily as QA Tester, validating telemetry pipelines, auth/OTP flows, admin controls, emergency alarms, and 115 test cases, while contributing supporting bug fixes and refinements.',
+      'I worked as the main QA tester on this project. I tested telemetry pipelines, login and OTP flows, admin controls, emergency alarms, and 115 test cases, and I fixed supporting bugs.',
     stack: [
       'QA Testing (115 Cases)',
       'Flutter',
@@ -252,26 +252,26 @@ const PROJECTS = [
     id: 'cramrumble',
     num: '05',
     title: 'CramRumble',
-    tagline: 'Turn your class notes into live multiplayer quizzes in seconds.',
-    category: 'AI EDTECH · MULTIPLAYER · QA',
+    tagline: 'Multiplayer quiz app that turns uploaded lecture notes into live study games.',
+    category: 'AI, multiplayer, and QA',
     role: 'QA Tester',
     roleTone: 'qa',
     filters: ['qa', 'ai-web'],
-    codeLabel: 'Gemini AI + Socket.io',
+    codeLabel: 'Gemini AI and Socket.io',
     repoUrl: 'https://github.com/antonialexis/cramrumble',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'Lets students and instructors upload lecture notes (PDF, DOCX, TXT, or pasted text), generates editable 5–30 question multiple-choice quizzes via Google Gemini AI, and lets study groups join via 6-digit room codes to review together in real time.',
+      'CramRumble lets students and instructors upload PDF, DOCX, TXT, or pasted lecture notes to generate 5 to 30 editable multiple-choice questions with Google Gemini AI. Study groups join live sessions with 6-digit room codes.',
     highlights: [
-      'Tested all 3 shared-engine game modes: Cram Mode (untimed study with immediate explanations), Party Mode (streaks & power-ups like 50/50 and Steal Points), and Team Battle (2v2–4v4 relays with comeback round, podium & MVP).',
-      'Verified full MVP end-to-end flow: reviewer PDF upload → Gemini Structured Output quiz generation → 4-player 2v2 live match → Weak Topics Report analytics.',
-      'Owned QA verification across API & Socket.io test suites, live RoomManager state transitions, and multiplayer disconnect/concurrency edge cases.'
+      'I tested three game modes on the shared engine: Cram Mode for untimed study, Party Mode with streaks and power-ups, and Team Battle for 2v2 to 4v4 relays.',
+      'I verified the end-to-end flow from PDF upload and Gemini Structured Output quiz generation to a 4-player 2v2 match and Weak Topics reports.',
+      'I checked API and Socket.io test suites, live RoomManager state transitions, and multiplayer disconnect edge cases.'
     ],
     architecture:
-      'React + Vite + Tailwind CSS + Socket.io Client (/client) → Node.js + Express + MongoDB (Mongoose) + Socket.io in-memory RoomManager + Multer/pdf-parse/mammoth (/server) → Google Gemini API Structured Outputs.',
+      'A React, Vite, and Tailwind CSS client talks over Socket.io and HTTP to a Node.js, Express, and MongoDB server. The server parses uploaded files with Multer, pdf-parse, and mammoth, calls Google Gemini Structured Outputs, and tracks live matches in memory with RoomManager.',
     roleDetails:
-      'Served as QA Tester (QA & DevOps track): verified API & Socket.io test suites, real-time room synchronization, multiplayer edge cases, Gemini quiz parser outputs, and post-game Weak Topics analytics.',
+      'I worked as a QA tester on this project. I verified API and Socket.io test suites, room synchronization, multiplayer disconnect edge cases, Gemini quiz parser output, and Weak Topics reports.',
     stack: [
       'QA Testing',
       'API & Socket.io Suites',
@@ -700,7 +700,7 @@ function goToCapstoneSlide(targetIndex) {
     track.style.transform = `translateX(-${capstoneSlideIdx * 100}%)`;
   }
   if (captionEl) {
-    captionEl.textContent = photos[capstoneSlideIdx].caption || `AquaGas Capstone — Photo ${capstoneSlideIdx + 1}`;
+    captionEl.textContent = photos[capstoneSlideIdx].caption || `AquaGas capstone photo ${capstoneSlideIdx + 1}`;
   }
   if (counterEl) {
     counterEl.textContent = `${capstoneSlideIdx + 1} / ${photos.length}`;
@@ -774,7 +774,7 @@ function renderPinnedCapstone(filter = currentFilter) {
 
         <div class="carousel-overlay-bar">
           <span class="carousel-caption" id="capstoneCarouselCaption">
-            ${escapeHtml(currentPhoto.caption || `AquaGas Capstone — Photo ${capstoneSlideIdx + 1}`)}
+            ${escapeHtml(currentPhoto.caption || `AquaGas capstone photo ${capstoneSlideIdx + 1}`)}
           </span>
           <div class="carousel-overlay-right">
             <span class="carousel-counter" id="capstoneCarouselCounter">${capstoneSlideIdx + 1} / ${photos.length}</span>
@@ -848,7 +848,7 @@ function renderPinnedCapstone(filter = currentFilter) {
             <path d="M12 17v5"></path>
             <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
           </svg>
-          Pinned · Thesis / Capstone Project
+          Pinned capstone project
         </span>
         <div class="capstone-banner-meta">
           <span class="row-index">${capstone.codeLabel}</span>
@@ -1064,7 +1064,7 @@ function openCaseStudy(projectId, updateHash = true) {
   const galleryBlock = photos.length
     ? `
       <div class="drawer-block">
-        <h4>Project Pictures (${photos.length})</h4>
+        <h4>Project pictures (${photos.length})</h4>
         <div class="drawer-gallery-grid">
           ${photos
             .map(
@@ -1100,24 +1100,24 @@ function openCaseStudy(projectId, updateHash = true) {
     </div>
 
     <div class="drawer-block">
-      <h4>My Role &amp; Contribution</h4>
+      <h4>My role and contribution</h4>
       <p>${project.roleDetails}</p>
     </div>
 
     <div class="drawer-block">
-      <h4>Key Highlights</h4>
+      <h4>Key highlights</h4>
       <ul class="drawer-list">
         ${project.highlights.map((item) => `<li>${item}</li>`).join('')}
       </ul>
     </div>
 
     <div class="drawer-block">
-      <h4>System Architecture</h4>
+      <h4>System architecture</h4>
       <p>${project.architecture}</p>
     </div>
 
     <div class="drawer-block">
-      <h4>Full Tech Stack</h4>
+      <h4>Tech stack</h4>
       <ul class="tag-list">
         ${project.stack.map((tech) => `<li>${tech}</li>`).join('')}
       </ul>
