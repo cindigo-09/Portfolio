@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arlindo B. Mayor Jr. — Developer, IoT Builder &amp; QA Engineer</title>
+  <meta name="description" content="Portfolio of Arlindo B. Mayor Jr. — Programmer, ESP32 IoT builder, and QA Tester showcasing SafeDegrees, RestockSense, Musika.AI, AquaGas, and CramRumble." />
+  <meta name="theme-color" content="#0b0d10" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d10'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%2334d399'%3EAM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Arlindo B. Mayor Jr. Home">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span class="brand-name">Arlindo Mayor</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Switch theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-sm btn-ghost nav-gh" href="https://github.com/cindigo-09" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" fill="currentColor" width="15" height="15" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button class="icon-btn menu-btn" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="https://github.com/cindigo-09" target="_blank" rel="noopener noreferrer">GitHub (@cindigo-09)</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Software, IoT &amp; QA Opportunities</span>
+          </div>
+
+          <h1>
+            Arlindo B. Mayor Jr.
+            <span class="hero-subtitle">Building software &amp; IoT systems—and testing them until they hold up.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Full-stack developer, ESP32 IoT programmer, and QA tester focused on practical, real-time applications:
+            from waterproof temperature alarms and load-cell supply monitors to AI-powered web apps and multiplayer test suites.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#projects">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
+            <!-- Placeholder: Replace href with your hosted Resume/CV PDF link -->
+            <a class="btn btn-ghost" href="#contact" data-placeholder-link="Resume / CV">Resume (Placeholder)</a>
+          </div>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Quick profile snapshot">
+          <div class="telemetry-header">
+            <span class="mono-label">PROFILE // SNAPSHOT</span>
+            <span class="telemetry-badge">5 PROJECTS</span>
+          </div>
+          <dl class="telemetry-grid">
+            <div class="telemetry-cell">
+              <dt>Primary Roles</dt>
+              <dd>Programmer &amp; QA Tester</dd>
+            </div>
+            <div class="telemetry-cell">
+              <dt>Core Focus</dt>
+              <dd>Full-Stack · Flutter · ESP32 IoT</dd>
+            </div>
+            <div class="telemetry-cell">
+              <dt>Location</dt>
+              <dd>Philippines <span class="muted-inline">(Editable)</span></dd>
+            </div>
+            <div class="telemetry-cell">
+              <dt>Education</dt>
+              <dd>IT / Software Track <span class="muted-inline">(Editable)</span></dd>
+            </div>
+          </dl>
+          <div class="telemetry-footer">
+            <div class="stat-item">
+              <span class="stat-value">3</span>
+              <span class="stat-label">Programmer Builds</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">2</span>
+              <span class="stat-label">QA Engagements</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">115+</span>
+              <span class="stat-label">Test Cases Run</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">SELECTED WORK</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <p class="section-desc">
+            A mix of end-to-end IoT systems, AI web apps, and collaborative capstone platforms—with my exact role clearly noted on each build.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by role or category">
+          <button class="filter-btn is-active" type="button" data-filter="all" role="tab" aria-selected="true">All <span class="count">5</span></button>
+          <button class="filter-btn" type="button" data-filter="programmer" role="tab" aria-selected="false">Programmer <span class="count">3</span></button>
+          <button class="filter-btn" type="button" data-filter="qa" role="tab" aria-selected="false">QA &amp; Testing <span class="count">2</span></button>
+          <button class="filter-btn" type="button" data-filter="iot" role="tab" aria-selected="false">IoT / ESP32 <span class="count">3</span></button>
+          <button class="filter-btn" type="button" data-filter="ai-web" role="tab" aria-selected="false">AI &amp; Web <span class="count">3</span></button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid" aria-live="polite">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mono-label">TOOLKIT</span>
+            <h2>Technical Stack &amp; Capabilities</h2>
+          </div>
+          <p class="section-desc">
+            Hands-on across the full stack—from microcontroller sensor firmware to mobile/web clients, cloud APIs, and structured QA validation.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">01</span>
+              <h3>Frontend &amp; Mobile</h3>
+            </div>
+            <p>Responsive dashboards, real-time telemetry interfaces, and cross-platform mobile apps.</p>
+            <ul class="tag-list">
+              <li>Flutter / Dart</li>
+              <li>React 19</li>
+              <li>Vite</li>
+              <li>HTML5 / CSS3</li>
+              <li>Tailwind CSS</li>
+              <li>JavaScript (ES6+)</li>
+              <li>TypeScript</li>
+              <li>Chart.js</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">02</span>
+              <h3>Backend, Data &amp; Cloud</h3>
+            </div>
+            <p>REST APIs, WebSocket real-time state, time-series telemetry storage, and cloud deployments.</p>
+            <ul class="tag-list">
+              <li>Node.js</li>
+              <li>Express</li>
+              <li>Socket.io</li>
+              <li>Supabase</li>
+              <li>PostgreSQL / TimescaleDB</li>
+              <li>MongoDB</li>
+              <li>Redis</li>
+              <li>Python FastAPI</li>
+              <li>Render / Vercel</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">03</span>
+              <h3>Embedded Systems &amp; IoT</h3>
+            </div>
+            <p>Hardware-to-cloud firmware with zero-config Wi-Fi portals, local discovery, and sensor calibration.</p>
+            <ul class="tag-list">
+              <li>ESP32 (WROOM-32)</li>
+              <li>C++ / Arduino</li>
+              <li>DS18B20 Probe</li>
+              <li>HX711 Load Cell</li>
+              <li>Bluetooth A2DP</li>
+              <li>mDNS &amp; UDP Discovery</li>
+              <li>Captive Portal Wi-Fi</li>
+            </ul>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-index">04</span>
+              <h3>QA Engineering &amp; AI</h3>
+            </div>
+            <p>Systematic test-case execution, multiplayer edge-case verification, CI/CD, and LLM integrations.</p>
+            <ul class="tag-list">
+              <li>QA Test Suites (115+ cases)</li>
+              <li>API &amp; Socket.io Testing</li>
+              <li>Multiplayer Edge Cases</li>
+              <li>GitHub Actions CI/CD</li>
+              <li>Docker</li>
+              <li>Google Gemini API</li>
+              <li>OpenRouter AI</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Approach -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-main">
+          <span class="mono-label">ABOUT ME</span>
+          <h2>Programmer by craft, QA mindset by default.</h2>
+          <p>
+            I enjoy taking ideas from bare hardware or a blank repo all the way to usable software. Whether I'm wiring an ESP32
+            load cell and building its real-time web monitor, shipping a Flutter app with automated GitHub Actions APK releases,
+            or stress-testing a live multiplayer quiz engine for edge cases—I care about software that actually works in people's hands.
+          </p>
+          <p>
+            Working across both <strong>development</strong> and <strong>QA testing</strong> roles taught me to spot failure modes early:
+            sensor disconnects, Wi-Fi dropouts, race conditions in live rooms, and accessibility details like dysesthesia-friendly alerts.
+          </p>
+        </div>
+
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <span class="mono-label">ROLE SPECTRUM</span>
+            <ul class="role-breakdown">
+              <li>
+                <span class="role-title">Programmer</span>
+                <span class="role-projects">SafeDegrees · RestockSense · Musika.AI</span>
+              </li>
+              <li>
+                <span class="role-title">QA Tester &amp; Supporting Programmer</span>
+                <span class="role-projects">AquaGas (Capstone AI-IoT)</span>
+              </li>
+              <li>
+                <span class="role-title">QA Tester</span>
+                <span class="role-projects">CramRumble (AI Multiplayer Quiz)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="highlight-card">
+            <span class="mono-label">BIO PLACEHOLDER</span>
+            <p class="placeholder-note">
+              Customize your university, degree, certifications, or graduation year in
+              <code>index.html</code> whenever you're ready.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-copy">
+            <span class="mono-label">GET IN TOUCH</span>
+            <h2>Let's build or test something together.</h2>
+            <p>
+              Looking for a developer who understands both hardware/cloud systems and disciplined QA testing?
+              Reach out directly via email or connect on GitHub.
+            </p>
+
+            <div class="email-box">
+              <a class="email-link" href="mailto:arlindo.mayoruc@gmail.com">arlindo.mayoruc@gmail.com</a>
+              <button class="btn btn-sm btn-secondary" id="copyEmailBtn" type="button" data-email="arlindo.mayoruc@gmail.com">
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <div class="socials-panel">
+            <span class="mono-label">LINKS &amp; SOCIALS</span>
+            <ul class="social-list">
+              <li>
+                <a class="social-item" href="https://github.com/cindigo-09" target="_blank" rel="noopener noreferrer">
+                  <span class="social-name">GitHub</span>
+                  <span class="social-handle">@cindigo-09 ↗</span>
+                </a>
+              </li>
+              <!-- Placeholder links: replace href and handles with your own profiles -->
+              <li>
+                <a class="social-item is-placeholder" href="#contact" data-placeholder-link="LinkedIn">
+                  <span class="social-name">LinkedIn</span>
+                  <span class="social-handle">Placeholder — add URL</span>
+                </a>
+              </li>
+              <li>
+                <a class="social-item is-placeholder" href="#contact" data-placeholder-link="Resume / CV">
+                  <span class="social-name">Resume / CV</span>
+                  <span class="social-handle">Placeholder — add PDF link</span>
+                </a>
+              </li>
+              <li>
+                <a class="social-item is-placeholder" href="#contact" data-placeholder-link="Facebook / X">
+                  <span class="social-name">Facebook / X</span>
+                  <span class="social-handle">Placeholder — add URL</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="currentYear">2026</span> Arlindo B. Mayor Jr. Built with clean HTML, CSS &amp; JS.</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="role-badge" id="modalRole"></span>
+          <h3 id="modalTitle"></h3>
+          <p class="modal-tagline" id="modalTagline"></p>
+        </div>
+        <button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
