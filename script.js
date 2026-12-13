@@ -258,7 +258,7 @@ const PROJECTS = [
     roleTone: 'qa',
     filters: ['qa', 'ai-web'],
     codeLabel: 'QA-05 // GEMINI AI + SOCKET.IO',
-    repoUrl: null,
+    repoUrl: 'https://github.com/antonialexis/cramrumble',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
