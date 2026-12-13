@@ -83,6 +83,11 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
 img,
 svg {
   display: block;
