@@ -40,15 +40,6 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="theme-trigger media-trigger" id="openMediaBtn" type="button" title="Add or manage your photos and project pictures" data-open-media="profile">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-            <circle cx="8.5" cy="10" r="1.5"></circle>
-            <path d="M21 16l-5-5L5 19"></path>
-          </svg>
-          <span class="theme-trigger-label">Photos</span>
-        </button>
-
         <div class="theme-picker" id="themePicker">
           <button
             class="theme-trigger"
@@ -88,7 +79,6 @@
       <a href="#projects">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-      <button class="mobile-menu-btn" type="button" data-open-media="profile">Manage Photos</button>
       <a href="mailto:arlindo.mayoruc@gmail.com">Let's talk ↗</a>
     </div>
   </header>
@@ -101,10 +91,9 @@
         <div class="hero-intro">
           <div class="hero-profile-strip">
             <div class="portrait-frame" id="heroPortrait">
-              <button class="portrait-placeholder" type="button" data-open-media="profile" title="Add your profile picture">
+              <div class="portrait-placeholder" aria-label="Arlindo Mayor">
                 <span class="portrait-initials">AM</span>
-                <span class="portrait-add-badge" aria-hidden="true">+</span>
-              </button>
+              </div>
             </div>
             <div class="eyebrow-row">
               <span class="pulse-dot" aria-hidden="true"></span>
@@ -208,7 +197,6 @@
           <button class="filter-btn" type="button" data-filter="qa" role="tab" aria-selected="false">QA &amp; Testing <span class="count">2</span></button>
           <button class="filter-btn" type="button" data-filter="iot" role="tab" aria-selected="false">IoT / ESP32 <span class="count">3</span></button>
           <button class="filter-btn" type="button" data-filter="ai-web" role="tab" aria-selected="false">AI &amp; Web <span class="count">3</span></button>
-          <button class="filter-btn filter-media-btn" type="button" data-open-media="projects">+ Add Project Photos</button>
         </div>
 
         <!-- Pinned Thesis / Capstone Spotlight with Carousel -->
@@ -305,16 +293,13 @@
         </div>
       </div>
 
-      <!-- Personal Pictures Strip -->
-      <div class="container personal-gallery-block" id="personalGalleryBlock">
+      <!-- Personal Pictures Strip (auto-shown when gallery photos are configured in media-config.js) -->
+      <div class="container personal-gallery-block" id="personalGalleryBlock" hidden>
         <div class="gallery-block-head">
           <div>
             <span class="mono-label">BEHIND THE CODE // MY PICTURES</span>
             <h3>Snapshots &amp; Hardware Bench</h3>
           </div>
-          <button class="btn btn-sm btn-secondary" type="button" data-open-media="profile">
-            + Add / Manage Pictures
-          </button>
         </div>
         <div class="personal-gallery-grid" id="personalGalleryGrid" aria-live="polite">
           <!-- Populated by script.js -->

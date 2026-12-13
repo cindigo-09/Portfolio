@@ -1624,7 +1624,6 @@ code {
   transition: transform 0.18s ease, border-color 0.2s ease;
 }
 
-.portrait-placeholder:hover,
 .portrait-img-btn:hover {
   transform: translateY(-2px);
   border-color: var(--accent);

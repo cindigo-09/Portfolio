@@ -576,42 +576,32 @@ function renderHeroPortrait() {
 
   if (mediaState.profile.avatar) {
     container.innerHTML = `
-      <button class="portrait-img-btn" type="button" data-open-avatar-lightbox="true" title="View portrait (or click Photos to change)">
+      <button class="portrait-img-btn" type="button" data-open-avatar-lightbox="true" title="View portrait">
         <img src="${escapeHtml(mediaState.profile.avatar)}" alt="Arlindo B. Mayor Jr." />
       </button>
     `;
   } else {
     container.innerHTML = `
-      <button class="portrait-placeholder" type="button" data-open-media="profile" title="Add your profile picture">
+      <div class="portrait-placeholder" aria-label="Arlindo Mayor">
         <span class="portrait-initials">AM</span>
-        <span class="portrait-add-badge" aria-hidden="true">+</span>
-      </button>
+      </div>
     `;
   }
 }
 
 function renderPersonalGallery() {
+  const block = document.getElementById('personalGalleryBlock');
   const grid = document.getElementById('personalGalleryGrid');
   if (!grid) return;
 
   const photos = mediaState.profile.gallery;
   if (!photos.length) {
-    grid.innerHTML = `
-      <div class="gallery-empty-card">
-        <div>
-          <strong>Add your own pictures here</strong>
-          <p>
-            Upload your portrait, ESP32 hardware bench photos, capstone defense snapshots, or team moments—they save automatically in your browser and can be exported to <code>assets/profile/</code> for GitHub Pages.
-          </p>
-        </div>
-        <button class="btn btn-sm btn-primary" type="button" data-open-media="profile">
-          + Upload My Pictures
-        </button>
-      </div>
-    `;
+    if (block) block.hidden = true;
+    grid.innerHTML = '';
     return;
   }
 
+  if (block) block.hidden = false;
   grid.innerHTML = photos
     .map(
       (photo, idx) => `
@@ -798,9 +788,6 @@ function renderPinnedCapstone(filter = currentFilter) {
                   )
                   .join('')}
               </div>
-              <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${capstone.id}">
-                Manage Carousel (${photos.length})
-              </button>
             </div>
 
             <div class="carousel-thumbs">
@@ -820,14 +807,7 @@ function renderPinnedCapstone(filter = currentFilter) {
                 .join('')}
             </div>
           `
-          : `
-            <div class="carousel-controls-row">
-              <span class="row-index">Add more photos to enable sliding carousel</span>
-              <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${capstone.id}">
-                + Add More Photos
-              </button>
-            </div>
-          `
+          : ''
       }
     `;
   } else {
@@ -836,12 +816,6 @@ function renderPinnedCapstone(filter = currentFilter) {
         <div class="carousel-empty-stage">
           ${capstone.visual}
         </div>
-      </div>
-      <div class="carousel-empty-cta">
-        <span>Upload thesis screenshots, ESP32 prototype photos, or defense moments to activate the sliding carousel.</span>
-        <button class="btn btn-sm btn-primary" type="button" data-open-media="projects" data-media-project="${capstone.id}">
-          + Add Capstone Photos
-        </button>
       </div>
     `;
   }
@@ -888,9 +862,6 @@ function renderPinnedCapstone(filter = currentFilter) {
             <a class="btn btn-sm btn-secondary" href="${capstone.repoUrl}" target="_blank" rel="noopener noreferrer">
               GitHub ↗
             </a>
-            <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${capstone.id}">
-              ${photos.length ? `Carousel Photos (${photos.length})` : '+ Carousel Photos'}
-            </button>
           </div>
         </div>
       </div>
@@ -1024,9 +995,6 @@ function renderProjects(filter = currentFilter) {
               </button>
               ${liveAction}
               ${repoAction}
-              <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${project.id}">
-                ${photos.length ? `Photos (${photos.length})` : '+ Photos'}
-              </button>
             </div>
           </div>
         </article>
@@ -1151,9 +1119,6 @@ function openCaseStudy(projectId, updateHash = true) {
       `<button class="btn btn-sm btn-ghost is-placeholder" type="button" data-placeholder-link="${project.title} Repo">Repo (Placeholder)</button>`
     );
   }
-  links.push(
-    `<button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${project.id}">+ Manage Photos</button>`
-  );
 
   drawerFoot.innerHTML = `
     <div class="drawer-foot-links">${links.join('')}</div>
