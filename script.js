@@ -1553,6 +1553,133 @@ function stepLightbox(delta) {
 }
 
 /* ==========================================================================
+   High-Impact Motion Engine (Selective Scroll, Parallax & 3D Tilt/Spotlight)
+   ========================================================================== */
+
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+let revealObserver = null;
+
+function observeRevealElements(root = document) {
+  const targets = root.querySelectorAll('.capstone-card, .project-row, .journey-item, .contact-panel');
+  if (!targets.length) return;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => {
+      el.setAttribute('data-reveal', '');
+      el.classList.add('is-revealed');
+    });
+    return;
+  }
+
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+    );
+  }
+
+  targets.forEach((el, idx) => {
+    if (el.dataset.revealBound === 'true') return;
+    el.dataset.revealBound = 'true';
+    el.setAttribute('data-reveal', '');
+    if (el.classList.contains('journey-item') || el.classList.contains('project-row')) {
+      el.style.setProperty('--reveal-delay', `${Math.min(idx * 55, 220)}ms`);
+    }
+    revealObserver.observe(el);
+  });
+}
+
+function bindInteractiveTilt(el, maxTiltDeg = 0) {
+  if (!el || !supportsFineHover || prefersReducedMotion || el.dataset.tiltBound === 'true') return;
+  el.dataset.tiltBound = 'true';
+  el.setAttribute('data-tilt-card', '');
+
+  el.addEventListener('pointermove', (event) => {
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const px = x / rect.width;
+    const py = y / rect.height;
+
+    el.style.setProperty('--mx', `${x.toFixed(1)}px`);
+    el.style.setProperty('--my', `${y.toFixed(1)}px`);
+    el.style.setProperty('--spot-opacity', '0.75');
+
+    if (maxTiltDeg > 0) {
+      const rx = (0.5 - py) * maxTiltDeg * 2;
+      const ry = (px - 0.5) * maxTiltDeg * 2;
+      el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      el.classList.add('is-tilting');
+    }
+  });
+
+  el.addEventListener('pointerleave', () => {
+    el.style.setProperty('--spot-opacity', '0');
+    if (maxTiltDeg > 0) {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.classList.remove('is-tilting');
+    }
+  });
+}
+
+function initScrollParallax() {
+  if (prefersReducedMotion || !supportsFineHover) return;
+  const heroAmbient = document.querySelector('.hero-ambient');
+  let ticking = false;
+
+  const updateParallax = () => {
+    ticking = false;
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight || 800;
+
+    if (heroAmbient && scrollY < vh * 1.3) {
+      heroAmbient.style.transform = `translate3d(0, ${(scrollY * 0.14).toFixed(1)}px, 0)`;
+    }
+
+    document.querySelectorAll('.capstone-carousel-col .carousel-viewport, .row-visual .row-photo-cover').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const shift = Math.max(-8, Math.min(8, progress * -14));
+      el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0)`;
+    });
+  };
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateParallax);
+      }
+    },
+    { passive: true }
+  );
+  updateParallax();
+}
+
+function initPortfolioMotion() {
+  if (!prefersReducedMotion) {
+    document.documentElement.classList.add('js-motion');
+  }
+  observeRevealElements(document);
+  bindInteractiveTilt(document.querySelector('.workbench-ledger'), 3.4);
+  bindInteractiveTilt(document.querySelector('.capstone-card'), 0);
+  bindInteractiveTilt(document.querySelector('.contact-panel'), 0);
+  initScrollParallax();
+}
+
+/* ==========================================================================
    Init & Events
    ========================================================================== */
 
@@ -1560,6 +1687,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderLedger();
   await loadSavedMedia();
   renderAllMediaViews();
+  initPortfolioMotion();
 
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -1581,6 +1709,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       btn.classList.add('is-active');
       btn.setAttribute('aria-selected', 'true');
       renderProjects(btn.dataset.filter || 'all');
+      observeRevealElements(document.getElementById('projects') || document);
+      bindInteractiveTilt(document.querySelector('.capstone-card'), 0);
     });
   });
 
