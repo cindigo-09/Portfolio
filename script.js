@@ -308,6 +308,15 @@ function roleBadgeClass(tone) {
   return 'role-badge';
 }
 
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function showToast(message) {
   const toast = document.getElementById('toast');
   if (!toast) return;
@@ -316,10 +325,300 @@ function showToast(message) {
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => {
     toast.hidden = true;
-  }, 2800);
+  }, 3000);
 }
 
-/* Render Hero Workbench Ledger */
+/* ==========================================================================
+   Media Storage (Static media-config.js + Browser IndexedDB Persistence)
+   ========================================================================== */
+
+const MEDIA_DB_NAME = 'portfolio-media-db';
+const MEDIA_STORE_NAME = 'media';
+const MEDIA_RECORD_KEY = 'portfolio-media-v1';
+
+function createEmptyMedia() {
+  const projects = {};
+  PROJECTS.forEach((p) => {
+    projects[p.id] = [];
+  });
+  return {
+    profile: { avatar: '', avatarName: '', gallery: [] },
+    projects
+  };
+}
+
+function normalizePhotoItem(item, fallbackCaption = '') {
+  if (typeof item === 'string') {
+    return { src: item, caption: fallbackCaption, fileName: item.split('/').pop() || '' };
+  }
+  return {
+    src: item?.src || '',
+    caption: item?.caption || fallbackCaption,
+    fileName: item?.fileName || (item?.src && !item.src.startsWith('data:') ? item.src.split('/').pop() : '')
+  };
+}
+
+function normalizeMediaState(raw) {
+  const base = createEmptyMedia();
+  if (!raw || typeof raw !== 'object') return base;
+
+  if (raw.profile) {
+    base.profile.avatar = typeof raw.profile.avatar === 'string' ? raw.profile.avatar : '';
+    base.profile.avatarName = typeof raw.profile.avatarName === 'string' ? raw.profile.avatarName : '';
+    if (Array.isArray(raw.profile.gallery)) {
+      base.profile.gallery = raw.profile.gallery
+        .map((item) => normalizePhotoItem(item))
+        .filter((item) => item.src);
+    }
+  }
+
+  if (raw.projects && typeof raw.projects === 'object') {
+    PROJECTS.forEach((p) => {
+      const list = raw.projects[p.id];
+      if (Array.isArray(list)) {
+        base.projects[p.id] = list
+          .map((item) => normalizePhotoItem(item))
+          .filter((item) => item.src);
+      }
+    });
+  }
+  return base;
+}
+
+let mediaState = normalizeMediaState(window.PORTFOLIO_MEDIA);
+let currentFilter = 'all';
+let openCaseProjectId = null;
+let activeMediaTab = 'profile';
+let activeMediaProjectId = PROJECTS[0].id;
+const projectSelectedThumb = {};
+
+function openMediaDb() {
+  return new Promise((resolve, reject) => {
+    if (!('indexedDB' in window)) {
+      reject(new Error('IndexedDB unavailable'));
+      return;
+    }
+    const req = indexedDB.open(MEDIA_DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      if (!req.result.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+        req.result.createObjectStore(MEDIA_STORE_NAME);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function loadSavedMedia() {
+  try {
+    const db = await openMediaDb();
+    const record = await new Promise((resolve, reject) => {
+      const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+      const req = tx.objectStore(MEDIA_STORE_NAME).get(MEDIA_RECORD_KEY);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    if (record) {
+      mediaState = normalizeMediaState(record);
+    }
+  } catch {
+    try {
+      const fallback = localStorage.getItem(MEDIA_RECORD_KEY);
+      if (fallback) mediaState = normalizeMediaState(JSON.parse(fallback));
+    } catch {
+      /* ignore storage restrictions */
+    }
+  }
+}
+
+async function saveMediaState() {
+  try {
+    const db = await openMediaDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+      tx.objectStore(MEDIA_STORE_NAME).put(mediaState, MEDIA_RECORD_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    try {
+      localStorage.setItem(MEDIA_RECORD_KEY, JSON.stringify(mediaState));
+    } catch {
+      showToast('Storage limit reached — try smaller images or use assets/ paths');
+    }
+  }
+}
+
+async function clearSavedMedia() {
+  try {
+    const db = await openMediaDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(MEDIA_STORE_NAME, 'readwrite');
+      tx.objectStore(MEDIA_STORE_NAME).delete(MEDIA_RECORD_KEY);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch {
+    /* ignore */
+  }
+  try {
+    localStorage.removeItem(MEDIA_RECORD_KEY);
+  } catch {
+    /* ignore */
+  }
+  mediaState = normalizeMediaState(window.PORTFOLIO_MEDIA);
+}
+
+function readAndResizeImage(file, maxSize = 1500) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read file'));
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+        resolve(dataUrl);
+        return;
+      }
+      const img = new Image();
+      img.onerror = () => resolve(dataUrl);
+      img.onload = () => {
+        const { width, height } = img;
+        if (width <= maxSize && height <= maxSize && file.size < 450 * 1024) {
+          resolve(dataUrl);
+          return;
+        }
+        const scale = Math.min(1, maxSize / Math.max(width, height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(dataUrl);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const outType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+        resolve(canvas.toDataURL(outType, 0.86));
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function sanitizeFileName(name, fallback = 'photo.jpg') {
+  const cleaned = String(name || fallback)
+    .trim()
+    .replace(/[^a-zA-Z0-9._-]+/g, '-')
+    .replace(/-+/g, '-');
+  return cleaned || fallback;
+}
+
+function exportMediaConfigFile() {
+  const exported = {
+    profile: {
+      avatar: '',
+      gallery: []
+    },
+    projects: {}
+  };
+
+  if (mediaState.profile.avatar) {
+    exported.profile.avatar = mediaState.profile.avatar.startsWith('data:')
+      ? `assets/profile/${sanitizeFileName(mediaState.profile.avatarName, 'portrait.jpg')}`
+      : mediaState.profile.avatar;
+  }
+
+  exported.profile.gallery = mediaState.profile.gallery.map((item, i) => ({
+    src: item.src.startsWith('data:')
+      ? `assets/profile/${sanitizeFileName(item.fileName, `photo-${i + 1}.jpg`)}`
+      : item.src,
+    caption: item.caption || ''
+  }));
+
+  PROJECTS.forEach((p) => {
+    exported.projects[p.id] = (mediaState.projects[p.id] || []).map((item, i) => ({
+      src: item.src.startsWith('data:')
+        ? `assets/projects/${p.id}/${sanitizeFileName(item.fileName, `shot-${i + 1}.jpg`)}`
+        : item.src,
+      caption: item.caption || ''
+    }));
+  });
+
+  const content =
+    `/* Generated by Portfolio Media Studio — drop your image files into assets/ and commit this file. */\n\n` +
+    `window.PORTFOLIO_MEDIA = ${JSON.stringify(exported, null, 2)};\n`;
+
+  const blob = new Blob([content], { type: 'application/javascript' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'media-config.js';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Exported media-config.js — copy your images into assets/ and replace the root file');
+}
+
+/* ==========================================================================
+   Render Hero Portrait, Personal Gallery, Workbench Ledger & Project Rows
+   ========================================================================== */
+
+function renderHeroPortrait() {
+  const container = document.getElementById('heroPortrait');
+  if (!container) return;
+
+  if (mediaState.profile.avatar) {
+    container.innerHTML = `
+      <button class="portrait-img-btn" type="button" data-open-avatar-lightbox="true" title="View portrait (or click Photos to change)">
+        <img src="${escapeHtml(mediaState.profile.avatar)}" alt="Arlindo B. Mayor Jr." />
+      </button>
+    `;
+  } else {
+    container.innerHTML = `
+      <button class="portrait-placeholder" type="button" data-open-media="profile" title="Add your profile picture">
+        <span class="portrait-initials">AM</span>
+        <span class="portrait-add-badge" aria-hidden="true">+</span>
+      </button>
+    `;
+  }
+}
+
+function renderPersonalGallery() {
+  const grid = document.getElementById('personalGalleryGrid');
+  if (!grid) return;
+
+  const photos = mediaState.profile.gallery;
+  if (!photos.length) {
+    grid.innerHTML = `
+      <div class="gallery-empty-card">
+        <div>
+          <strong>Add your own pictures here</strong>
+          <p>
+            Upload your portrait, ESP32 hardware bench photos, capstone defense snapshots, or team moments—they save automatically in your browser and can be exported to <code>assets/profile/</code> for GitHub Pages.
+          </p>
+        </div>
+        <button class="btn btn-sm btn-primary" type="button" data-open-media="profile">
+          + Upload My Pictures
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = photos
+    .map(
+      (photo, idx) => `
+        <button class="personal-photo-card" type="button" data-lightbox-group="profile" data-lightbox-index="${idx}">
+          <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption || `Arlindo photo ${idx + 1}`)}" loading="lazy" />
+          ${photo.caption ? `<span class="personal-photo-caption">${escapeHtml(photo.caption)}</span>` : ''}
+        </button>
+      `
+    )
+    .join('');
+}
+
 function renderLedger() {
   const ledger = document.getElementById('ledgerList');
   if (!ledger) return;
@@ -340,8 +639,8 @@ function renderLedger() {
   ).join('');
 }
 
-/* Render 01 / PROJECTS Alternating Editorial Rows */
-function renderProjects(filter = 'all') {
+function renderProjects(filter = currentFilter) {
+  currentFilter = filter;
   const container = document.getElementById('projectsList');
   if (!container) return;
 
@@ -353,6 +652,47 @@ function renderProjects(filter = 'all') {
   container.innerHTML = visible
     .map((project, idx) => {
       const reversedClass = idx % 2 === 1 ? ' is-reversed' : '';
+      const photos = mediaState.projects[project.id] || [];
+      const activeIdx = Math.min(projectSelectedThumb[project.id] || 0, Math.max(0, photos.length - 1));
+      const activePhoto = photos[activeIdx];
+
+      const visualStage = photos.length
+        ? `
+          <div class="row-photo-stage">
+            <button
+              class="row-photo-cover"
+              type="button"
+              data-lightbox-group="project:${project.id}"
+              data-lightbox-index="${activeIdx}"
+              title="Click to zoom screenshot"
+            >
+              <img src="${escapeHtml(activePhoto.src)}" alt="${escapeHtml(activePhoto.caption || project.title)}" loading="lazy" />
+              <span class="row-photo-badge">${activeIdx + 1} / ${photos.length} ${photos.length === 1 ? 'photo' : 'photos'}</span>
+            </button>
+            ${
+              photos.length > 1
+                ? `<div class="row-photo-strip">
+                    ${photos
+                      .map(
+                        (shot, sIdx) => `
+                          <button
+                            class="row-thumb-btn${sIdx === activeIdx ? ' is-active' : ''}"
+                            type="button"
+                            data-select-thumb="${project.id}:${sIdx}"
+                            aria-label="Preview ${escapeHtml(project.title)} photo ${sIdx + 1}"
+                          >
+                            <img src="${escapeHtml(shot.src)}" alt="" loading="lazy" />
+                          </button>
+                        `
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+          </div>
+        `
+        : `<div class="row-svg">${project.visual}</div>`;
+
       const repoAction = project.repoUrl
         ? `<a class="btn btn-sm btn-secondary" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
         : `<button class="btn btn-sm btn-ghost is-placeholder" type="button" data-placeholder-link="${project.title} GitHub Repo">Repo (Placeholder)</button>`;
@@ -368,7 +708,7 @@ function renderProjects(filter = 'all') {
               <span class="row-index">${project.codeLabel}</span>
               <span class="${roleBadgeClass(project.roleTone)}">${project.role}</span>
             </div>
-            <div class="row-svg">${project.visual}</div>
+            ${visualStage}
           </div>
 
           <div class="row-body">
@@ -390,6 +730,9 @@ function renderProjects(filter = 'all') {
               </button>
               ${liveAction}
               ${repoAction}
+              <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${project.id}">
+                ${photos.length ? `Photos (${photos.length})` : '+ Photos'}
+              </button>
             </div>
           </div>
         </article>
@@ -398,7 +741,19 @@ function renderProjects(filter = 'all') {
     .join('');
 }
 
-/* Slide-Over Case Study Drawer */
+function renderAllMediaViews() {
+  renderHeroPortrait();
+  renderPersonalGallery();
+  renderProjects(currentFilter);
+  if (openCaseProjectId && drawer && !drawer.hidden) {
+    openCaseStudy(openCaseProjectId, false);
+  }
+}
+
+/* ==========================================================================
+   Slide-Over Case Study Drawer
+   ========================================================================== */
+
 const drawer = document.getElementById('caseDrawer');
 const drawerCode = document.getElementById('drawerCode');
 const drawerRole = document.getElementById('drawerRole');
@@ -411,8 +766,10 @@ function openCaseStudy(projectId, updateHash = true) {
   const index = PROJECTS.findIndex((p) => p.id === projectId);
   if (index === -1 || !drawer) return;
 
+  openCaseProjectId = projectId;
   const project = PROJECTS[index];
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
+  const photos = mediaState.projects[project.id] || [];
 
   if (drawer.hidden) {
     lastFocusedElement = document.activeElement;
@@ -422,13 +779,38 @@ function openCaseStudy(projectId, updateHash = true) {
   drawerRole.className = roleBadgeClass(project.roleTone);
   drawerRole.textContent = project.role;
 
+  const galleryBlock = photos.length
+    ? `
+      <div class="drawer-block">
+        <h4>Project Pictures (${photos.length})</h4>
+        <div class="drawer-gallery-grid">
+          ${photos
+            .map(
+              (shot, i) => `
+                <button
+                  class="drawer-gallery-item"
+                  type="button"
+                  data-lightbox-group="project:${project.id}"
+                  data-lightbox-index="${i}"
+                >
+                  <img src="${escapeHtml(shot.src)}" alt="${escapeHtml(shot.caption || `${project.title} screenshot ${i + 1}`)}" />
+                  ${shot.caption ? `<span class="drawer-gallery-cap">${escapeHtml(shot.caption)}</span>` : ''}
+                </button>
+              `
+            )
+            .join('')}
+        </div>
+      </div>
+    `
+    : `<div class="drawer-preview">${project.visual}</div>`;
+
   drawerBody.innerHTML = `
     <div>
       <h3 class="drawer-title" id="drawerTitle">${project.title}</h3>
       <p class="drawer-tagline">${project.tagline}</p>
     </div>
 
-    <div class="drawer-preview">${project.visual}</div>
+    ${galleryBlock}
 
     <div class="drawer-block">
       <h4>Overview</h4>
@@ -475,6 +857,9 @@ function openCaseStudy(projectId, updateHash = true) {
       `<button class="btn btn-sm btn-ghost is-placeholder" type="button" data-placeholder-link="${project.title} Repo">Repo (Placeholder)</button>`
     );
   }
+  links.push(
+    `<button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${project.id}">+ Manage Photos</button>`
+  );
 
   drawerFoot.innerHTML = `
     <div class="drawer-foot-links">${links.join('')}</div>
@@ -496,7 +881,10 @@ function openCaseStudy(projectId, updateHash = true) {
 function closeCaseStudy() {
   if (!drawer || drawer.hidden) return;
   drawer.hidden = true;
-  document.body.style.overflow = '';
+  openCaseProjectId = null;
+  if (mediaModal?.hidden && lightbox?.hidden) {
+    document.body.style.overflow = '';
+  }
   if (window.location.hash.startsWith('#case-study/')) {
     history.replaceState(null, '', '#projects');
   }
@@ -505,10 +893,393 @@ function closeCaseStudy() {
   }
 }
 
-/* Init & Events */
-document.addEventListener('DOMContentLoaded', () => {
+/* ==========================================================================
+   Media Manager Modal
+   ========================================================================== */
+
+const mediaModal = document.getElementById('mediaModal');
+const mediaModalBody = document.getElementById('mediaModalBody');
+const mediaModalClose = document.getElementById('mediaModalClose');
+const mediaModalDone = document.getElementById('mediaModalDone');
+
+function openMediaManager(tab = 'profile', projectId = null) {
+  if (!mediaModal) return;
+  activeMediaTab = tab === 'projects' ? 'projects' : 'profile';
+  if (projectId && PROJECTS.some((p) => p.id === projectId)) {
+    activeMediaProjectId = projectId;
+  }
+  renderMediaManager();
+  mediaModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  mediaModalClose?.focus();
+}
+
+function closeMediaManager() {
+  if (!mediaModal || mediaModal.hidden) return;
+  mediaModal.hidden = true;
+  if (drawer?.hidden && lightbox?.hidden) {
+    document.body.style.overflow = '';
+  }
+}
+
+function renderMediaThumbGrid(items, kind, projectId = '') {
+  if (!items.length) {
+    return `<div class="media-hint-box"><p>No pictures added yet. Upload files above or paste an image path/URL like <code>assets/${kind === 'profile' ? 'profile/photo.jpg' : `projects/${projectId}/screen1.png`}</code>.</p></div>`;
+  }
+
+  return `
+    <div class="media-thumb-grid">
+      ${items
+        .map(
+          (item, i) => `
+            <div class="media-thumb-card">
+              <div class="media-thumb-preview">
+                <img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption || `Photo ${i + 1}`)}" />
+                ${kind === 'project' && i === 0 ? '<span class="cover-pill">COVER</span>' : ''}
+              </div>
+              <div class="media-thumb-controls">
+                <input
+                  class="media-caption-input"
+                  type="text"
+                  value="${escapeHtml(item.caption)}"
+                  placeholder="Add a caption..."
+                  data-caption-kind="${kind}"
+                  data-caption-project="${projectId}"
+                  data-caption-index="${i}"
+                />
+                <div class="media-thumb-actions">
+                  <div>
+                    ${
+                      kind === 'project' && i > 0
+                        ? `<button class="mini-action" type="button" data-media-action="cover" data-kind="${kind}" data-project="${projectId}" data-index="${i}">Set Cover</button>`
+                        : ''
+                    }
+                    ${
+                      i > 0
+                        ? `<button class="mini-action" type="button" data-media-action="left" data-kind="${kind}" data-project="${projectId}" data-index="${i}" title="Move earlier">←</button>`
+                        : ''
+                    }
+                    ${
+                      i < items.length - 1
+                        ? `<button class="mini-action" type="button" data-media-action="right" data-kind="${kind}" data-project="${projectId}" data-index="${i}" title="Move later">→</button>`
+                        : ''
+                    }
+                  </div>
+                  <button class="mini-action is-danger" type="button" data-media-action="delete" data-kind="${kind}" data-project="${projectId}" data-index="${i}">Remove</button>
+                </div>
+              </div>
+            </div>
+          `
+        )
+        .join('')}
+    </div>
+  `;
+}
+
+function renderMediaManager() {
+  if (!mediaModalBody) return;
+
+  document.querySelectorAll('[data-media-tab]').forEach((tabBtn) => {
+    const isActive = tabBtn.dataset.mediaTab === activeMediaTab;
+    tabBtn.classList.toggle('is-active', isActive);
+    tabBtn.setAttribute('aria-selected', String(isActive));
+  });
+
+  if (activeMediaTab === 'profile') {
+    const hasAvatar = Boolean(mediaState.profile.avatar);
+    mediaModalBody.innerHTML = `
+      <div class="media-section">
+        <div class="media-section-head">
+          <h4>Profile Portrait (Hero Avatar)</h4>
+        </div>
+        <div class="portrait-editor-row">
+          <div class="portrait-preview-lg">
+            ${
+              hasAvatar
+                ? `<img src="${escapeHtml(mediaState.profile.avatar)}" alt="Profile portrait preview" />`
+                : '<span>AM</span>'
+            }
+          </div>
+          <div class="portrait-editor-controls">
+            <p>Displayed beside your name in the Hero section. Square or vertical portraits look best.</p>
+            <div class="portrait-btn-row">
+              <label class="btn btn-sm btn-primary">
+                ${hasAvatar ? 'Change Portrait' : 'Upload Portrait'}
+                <input type="file" id="avatarFileInput" accept="image/*" hidden />
+              </label>
+              ${
+                hasAvatar
+                  ? `<button class="btn btn-sm btn-ghost" type="button" id="removeAvatarBtn">Remove</button>`
+                  : ''
+              }
+            </div>
+            <div class="media-url-row">
+              <input class="media-input" id="avatarUrlInput" type="text" placeholder="Or paste path/URL (e.g. assets/profile/me.jpg)" />
+              <button class="btn btn-sm btn-secondary" type="button" id="applyAvatarUrlBtn">Set</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-section">
+        <div class="media-section-head">
+          <h4>Personal Gallery (${mediaState.profile.gallery.length})</h4>
+        </div>
+
+        <div class="dropzone" id="mediaDropzone" data-drop-kind="profile">
+          <span class="dropzone-title">Drag &amp; drop your pictures here</span>
+          <span class="dropzone-sub">PNG, JPG, WebP · Multiple photos supported · Saved automatically in your browser</span>
+          <label class="btn btn-sm btn-secondary">
+            Choose Pictures
+            <input type="file" id="galleryFileInput" accept="image/*" multiple hidden />
+          </label>
+        </div>
+
+        <div class="media-url-row">
+          <input class="media-input" id="galleryUrlInput" type="text" placeholder="Or add image path/URL (e.g. assets/profile/bench.jpg)" />
+          <input class="media-input" id="galleryCaptionInput" type="text" placeholder="Optional caption" />
+          <button class="btn btn-sm btn-secondary" type="button" id="addGalleryUrlBtn">Add</button>
+        </div>
+
+        ${renderMediaThumbGrid(mediaState.profile.gallery, 'profile')}
+      </div>
+
+      <div class="media-hint-box">
+        <p><strong>Publishing to GitHub Pages:</strong> Uploaded images save instantly in this browser. To make them visible to everyone on GitHub Pages, copy your image files into <code>assets/profile/</code> and <code>assets/projects/&lt;project&gt;/</code>, click <strong>Export media-config.js</strong> below, replace the root <code>media-config.js</code>, and push.</p>
+      </div>
+    `;
+  } else {
+    const project = PROJECTS.find((p) => p.id === activeMediaProjectId) || PROJECTS[0];
+    const photos = mediaState.projects[project.id] || [];
+    mediaModalBody.innerHTML = `
+      <div class="media-section">
+        <div class="media-section-head">
+          <h4>Select Project</h4>
+        </div>
+        <div class="media-project-pills">
+          ${PROJECTS.map((p) => {
+            const count = (mediaState.projects[p.id] || []).length;
+            return `
+              <button
+                class="media-project-pill${p.id === project.id ? ' is-active' : ''}"
+                type="button"
+                data-select-media-project="${p.id}"
+              >
+                ${p.title}${count ? ` (${count})` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="media-section">
+        <div class="media-section-head">
+          <h4>${project.title} Pictures (${photos.length})</h4>
+        </div>
+
+        <div class="dropzone" id="mediaDropzone" data-drop-kind="project" data-drop-project="${project.id}">
+          <span class="dropzone-title">Drag &amp; drop ${project.title} screenshots or hardware photos</span>
+          <span class="dropzone-sub">First picture becomes the project cover on the main page</span>
+          <label class="btn btn-sm btn-secondary">
+            Choose Pictures
+            <input type="file" id="projectFileInput" accept="image/*" multiple hidden />
+          </label>
+        </div>
+
+        <div class="media-url-row">
+          <input class="media-input" id="projectUrlInput" type="text" placeholder="Or add path/URL (e.g. assets/projects/${project.id}/home.png)" />
+          <input class="media-input" id="projectCaptionInput" type="text" placeholder="Optional caption" />
+          <button class="btn btn-sm btn-secondary" type="button" id="addProjectUrlBtn">Add</button>
+        </div>
+
+        ${renderMediaThumbGrid(photos, 'project', project.id)}
+      </div>
+
+      <div class="media-hint-box">
+        <p><strong>Tip:</strong> Put permanent files inside <code>assets/projects/${project.id}/</code>, then click <strong>Export media-config.js</strong> and commit so all visitors see your screenshots.</p>
+      </div>
+    `;
+  }
+
+  bindMediaDropzoneEvents();
+}
+
+async function handleImageFiles(files, kind, projectId = '') {
+  const imageFiles = Array.from(files || []).filter((f) => f.type.startsWith('image/'));
+  if (!imageFiles.length) {
+    showToast('Please select valid image files (PNG, JPG, WebP)');
+    return;
+  }
+
+  if (kind === 'avatar') {
+    const file = imageFiles[0];
+    const dataUrl = await readAndResizeImage(file, 720);
+    mediaState.profile.avatar = dataUrl;
+    mediaState.profile.avatarName = file.name;
+    await saveMediaState();
+    renderAllMediaViews();
+    renderMediaManager();
+    showToast('Profile portrait updated');
+    return;
+  }
+
+  for (const file of imageFiles) {
+    const dataUrl = await readAndResizeImage(file, 1500);
+    const defaultCaption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+    const entry = { src: dataUrl, caption: defaultCaption, fileName: file.name };
+    if (kind === 'profile') {
+      mediaState.profile.gallery.push(entry);
+    } else if (kind === 'project' && projectId) {
+      mediaState.projects[projectId] = mediaState.projects[projectId] || [];
+      mediaState.projects[projectId].push(entry);
+    }
+  }
+
+  await saveMediaState();
+  renderAllMediaViews();
+  renderMediaManager();
+  showToast(`Added ${imageFiles.length} ${imageFiles.length === 1 ? 'picture' : 'pictures'}`);
+}
+
+function bindMediaDropzoneEvents() {
+  const dropzone = document.getElementById('mediaDropzone');
+  if (dropzone) {
+    ['dragenter', 'dragover'].forEach((ev) => {
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.add('is-dragover');
+      });
+    });
+    ['dragleave', 'drop'].forEach((ev) => {
+      dropzone.addEventListener(ev, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('is-dragover');
+      });
+    });
+    dropzone.addEventListener('drop', (e) => {
+      const files = e.dataTransfer?.files;
+      if (files && files.length) {
+        handleImageFiles(files, dropzone.dataset.dropKind, dropzone.dataset.dropProject || '');
+      }
+    });
+  }
+
+  document.getElementById('avatarFileInput')?.addEventListener('change', (e) => {
+    handleImageFiles(e.target.files, 'avatar');
+  });
+
+  document.getElementById('galleryFileInput')?.addEventListener('change', (e) => {
+    handleImageFiles(e.target.files, 'profile');
+  });
+
+  document.getElementById('projectFileInput')?.addEventListener('change', (e) => {
+    handleImageFiles(e.target.files, 'project', activeMediaProjectId);
+  });
+
+  document.getElementById('removeAvatarBtn')?.addEventListener('click', async () => {
+    mediaState.profile.avatar = '';
+    mediaState.profile.avatarName = '';
+    await saveMediaState();
+    renderAllMediaViews();
+    renderMediaManager();
+    showToast('Portrait removed');
+  });
+
+  document.getElementById('applyAvatarUrlBtn')?.addEventListener('click', async () => {
+    const input = document.getElementById('avatarUrlInput');
+    const val = input?.value.trim();
+    if (!val) return;
+    mediaState.profile.avatar = val;
+    mediaState.profile.avatarName = val.split('/').pop() || 'portrait.jpg';
+    await saveMediaState();
+    renderAllMediaViews();
+    renderMediaManager();
+    showToast('Profile portrait updated');
+  });
+
+  document.getElementById('addGalleryUrlBtn')?.addEventListener('click', async () => {
+    const src = document.getElementById('galleryUrlInput')?.value.trim();
+    const caption = document.getElementById('galleryCaptionInput')?.value.trim() || '';
+    if (!src) return;
+    mediaState.profile.gallery.push({ src, caption, fileName: src.split('/').pop() || '' });
+    await saveMediaState();
+    renderAllMediaViews();
+    renderMediaManager();
+    showToast('Added picture to My Pictures');
+  });
+
+  document.getElementById('addProjectUrlBtn')?.addEventListener('click', async () => {
+    const src = document.getElementById('projectUrlInput')?.value.trim();
+    const caption = document.getElementById('projectCaptionInput')?.value.trim() || '';
+    if (!src) return;
+    mediaState.projects[activeMediaProjectId].push({ src, caption, fileName: src.split('/').pop() || '' });
+    await saveMediaState();
+    renderAllMediaViews();
+    renderMediaManager();
+    showToast('Added project picture');
+  });
+}
+
+/* ==========================================================================
+   Fullscreen Lightbox
+   ========================================================================== */
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxCounter = document.getElementById('lightboxCounter');
+const lightboxClose = document.getElementById('lightboxClose');
+const lightboxPrev = document.getElementById('lightboxPrev');
+const lightboxNext = document.getElementById('lightboxNext');
+let lightboxItems = [];
+let lightboxIndex = 0;
+
+function renderLightbox() {
+  const current = lightboxItems[lightboxIndex];
+  if (!current || !lightboxImg) return;
+  lightboxImg.src = current.src;
+  lightboxImg.alt = current.caption || 'Portfolio image';
+  if (lightboxCaption) lightboxCaption.textContent = current.caption || '';
+  if (lightboxCounter) {
+    lightboxCounter.textContent = lightboxItems.length > 1 ? `${lightboxIndex + 1} / ${lightboxItems.length}` : '';
+  }
+  const showNav = lightboxItems.length > 1;
+  if (lightboxPrev) lightboxPrev.hidden = !showNav;
+  if (lightboxNext) lightboxNext.hidden = !showNav;
+}
+
+function openLightbox(items, startIndex = 0) {
+  if (!items || !items.length || !lightbox) return;
+  lightboxItems = items;
+  lightboxIndex = Math.max(0, Math.min(startIndex, items.length - 1));
+  renderLightbox();
+  lightbox.hidden = false;
+  document.body.style.overflow = 'hidden';
+  lightboxClose?.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || lightbox.hidden) return;
+  lightbox.hidden = true;
+  if (drawer?.hidden && mediaModal?.hidden) {
+    document.body.style.overflow = '';
+  }
+}
+
+function stepLightbox(delta) {
+  if (lightboxItems.length <= 1) return;
+  lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+  renderLightbox();
+}
+
+/* ==========================================================================
+   Init & Events
+   ========================================================================== */
+
+document.addEventListener('DOMContentLoaded', async () => {
   renderLedger();
-  renderProjects('all');
+  await loadSavedMedia();
+  renderAllMediaViews();
 
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -520,7 +1291,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Filters
-  const filterBtns = document.querySelectorAll('.filter-btn');
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterBtns.forEach((b) => {
@@ -619,8 +1390,8 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenu.hidden = isOpen;
     menuToggle.setAttribute('aria-expanded', String(!isOpen));
   });
-  mobileMenu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
+  mobileMenu?.querySelectorAll('a, button').forEach((el) => {
+    el.addEventListener('click', () => {
       mobileMenu.hidden = true;
       menuToggle?.setAttribute('aria-expanded', 'false');
     });
@@ -638,8 +1409,111 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Media manager tabs & footer actions
+  document.querySelectorAll('[data-media-tab]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      activeMediaTab = tabBtn.dataset.mediaTab;
+      renderMediaManager();
+    });
+  });
+
+  mediaModalClose?.addEventListener('click', closeMediaManager);
+  mediaModalDone?.addEventListener('click', closeMediaManager);
+  document.getElementById('exportMediaConfigBtn')?.addEventListener('click', exportMediaConfigFile);
+  document.getElementById('clearLocalMediaBtn')?.addEventListener('click', async () => {
+    await clearSavedMedia();
+    renderAllMediaViews();
+    renderMediaManager();
+    showToast('Reset local uploads back to media-config.js');
+  });
+
+  // Caption editing inside Media Manager
+  mediaModalBody?.addEventListener('input', async (event) => {
+    const input = event.target.closest('[data-caption-kind]');
+    if (!input) return;
+    const kind = input.dataset.captionKind;
+    const projectId = input.dataset.captionProject;
+    const idx = Number(input.dataset.captionIndex);
+    const list = kind === 'profile' ? mediaState.profile.gallery : mediaState.projects[projectId];
+    if (list && list[idx]) {
+      list[idx].caption = input.value;
+      await saveMediaState();
+      renderAllMediaViews();
+    }
+  });
+
+  // Lightbox controls
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightboxPrev?.addEventListener('click', () => stepLightbox(-1));
+  lightboxNext?.addEventListener('click', () => stepLightbox(1));
+
   // Delegated click handler
-  document.addEventListener('click', (event) => {
+  document.addEventListener('click', async (event) => {
+    const openMedia = event.target.closest('[data-open-media]');
+    if (openMedia) {
+      openMediaManager(openMedia.dataset.openMedia, openMedia.dataset.mediaProject || null);
+      return;
+    }
+
+    const selectMediaProj = event.target.closest('[data-select-media-project]');
+    if (selectMediaProj) {
+      activeMediaProjectId = selectMediaProj.dataset.selectMediaProject;
+      renderMediaManager();
+      return;
+    }
+
+    const mediaAction = event.target.closest('[data-media-action]');
+    if (mediaAction) {
+      const { mediaAction: action, kind, project, index } = mediaAction.dataset;
+      const idx = Number(index);
+      const list = kind === 'profile' ? mediaState.profile.gallery : mediaState.projects[project];
+      if (!list || idx < 0 || idx >= list.length) return;
+
+      if (action === 'delete') {
+        list.splice(idx, 1);
+      } else if (action === 'left' && idx > 0) {
+        [list[idx - 1], list[idx]] = [list[idx], list[idx - 1]];
+      } else if (action === 'right' && idx < list.length - 1) {
+        [list[idx], list[idx + 1]] = [list[idx + 1], list[idx]];
+      } else if (action === 'cover' && idx > 0) {
+        const [chosen] = list.splice(idx, 1);
+        list.unshift(chosen);
+        projectSelectedThumb[project] = 0;
+      }
+
+      await saveMediaState();
+      renderAllMediaViews();
+      renderMediaManager();
+      return;
+    }
+
+    const thumbBtn = event.target.closest('[data-select-thumb]');
+    if (thumbBtn) {
+      const [projId, rawIdx] = thumbBtn.dataset.selectThumb.split(':');
+      projectSelectedThumb[projId] = Number(rawIdx) || 0;
+      renderProjects(currentFilter);
+      return;
+    }
+
+    const avatarLightbox = event.target.closest('[data-open-avatar-lightbox]');
+    if (avatarLightbox && mediaState.profile.avatar) {
+      openLightbox([{ src: mediaState.profile.avatar, caption: 'Arlindo B. Mayor Jr.' }], 0);
+      return;
+    }
+
+    const lbTrigger = event.target.closest('[data-lightbox-group]');
+    if (lbTrigger) {
+      const group = lbTrigger.dataset.lightboxGroup;
+      const idx = Number(lbTrigger.dataset.lightboxIndex) || 0;
+      if (group === 'profile') {
+        openLightbox(mediaState.profile.gallery, idx);
+      } else if (group.startsWith('project:')) {
+        const projId = group.slice('project:'.length);
+        openLightbox(mediaState.projects[projId] || [], idx);
+      }
+      return;
+    }
+
     const caseTrigger = event.target.closest('[data-open-case]');
     if (caseTrigger) {
       openCaseStudy(caseTrigger.dataset.openCase);
@@ -648,6 +1522,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (event.target === drawer) {
       closeCaseStudy();
+      return;
+    }
+
+    if (event.target === mediaModal) {
+      closeMediaManager();
+      return;
+    }
+
+    if (event.target === lightbox) {
+      closeLightbox();
       return;
     }
 
@@ -662,8 +1546,15 @@ document.addEventListener('DOMContentLoaded', () => {
   drawerClose?.addEventListener('click', closeCaseStudy);
 
   document.addEventListener('keydown', (event) => {
+    if (!lightbox?.hidden) {
+      if (event.key === 'Escape') closeLightbox();
+      else if (event.key === 'ArrowLeft') stepLightbox(-1);
+      else if (event.key === 'ArrowRight') stepLightbox(1);
+      return;
+    }
     if (event.key === 'Escape') {
-      closeCaseStudy();
+      if (!mediaModal?.hidden) closeMediaManager();
+      else closeCaseStudy();
       closeThemeMenu();
     }
   });

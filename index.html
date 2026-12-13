@@ -40,6 +40,15 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="theme-trigger media-trigger" id="openMediaBtn" type="button" title="Add or manage your photos and project pictures" data-open-media="profile">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <circle cx="8.5" cy="10" r="1.5"></circle>
+            <path d="M21 16l-5-5L5 19"></path>
+          </svg>
+          <span class="theme-trigger-label">Photos</span>
+        </button>
+
         <div class="theme-picker" id="themePicker">
           <button
             class="theme-trigger"
@@ -79,6 +88,7 @@
       <a href="#projects">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <button class="mobile-menu-btn" type="button" data-open-media="profile">Manage Photos</button>
       <a href="mailto:arlindo.mayoruc@gmail.com">Let's talk ↗</a>
     </div>
   </header>
@@ -89,9 +99,17 @@
       <div class="hero-ambient" aria-hidden="true"></div>
       <div class="container hero-layout">
         <div class="hero-intro">
-          <div class="eyebrow-row">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span class="mono-eyebrow">SOFTWARE, IOT &amp; QA DEVELOPER · BASED IN CEBU</span>
+          <div class="hero-profile-strip">
+            <div class="portrait-frame" id="heroPortrait">
+              <button class="portrait-placeholder" type="button" data-open-media="profile" title="Add your profile picture">
+                <span class="portrait-initials">AM</span>
+                <span class="portrait-add-badge" aria-hidden="true">+</span>
+              </button>
+            </div>
+            <div class="eyebrow-row">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span class="mono-eyebrow">SOFTWARE, IOT &amp; QA DEVELOPER · BASED IN CEBU</span>
+            </div>
           </div>
 
           <h1>
@@ -171,6 +189,22 @@
           <div class="tech-chip"><span class="chip-mark">CI</span><span class="chip-name">Docker &amp; GitHub Actions</span></div>
         </div>
       </div>
+
+      <!-- Personal Pictures Strip -->
+      <div class="container personal-gallery-block" id="personalGalleryBlock">
+        <div class="gallery-block-head">
+          <div>
+            <span class="mono-label">BEHIND THE CODE // MY PICTURES</span>
+            <h3>Snapshots &amp; Hardware Bench</h3>
+          </div>
+          <button class="btn btn-sm btn-secondary" type="button" data-open-media="profile">
+            + Add / Manage Pictures
+          </button>
+        </div>
+        <div class="personal-gallery-grid" id="personalGalleryGrid" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
     </section>
 
     <!-- 01 / PROJECTS: Editorial Full-Width Showcase Rows -->
@@ -192,10 +226,27 @@
           <button class="filter-btn" type="button" data-filter="qa" role="tab" aria-selected="false">QA &amp; Testing <span class="count">2</span></button>
           <button class="filter-btn" type="button" data-filter="iot" role="tab" aria-selected="false">IoT / ESP32 <span class="count">3</span></button>
           <button class="filter-btn" type="button" data-filter="ai-web" role="tab" aria-selected="false">AI &amp; Web <span class="count">3</span></button>
+          <button class="filter-btn filter-media-btn" type="button" data-open-media="projects">+ Add Project Photos</button>
         </div>
 
         <div class="project-rows" id="projectsList" aria-live="polite">
           <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+
+      <!-- Personal Pictures Strip -->
+      <div class="container personal-gallery-block" id="personalGalleryBlock">
+        <div class="gallery-block-head">
+          <div>
+            <span class="mono-label">BEHIND THE CODE // MY PICTURES</span>
+            <h3>Snapshots &amp; Hardware Bench</h3>
+          </div>
+          <button class="btn btn-sm btn-secondary" type="button" data-open-media="profile">
+            + Add / Manage Pictures
+          </button>
+        </div>
+        <div class="personal-gallery-grid" id="personalGalleryGrid" aria-live="polite">
+          <!-- Populated by script.js -->
         </div>
       </div>
     </section>
@@ -283,6 +334,22 @@
           </article>
         </div>
       </div>
+
+      <!-- Personal Pictures Strip -->
+      <div class="container personal-gallery-block" id="personalGalleryBlock">
+        <div class="gallery-block-head">
+          <div>
+            <span class="mono-label">BEHIND THE CODE // MY PICTURES</span>
+            <h3>Snapshots &amp; Hardware Bench</h3>
+          </div>
+          <button class="btn btn-sm btn-secondary" type="button" data-open-media="profile">
+            + Add / Manage Pictures
+          </button>
+        </div>
+        <div class="personal-gallery-grid" id="personalGalleryGrid" aria-live="polite">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
     </section>
 
     <!-- 03 / GET IN TOUCH -->
@@ -313,6 +380,22 @@
             <span class="meta-sep" aria-hidden="true">·</span>
             <span>Viber / Phone: <strong>+63 XXX-XXX-XXXX (Placeholder)</strong> — update in <code>index.html</code></span>
           </div>
+        </div>
+      </div>
+
+      <!-- Personal Pictures Strip -->
+      <div class="container personal-gallery-block" id="personalGalleryBlock">
+        <div class="gallery-block-head">
+          <div>
+            <span class="mono-label">BEHIND THE CODE // MY PICTURES</span>
+            <h3>Snapshots &amp; Hardware Bench</h3>
+          </div>
+          <button class="btn btn-sm btn-secondary" type="button" data-open-media="profile">
+            + Add / Manage Pictures
+          </button>
+        </div>
+        <div class="personal-gallery-grid" id="personalGalleryGrid" aria-live="polite">
+          <!-- Populated by script.js -->
         </div>
       </div>
     </section>
@@ -361,9 +444,78 @@
     </div>
   </div>
 
+  <!-- Media Manager Modal (My Pictures + Project Pictures) -->
+  <div class="modal-backdrop" id="mediaModal" hidden role="dialog" aria-modal="true" aria-labelledby="mediaModalTitle">
+    <div class="media-dialog">
+      <div class="media-head">
+        <div>
+          <span class="mono-label">MEDIA STUDIO // LOCAL + GITHUB PAGES</span>
+          <h3 id="mediaModalTitle">Manage Pictures</h3>
+        </div>
+        <button class="icon-btn" id="mediaModalClose" type="button" aria-label="Close media manager">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="media-tabs" role="tablist" aria-label="Media manager sections">
+        <button class="media-tab is-active" type="button" role="tab" aria-selected="true" data-media-tab="profile">
+          My Pictures
+        </button>
+        <button class="media-tab" type="button" role="tab" aria-selected="false" data-media-tab="projects">
+          Project Pictures
+        </button>
+      </div>
+
+      <div class="media-body" id="mediaModalBody">
+        <!-- Populated by script.js -->
+      </div>
+
+      <div class="media-foot">
+        <div class="media-foot-left">
+          <button class="btn btn-sm btn-secondary" id="exportMediaConfigBtn" type="button">
+            Export media-config.js ↓
+          </button>
+          <button class="btn btn-sm btn-ghost" id="clearLocalMediaBtn" type="button">
+            Reset Local Uploads
+          </button>
+        </div>
+        <button class="btn btn-sm btn-primary" id="mediaModalDone" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="icon-btn lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+    <button class="icon-btn lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <figure class="lightbox-stage">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-meta">
+        <span id="lightboxCaption"></span>
+        <span class="lightbox-counter" id="lightboxCounter"></span>
+      </figcaption>
+    </figure>
+    <button class="icon-btn lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next image">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
+
   <!-- Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <script src="media-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

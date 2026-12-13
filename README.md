@@ -32,8 +32,9 @@ A clean, zero-dependency portfolio website showcasing full-stack web application
 
 - Pure static **HTML, CSS, and Vanilla JS** — zero build step required, GitHub Pages ready (`.nojekyll` included)
 - **6 built-in color themes** (`Carbon Dark`, `Paper Light`, `Ocean`, `Espresso`, `Forest`, `Crimson`) with swatch picker, `localStorage` persistence, and system-theme detection
+- **Photos & Project Galleries (Media Studio)** — upload your portrait, personal photos, and multi-photo project galleries via drag-and-drop (saved in IndexedDB), zoom with a fullscreen Lightbox, and export `media-config.js` to publish photos permanently on GitHub Pages
 - **Interactive role/category filtering** (`All`, `Programmer`, `QA & Testing`, `IoT / ESP32`, `AI & Web`)
-- **Project detail modals** with full architecture overview, role breakdown, highlights, and tech stack
+- **Slide-over Case Study Drawer** with `#case-study/<id>` deep links, screenshot galleries, architecture overview, role breakdown, and tech stack
 - **One-click email copy** with toast notifications and responsive mobile navigation
 
 ---
@@ -44,6 +45,7 @@ Update the placeholder links and optional profile info whenever you're ready:
 
 1. **Social links, Resume PDF, Location & Education:** edit `index.html` (search for `Placeholder` or `Editable`).
 2. **Project live demos or CramRumble repo link:** edit the `PROJECTS` array in `script.js` (`repoUrl` and `liveUrl` fields).
+3. **Your Pictures & Project Screenshots:** click **Photos** in the navbar to upload/preview right in the browser, or place permanent image files inside `assets/profile/` and `assets/projects/<project>/` and update `media-config.js` (or use **Export media-config.js**). See `assets/README.md` for details.
 
 ---
 
