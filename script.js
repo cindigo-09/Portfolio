@@ -2,6 +2,45 @@
    Arlindo. — Portfolio Data, Workbench Ledger & Case-Study Drawer
    ========================================================================== */
 
+const THEMES = [
+  {
+    id: 'dark',
+    name: 'Carbon Dark',
+    themeColor: '#0b0d10',
+    swatches: ['#0b0d10', '#141820', '#34d399', '#f3f2ee']
+  },
+  {
+    id: 'light',
+    name: 'Paper Light',
+    themeColor: '#f6f5f0',
+    swatches: ['#f6f5f0', '#ffffff', '#059669', '#11151c']
+  },
+  {
+    id: 'ocean',
+    name: 'Ocean',
+    themeColor: '#0f2854',
+    swatches: ['#0F2854', '#1C4D8D', '#4988C4', '#BDE8F5']
+  },
+  {
+    id: 'espresso',
+    name: 'Espresso',
+    themeColor: '#fff8f0',
+    swatches: ['#FFF8F0', '#C08552', '#8C5A3C', '#4B2E2B']
+  },
+  {
+    id: 'forest',
+    name: 'Forest',
+    themeColor: '#091413',
+    swatches: ['#091413', '#285A48', '#408A71', '#B0E4CC']
+  },
+  {
+    id: 'crimson',
+    name: 'Crimson',
+    themeColor: '#5e0006',
+    swatches: ['#5E0006', '#9B0F06', '#D53E0F', '#EED9B9']
+  }
+];
+
 const PROJECTS = [
   {
     id: 'safedegrees',
@@ -43,15 +82,15 @@ const PROJECTS = [
       <svg viewBox="0 0 300 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="159" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <circle cx="96" cy="90" r="48" stroke="currentColor" stroke-opacity="0.14" stroke-width="8"/>
-        <path d="M58 119 A48 48 0 1 1 134 119" stroke="#34d399" stroke-width="8" stroke-linecap="round"/>
+        <path d="M58 119 A48 48 0 1 1 134 119" stroke="var(--accent)" stroke-width="8" stroke-linecap="round"/>
         <text x="96" y="86" text-anchor="middle" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700">34.2°C</text>
-        <text x="96" y="105" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">NORMAL RANGE</text>
-        <rect x="166" y="34" width="110" height="28" rx="7" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.35"/>
-        <text x="178" y="51" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9">PROBE: DS18B20</text>
+        <text x="96" y="105" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">NORMAL RANGE</text>
+        <rect x="166" y="34" width="110" height="28" rx="7" fill="var(--accent)" fill-opacity="0.12" stroke="var(--accent)" stroke-opacity="0.35"/>
+        <text x="178" y="51" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">PROBE: DS18B20</text>
         <rect x="166" y="72" width="110" height="28" rx="7" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.14"/>
         <text x="178" y="89" fill="currentColor" fill-opacity="0.8" font-family="JetBrains Mono, monospace" font-size="9">A2DP: VOICE OK</text>
-        <rect x="166" y="110" width="110" height="28" rx="7" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.35"/>
-        <text x="178" y="127" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="9">HOT LIMIT: 40°C</text>
+        <rect x="166" y="110" width="110" height="28" rx="7" fill="var(--amber)" fill-opacity="0.12" stroke="var(--amber)" stroke-opacity="0.35"/>
+        <text x="178" y="127" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="9">HOT LIMIT: 40°C</text>
       </svg>
     `
   },
@@ -93,12 +132,12 @@ const PROJECTS = [
       <svg viewBox="0 0 300 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <rect x="42" y="34" width="58" height="96" rx="12" stroke="currentColor" stroke-opacity="0.3" stroke-width="2"/>
-        <rect x="48" y="70" width="46" height="54" rx="7" fill="#34d399" fill-opacity="0.28" stroke="#34d399" stroke-opacity="0.7"/>
+        <rect x="48" y="70" width="46" height="54" rx="7" fill="var(--accent)" fill-opacity="0.28" stroke="var(--accent)" stroke-opacity="0.7"/>
         <rect x="61" y="22" width="20" height="12" rx="3" fill="currentColor" fill-opacity="0.35"/>
         <text x="122" y="54" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="24" font-weight="700">68%</text>
-        <text x="184" y="54" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11">340 g</text>
+        <text x="184" y="54" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="11">340 g</text>
         <rect x="122" y="68" width="146" height="8" rx="4" fill="currentColor" fill-opacity="0.1"/>
-        <rect x="122" y="68" width="99" height="8" rx="4" fill="#34d399"/>
+        <rect x="122" y="68" width="99" height="8" rx="4" fill="var(--accent)"/>
         <text x="122" y="98" fill="currentColor" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9">SCALE: HX711 LIVE</text>
         <text x="122" y="116" fill="currentColor" fill-opacity="0.55" font-family="JetBrains Mono, monospace" font-size="9">SYNC: 300ms CLOUD PUSH</text>
       </svg>
@@ -144,7 +183,7 @@ const PROJECTS = [
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
         <rect x="28" y="30" width="244" height="30" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16"/>
         <text x="42" y="49" fill="currentColor" fill-opacity="0.75" font-family="JetBrains Mono, monospace" font-size="9.5">"late-night rain, calm focus..."</text>
-        <g fill="#38bdf8">
+        <g fill="var(--sky)">
           <rect x="40" y="96" width="8" height="28" rx="4" fill-opacity="0.45"/>
           <rect x="56" y="82" width="8" height="42" rx="4" fill-opacity="0.75"/>
           <rect x="72" y="74" width="8" height="50" rx="4"/>
@@ -153,7 +192,7 @@ const PROJECTS = [
           <rect x="120" y="92" width="8" height="32" rx="4" fill-opacity="0.5"/>
         </g>
         <text x="150" y="93" fill="currentColor" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="600">Mood Match Ready</text>
-        <text x="150" y="111" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9">OPENROUTER + JAMENDO</text>
+        <text x="150" y="111" fill="var(--sky)" font-family="JetBrains Mono, monospace" font-size="9">OPENROUTER + JAMENDO</text>
       </svg>
     `
   },
@@ -195,16 +234,16 @@ const PROJECTS = [
     visual: `
       <svg viewBox="0 0 300 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
-        <rect x="26" y="34" width="66" height="40" rx="8" fill="#38bdf8" fill-opacity="0.12" stroke="#38bdf8" stroke-opacity="0.4"/>
-        <text x="59" y="57" text-anchor="middle" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="9">ESP32</text>
+        <rect x="26" y="34" width="66" height="40" rx="8" fill="var(--sky)" fill-opacity="0.14" stroke="var(--sky)" stroke-opacity="0.45"/>
+        <text x="59" y="57" text-anchor="middle" fill="var(--sky)" font-family="JetBrains Mono, monospace" font-size="9">ESP32</text>
         <path d="M92 54 H116" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8"/>
         <rect x="116" y="34" width="70" height="40" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.22"/>
         <text x="151" y="57" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9">API + AI</text>
         <path d="M186 54 H210" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.8"/>
-        <rect x="210" y="34" width="64" height="40" rx="8" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-opacity="0.4"/>
-        <text x="242" y="57" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="9">FLUTTER</text>
-        <rect x="26" y="94" width="248" height="38" rx="9" fill="#34d399" fill-opacity="0.09" stroke="#34d399" stroke-opacity="0.3"/>
-        <text x="42" y="117" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">QA SUITE: 115 TEST CASES VERIFIED</text>
+        <rect x="210" y="34" width="64" height="40" rx="8" fill="var(--accent)" fill-opacity="0.14" stroke="var(--accent)" stroke-opacity="0.45"/>
+        <text x="242" y="57" text-anchor="middle" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="9">FLUTTER</text>
+        <rect x="26" y="94" width="248" height="38" rx="9" fill="var(--accent)" fill-opacity="0.1" stroke="var(--accent)" stroke-opacity="0.34"/>
+        <text x="42" y="117" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">QA SUITE: 115 TEST CASES VERIFIED</text>
       </svg>
     `
   },
@@ -246,18 +285,18 @@ const PROJECTS = [
     visual: `
       <svg viewBox="0 0 300 165" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="8" y="8" width="284" height="149" rx="14" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-opacity="0.14"/>
-        <rect x="26" y="28" width="116" height="44" rx="9" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.38"/>
-        <text x="38" y="46" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="8.5">ROOM CODE</text>
+        <rect x="26" y="28" width="116" height="44" rx="9" fill="var(--amber)" fill-opacity="0.14" stroke="var(--amber)" stroke-opacity="0.4"/>
+        <text x="38" y="46" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="8.5">ROOM CODE</text>
         <text x="38" y="63" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">482 910</text>
         <rect x="154" y="28" width="120" height="44" rx="9" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.16"/>
         <text x="166" y="46" fill="currentColor" fill-opacity="0.65" font-family="JetBrains Mono, monospace" font-size="8.5">AI PARSER</text>
-        <text x="166" y="62" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">PDF → 10 MCQs</text>
+        <text x="166" y="62" fill="var(--accent)" font-family="JetBrains Mono, monospace" font-size="10">PDF → 10 MCQs</text>
         <rect x="26" y="86" width="76" height="44" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.15"/>
         <text x="64" y="112" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9">CRAM</text>
         <rect x="112" y="86" width="76" height="44" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.15"/>
         <text x="150" y="112" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono, monospace" font-size="9">PARTY</text>
-        <rect x="198" y="86" width="76" height="44" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-opacity="0.35"/>
-        <text x="236" y="112" text-anchor="middle" fill="#f59e0b" font-family="JetBrains Mono, monospace" font-size="9">2v2 TEAM</text>
+        <rect x="198" y="86" width="76" height="44" rx="8" fill="var(--amber)" fill-opacity="0.14" stroke="var(--amber)" stroke-opacity="0.4"/>
+        <text x="236" y="112" text-anchor="middle" fill="var(--amber)" font-family="JetBrains Mono, monospace" font-size="9">2v2 TEAM</text>
       </svg>
     `
   }
@@ -494,14 +533,82 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Theme toggle
-  const themeToggle = document.getElementById('themeToggle');
-  themeToggle?.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('portfolio-theme', next);
-    showToast(`Switched to ${next} theme`);
+  // Theme picker
+  const themePicker = document.getElementById('themePicker');
+  const themePickerBtn = document.getElementById('themePickerBtn');
+  const themeMenu = document.getElementById('themeMenu');
+  const themeTriggerDots = document.getElementById('themeTriggerDots');
+  const themeTriggerLabel = document.getElementById('themeTriggerLabel');
+
+  function applyTheme(themeId, announce = false) {
+    const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+    document.documentElement.setAttribute('data-theme', theme.id);
+    localStorage.setItem('portfolio-theme', theme.id);
+
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', theme.themeColor);
+
+    if (themeTriggerDots) {
+      themeTriggerDots.innerHTML = theme.swatches
+        .slice(0, 3)
+        .map((hex) => `<span style="background:${hex}"></span>`)
+        .join('');
+    }
+    if (themeTriggerLabel) {
+      themeTriggerLabel.textContent = theme.name;
+    }
+
+    if (themeMenu) {
+      themeMenu.innerHTML = THEMES.map((item) => {
+        const active = item.id === theme.id;
+        return `
+          <button
+            class="theme-option${active ? ' is-active' : ''}"
+            type="button"
+            role="option"
+            aria-selected="${active}"
+            data-theme-select="${item.id}"
+          >
+            <span class="theme-option-name">${item.name}</span>
+            <span class="theme-swatches" aria-hidden="true">
+              ${item.swatches.map((hex) => `<span style="background:${hex}"></span>`).join('')}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    if (announce) {
+      showToast(`Theme switched to ${theme.name}`);
+    }
+  }
+
+  function closeThemeMenu() {
+    if (!themeMenu || themeMenu.hidden) return;
+    themeMenu.hidden = true;
+    themePickerBtn?.setAttribute('aria-expanded', 'false');
+  }
+
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark', false);
+
+  themePickerBtn?.addEventListener('click', () => {
+    if (!themeMenu) return;
+    const isOpen = !themeMenu.hidden;
+    themeMenu.hidden = isOpen;
+    themePickerBtn.setAttribute('aria-expanded', String(!isOpen));
+  });
+
+  themeMenu?.addEventListener('click', (event) => {
+    const option = event.target.closest('[data-theme-select]');
+    if (!option) return;
+    applyTheme(option.dataset.themeSelect, true);
+    closeThemeMenu();
+  });
+
+  document.addEventListener('click', (event) => {
+    if (themePicker && !themePicker.contains(event.target)) {
+      closeThemeMenu();
+    }
   });
 
   // Mobile menu
@@ -555,6 +662,9 @@ document.addEventListener('DOMContentLoaded', () => {
   drawerClose?.addEventListener('click', closeCaseStudy);
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeCaseStudy();
+    if (event.key === 'Escape') {
+      closeCaseStudy();
+      closeThemeMenu();
+    }
   });
 });

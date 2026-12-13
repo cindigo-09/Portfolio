@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
+      const valid = ['dark', 'light', 'ocean', 'espresso', 'forest', 'crimson'];
       const saved = localStorage.getItem('portfolio-theme');
-      if (saved === 'light' || saved === 'dark') {
+      if (saved && valid.includes(saved)) {
         document.documentElement.setAttribute('data-theme', saved);
       } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
         document.documentElement.setAttribute('data-theme', 'light');
@@ -39,15 +40,28 @@
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme" title="Switch light / dark theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+        <div class="theme-picker" id="themePicker">
+          <button
+            class="theme-trigger"
+            id="themePickerBtn"
+            type="button"
+            aria-label="Choose color theme"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="themeMenu"
+            title="Switch color theme"
+          >
+            <span class="theme-trigger-dots" id="themeTriggerDots" aria-hidden="true"></span>
+            <span class="theme-trigger-label" id="themeTriggerLabel">Theme</span>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5"></path>
+            </svg>
+          </button>
+
+          <div class="theme-menu" id="themeMenu" role="listbox" aria-label="Color themes" hidden>
+            <!-- Populated by script.js -->
+          </div>
+        </div>
 
         <a class="btn btn-sm btn-primary nav-talk" href="mailto:arlindo.mayoruc@gmail.com">Let's talk ↗</a>
 

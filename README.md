@@ -31,7 +31,7 @@ A clean, zero-dependency portfolio website showcasing full-stack web application
 ## Features of This Portfolio Site
 
 - Pure static **HTML, CSS, and Vanilla JS** — zero build step required, GitHub Pages ready (`.nojekyll` included)
-- **Dark & Light theme toggle** with `localStorage` persistence and system-theme detection
+- **6 built-in color themes** (`Carbon Dark`, `Paper Light`, `Ocean`, `Espresso`, `Forest`, `Crimson`) with swatch picker, `localStorage` persistence, and system-theme detection
 - **Interactive role/category filtering** (`All`, `Programmer`, `QA & Testing`, `IoT / ESP32`, `AI & Web`)
 - **Project detail modals** with full architecture overview, role breakdown, highlights, and tech stack
 - **One-click email copy** with toast notifications and responsive mobile navigation
