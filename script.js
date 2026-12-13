@@ -51,16 +51,16 @@ const PROJECTS = [
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'iot'],
-    codeLabel: 'IOT-01 // ESP32 + FLUTTER',
+    codeLabel: 'ESP32 + Flutter',
     repoUrl: 'https://github.com/cindigo-09/SafeDegrees-ESP32_Project',
     liveUrl: 'https://safedegrees.onrender.com/',
     liveLabel: 'Live website',
     summary:
-      'Monitors water temperature in real time using a waterproof DS18B20 probe and an ESP32 microcontroller, alerting users through a Flutter mobile app, live cloud dashboard, and paired Bluetooth A2DP voice speaker whenever water becomes dangerously hot or cold.',
+      'Monitors water temperature in real time using a waterproof DS18B20 probe and an ESP32 microcontroller, alerting users through a Flutter mobile app, cloud dashboard, and paired Bluetooth A2DP speaker when water gets too hot or cold.',
     highlights: [
-      'Designed with Dysesthesia accessibility in mind—pairing spoken Bluetooth alerts ("It’s hot!" / "It’s cold!") with clear visual dials and mobile notifications.',
-      'Auto-discovers the ESP32 on local Wi-Fi via mDNS and UDP broadcast, then switches seamlessly to the Render + Supabase cloud dashboard when away on mobile data.',
-      'Ships with an Android home-screen widget, PDF event history export, secret demo/test mode, and automated signed APK builds through GitHub Actions.'
+      'Built for users with dysesthesia, pairing spoken Bluetooth alerts ("It’s hot!" / "It’s cold!") with clear visual dials and mobile notifications.',
+      'Auto-discovers the ESP32 on local Wi-Fi via mDNS and UDP broadcast, then switches to the Render + Supabase cloud dashboard when on mobile data.',
+      'Includes an Android home-screen widget, PDF event history export, demo/test mode, and automated signed APK builds through GitHub Actions.'
     ],
     architecture:
       'Waterproof DS18B20 Probe → ESP32-WROOM-32 Firmware (Captive Wi-Fi Portal, HTTP API, Bluetooth A2DP Voice) → Flutter Mobile Client (Android/iOS) + Node.js & Supabase Cloud Dashboard deployed on Render.',
@@ -103,7 +103,7 @@ const PROJECTS = [
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'iot'],
-    codeLabel: 'IOT-02 // ESP32 + HX711',
+    codeLabel: 'ESP32 + HX711',
     repoUrl: 'https://github.com/cindigo-09/RestockSense-ESP32_Project',
     liveUrl: null,
     liveLabel: 'Live website',
@@ -152,12 +152,12 @@ const PROJECTS = [
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'ai-web'],
-    codeLabel: 'WEB-03 // REACT + OPENROUTER',
+    codeLabel: 'React + OpenRouter',
     repoUrl: 'https://github.com/cindigo-09/musika.ai',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'An intelligent web-based music player crafted as a digital grimoire that solves curation fatigue by interpreting natural-language mood prompts with AI and streaming matching tracks in seconds.',
+      'Web music player that reduces curation fatigue by matching natural-language mood prompts to playable tracks using OpenRouter AI and the Jamendo streaming API.',
     highlights: [
       'Integrates OpenRouter AI for natural-language mood interpretation and Jamendo API for playable music discovery.',
       'Full-stack React 19 + Vite frontend connected to a Node.js / Express 5 backend and Supabase persistence.',
@@ -206,21 +206,21 @@ const PROJECTS = [
     role: 'QA Tester & Supporting Programmer',
     roleTone: 'hybrid',
     filters: ['qa', 'iot', 'ai-web'],
-    codeLabel: 'THESIS // AI-IOT + 115 QA CASES',
+    codeLabel: 'AI-IoT · 115 QA Cases',
     repoUrl: 'https://github.com/cindigo-09/AquaGas-CAPSTONE',
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'Capstone AI-IoT platform designed to track organic waste conversion efficiency, monitor live biogas parameters from ESP32 sensors, predict methane yield through a Python FastAPI ML service, and compute optimal waste collection routes.',
+      'Capstone AI-IoT platform that tracks organic waste conversion efficiency, monitors live biogas readings from ESP32 sensors, predicts methane yield via Python FastAPI, and computes waste collection routes.',
     highlights: [
       'Executed and validated structured QA across 115 documented unit, integration, and end-to-end test cases.',
       'Contributed supporting programming work alongside the primary developers across Flutter and backend flows.',
-      'Spans a production-grade stack: Flutter, TypeScript/Express, Python FastAPI, PostgreSQL/TimescaleDB, Redis, ESP32, and Docker.'
+      'Built with Flutter, TypeScript/Express, Python FastAPI, PostgreSQL/TimescaleDB, Redis, ESP32, and Docker.'
     ],
     architecture:
       'ESP32-WROOM-32D Telemetry → Node.js / Express Gateway (REST + WebSockets) → Python FastAPI AI Microservice + Redis Pub/Sub + PostgreSQL / TimescaleDB → Flutter Mobile Client.',
     roleDetails:
-      'Served primarily as QA Tester—validating telemetry pipelines, auth/OTP flows, admin controls, emergency alarms, and 115 test cases—while pitching in as a supporting programmer on bug fixes and refinements.',
+      'Served primarily as QA Tester, validating telemetry pipelines, auth/OTP flows, admin controls, emergency alarms, and 115 test cases, while contributing supporting bug fixes and refinements.',
     stack: [
       'QA Testing (115 Cases)',
       'Flutter',
@@ -257,7 +257,7 @@ const PROJECTS = [
     role: 'QA Tester',
     roleTone: 'qa',
     filters: ['qa', 'ai-web'],
-    codeLabel: 'QA-05 // GEMINI AI + SOCKET.IO',
+    codeLabel: 'Gemini AI + Socket.io',
     repoUrl: 'https://github.com/antonialexis/cramrumble',
     liveUrl: null,
     liveLabel: 'Live website',
@@ -646,14 +646,13 @@ function renderLedger() {
 
   ledger.innerHTML = ordered
     .map(
-      (project, idx) => `
+      (project) => `
         <li class="ledger-item">
           <button class="ledger-btn" type="button" data-open-case="${project.id}">
-            <span class="ledger-num">${String(idx + 1).padStart(2, '0')}</span>
             <span class="ledger-meta">
               <span class="ledger-title-row">
                 <span class="ledger-title">${project.title}</span>
-                ${project.pinned ? '<span class="ledger-pin-badge">Pinned · Thesis</span>' : ''}
+                ${project.pinned ? '<span class="ledger-pin-badge">Capstone</span>' : ''}
               </span>
               <span class="ledger-role">${project.role}</span>
             </span>
@@ -999,7 +998,7 @@ function renderProjects(filter = currentFilter) {
 
           <div class="row-body">
             <div class="row-meta-top">
-              <span class="row-category">${project.num} · ${project.category}</span>
+              <span class="row-category">${project.category}</span>
             </div>
 
             <h3>${project.title}</h3>
