@@ -199,13 +199,14 @@ const PROJECTS = [
   {
     id: 'aquagas',
     num: '04',
+    pinned: true,
     title: 'AquaGas (Capstone)',
     tagline: 'Smart AI-IoT biogas monitoring ecosystem with methane yield prediction & collection routing.',
-    category: 'CAPSTONE · AI-IOT · QA',
+    category: 'THESIS · CAPSTONE · AI-IOT · QA',
     role: 'QA Tester & Supporting Programmer',
     roleTone: 'hybrid',
     filters: ['qa', 'iot', 'ai-web'],
-    codeLabel: 'CAP-04 // AI-IOT + 115 QA CASES',
+    codeLabel: 'THESIS // AI-IOT + 115 QA CASES',
     repoUrl: 'https://github.com/cindigo-09/AquaGas-CAPSTONE',
     liveUrl: null,
     liveLabel: 'Live website',
@@ -389,8 +390,12 @@ let mediaState = normalizeMediaState(window.PORTFOLIO_MEDIA);
 let currentFilter = 'all';
 let openCaseProjectId = null;
 let activeMediaTab = 'profile';
-let activeMediaProjectId = PROJECTS[0].id;
+let activeMediaProjectId = 'aquagas';
 const projectSelectedThumb = {};
+let capstoneSlideIdx = 0;
+let capstoneAutoplay = true;
+let capstoneHovering = false;
+let capstoneTimer = null;
 
 function openMediaDb() {
   return new Promise((resolve, reject) => {
@@ -623,31 +628,320 @@ function renderLedger() {
   const ledger = document.getElementById('ledgerList');
   if (!ledger) return;
 
-  ledger.innerHTML = PROJECTS.map(
-    (project) => `
-      <li class="ledger-item">
-        <button class="ledger-btn" type="button" data-open-case="${project.id}">
-          <span class="ledger-num">${project.num}</span>
-          <span class="ledger-meta">
-            <span class="ledger-title">${project.title}</span>
-            <span class="ledger-role">${project.role}</span>
+  const ordered = [
+    ...PROJECTS.filter((p) => p.pinned),
+    ...PROJECTS.filter((p) => !p.pinned)
+  ];
+
+  ledger.innerHTML = ordered
+    .map(
+      (project, idx) => `
+        <li class="ledger-item">
+          <button class="ledger-btn" type="button" data-open-case="${project.id}">
+            <span class="ledger-num">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="ledger-meta">
+              <span class="ledger-title-row">
+                <span class="ledger-title">${project.title}</span>
+                ${project.pinned ? '<span class="ledger-pin-badge">Pinned · Thesis</span>' : ''}
+              </span>
+              <span class="ledger-role">${project.role}</span>
+            </span>
+            <span class="ledger-arrow" aria-hidden="true">↗</span>
+          </button>
+        </li>
+      `
+    )
+    .join('');
+}
+
+function stopCapstoneAutoplay() {
+  if (capstoneTimer) {
+    clearInterval(capstoneTimer);
+    capstoneTimer = null;
+  }
+}
+
+function startCapstoneAutoplay() {
+  stopCapstoneAutoplay();
+  const photos = mediaState.projects.aquagas || [];
+  if (!capstoneAutoplay || photos.length <= 1) return;
+
+  capstoneTimer = setInterval(() => {
+    const isOverlayOpen =
+      (drawer && !drawer.hidden) ||
+      (mediaModal && !mediaModal.hidden) ||
+      (lightbox && !lightbox.hidden);
+    if (capstoneHovering || isOverlayOpen) return;
+    goToCapstoneSlide(capstoneSlideIdx + 1);
+  }, 4800);
+}
+
+function goToCapstoneSlide(targetIndex) {
+  const photos = mediaState.projects.aquagas || [];
+  if (!photos.length) return;
+
+  capstoneSlideIdx = ((targetIndex % photos.length) + photos.length) % photos.length;
+
+  const track = document.getElementById('capstoneCarouselTrack');
+  const captionEl = document.getElementById('capstoneCarouselCaption');
+  const counterEl = document.getElementById('capstoneCarouselCounter');
+
+  if (track) {
+    track.style.transform = `translateX(-${capstoneSlideIdx * 100}%)`;
+  }
+  if (captionEl) {
+    captionEl.textContent = photos[capstoneSlideIdx].caption || `AquaGas Capstone — Photo ${capstoneSlideIdx + 1}`;
+  }
+  if (counterEl) {
+    counterEl.textContent = `${capstoneSlideIdx + 1} / ${photos.length}`;
+  }
+
+  document.querySelectorAll('[data-carousel-goto]').forEach((el) => {
+    const active = Number(el.dataset.carouselGoto) === capstoneSlideIdx;
+    el.classList.toggle('is-active', active);
+    if (el.hasAttribute('aria-current')) {
+      el.setAttribute('aria-current', active ? 'true' : 'false');
+    }
+  });
+}
+
+function renderPinnedCapstone(filter = currentFilter) {
+  const wrap = document.getElementById('pinnedCapstone');
+  if (!wrap) return;
+
+  const capstone = PROJECTS.find((p) => p.pinned);
+  if (!capstone || (filter !== 'all' && !capstone.filters.includes(filter))) {
+    stopCapstoneAutoplay();
+    wrap.innerHTML = '';
+    return;
+  }
+
+  const photos = mediaState.projects[capstone.id] || [];
+  if (capstoneSlideIdx >= photos.length) capstoneSlideIdx = 0;
+
+  let carouselMarkup = '';
+  if (photos.length) {
+    const currentPhoto = photos[capstoneSlideIdx];
+    const hasMultiple = photos.length > 1;
+    carouselMarkup = `
+      <div class="carousel-viewport" id="capstoneViewport">
+        <div class="carousel-track" id="capstoneCarouselTrack" style="transform: translateX(-${capstoneSlideIdx * 100}%)">
+          ${photos
+            .map(
+              (photo, idx) => `
+                <div class="carousel-slide">
+                  <button
+                    class="carousel-slide-btn"
+                    type="button"
+                    data-lightbox-group="project:${capstone.id}"
+                    data-lightbox-index="${idx}"
+                    title="Click to zoom photo"
+                  >
+                    <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption || `AquaGas Capstone photo ${idx + 1}`)}" loading="lazy" />
+                  </button>
+                </div>
+              `
+            )
+            .join('')}
+        </div>
+
+        ${
+          hasMultiple
+            ? `
+              <button class="carousel-arrow is-prev" type="button" data-carousel-step="-1" aria-label="Previous capstone photo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button class="carousel-arrow is-next" type="button" data-carousel-step="1" aria-label="Next capstone photo">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6"></path>
+                </svg>
+              </button>
+            `
+            : ''
+        }
+
+        <div class="carousel-overlay-bar">
+          <span class="carousel-caption" id="capstoneCarouselCaption">
+            ${escapeHtml(currentPhoto.caption || `AquaGas Capstone — Photo ${capstoneSlideIdx + 1}`)}
           </span>
-          <span class="ledger-arrow" aria-hidden="true">↗</span>
+          <div class="carousel-overlay-right">
+            <span class="carousel-counter" id="capstoneCarouselCounter">${capstoneSlideIdx + 1} / ${photos.length}</span>
+            ${
+              hasMultiple
+                ? `<button class="carousel-play-btn" type="button" data-carousel-toggle-play="true" aria-label="Toggle carousel autoplay">
+                    ${capstoneAutoplay ? 'Pause' : 'Play'}
+                  </button>`
+                : ''
+            }
+          </div>
+        </div>
+      </div>
+
+      ${
+        hasMultiple
+          ? `
+            <div class="carousel-controls-row">
+              <div class="carousel-dots" role="tablist" aria-label="Capstone slides">
+                ${photos
+                  .map(
+                    (_, idx) => `
+                      <button
+                        class="carousel-dot${idx === capstoneSlideIdx ? ' is-active' : ''}"
+                        type="button"
+                        data-carousel-goto="${idx}"
+                        aria-label="Go to slide ${idx + 1}"
+                        aria-current="${idx === capstoneSlideIdx ? 'true' : 'false'}"
+                      ></button>
+                    `
+                  )
+                  .join('')}
+              </div>
+              <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${capstone.id}">
+                Manage Carousel (${photos.length})
+              </button>
+            </div>
+
+            <div class="carousel-thumbs">
+              ${photos
+                .map(
+                  (photo, idx) => `
+                    <button
+                      class="carousel-thumb${idx === capstoneSlideIdx ? ' is-active' : ''}"
+                      type="button"
+                      data-carousel-goto="${idx}"
+                      aria-label="Select slide ${idx + 1}"
+                    >
+                      <img src="${escapeHtml(photo.src)}" alt="" loading="lazy" />
+                    </button>
+                  `
+                )
+                .join('')}
+            </div>
+          `
+          : `
+            <div class="carousel-controls-row">
+              <span class="row-index">Add more photos to enable sliding carousel</span>
+              <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${capstone.id}">
+                + Add More Photos
+              </button>
+            </div>
+          `
+      }
+    `;
+  } else {
+    carouselMarkup = `
+      <div class="carousel-viewport">
+        <div class="carousel-empty-stage">
+          ${capstone.visual}
+        </div>
+      </div>
+      <div class="carousel-empty-cta">
+        <span>Upload thesis screenshots, ESP32 prototype photos, or defense moments to activate the sliding carousel.</span>
+        <button class="btn btn-sm btn-primary" type="button" data-open-media="projects" data-media-project="${capstone.id}">
+          + Add Capstone Photos
         </button>
-      </li>
-    `
-  ).join('');
+      </div>
+    `;
+  }
+
+  wrap.innerHTML = `
+    <article class="capstone-card" id="project-${capstone.id}">
+      <div class="capstone-banner">
+        <span class="pin-pill">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 17v5"></path>
+            <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"></path>
+          </svg>
+          Pinned · Thesis / Capstone Project
+        </span>
+        <div class="capstone-banner-meta">
+          <span class="row-index">${capstone.codeLabel}</span>
+          <span class="${roleBadgeClass(capstone.roleTone)}">${capstone.role}</span>
+        </div>
+      </div>
+
+      <div class="capstone-layout">
+        <div class="capstone-carousel-col">
+          ${carouselMarkup}
+        </div>
+
+        <div class="capstone-body-col">
+          <span class="row-category">${capstone.category}</span>
+          <h3>${capstone.title}</h3>
+          <p class="capstone-subtitle">${capstone.tagline}</p>
+          <p class="row-summary">${capstone.summary}</p>
+
+          <ul class="capstone-highlights">
+            ${capstone.highlights.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
+
+          <ul class="tag-list" aria-label="Capstone tech stack">
+            ${capstone.stack.map((tech) => `<li>${tech}</li>`).join('')}
+          </ul>
+
+          <div class="row-actions">
+            <button class="btn btn-sm btn-primary" type="button" data-open-case="${capstone.id}">
+              Case study ↗
+            </button>
+            <a class="btn btn-sm btn-secondary" href="${capstone.repoUrl}" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+            <button class="btn btn-sm btn-ghost" type="button" data-open-media="projects" data-media-project="${capstone.id}">
+              ${photos.length ? `Carousel Photos (${photos.length})` : '+ Carousel Photos'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+
+  // Bind hover pause & touch swipe on carousel viewport
+  const viewport = document.getElementById('capstoneViewport');
+  if (viewport && photos.length > 1) {
+    viewport.addEventListener('mouseenter', () => {
+      capstoneHovering = true;
+    });
+    viewport.addEventListener('mouseleave', () => {
+      capstoneHovering = false;
+    });
+    let touchStartX = 0;
+    viewport.addEventListener(
+      'touchstart',
+      (e) => {
+        touchStartX = e.touches[0]?.clientX || 0;
+      },
+      { passive: true }
+    );
+    viewport.addEventListener(
+      'touchend',
+      (e) => {
+        const endX = e.changedTouches[0]?.clientX || 0;
+        const dx = endX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          goToCapstoneSlide(capstoneSlideIdx + (dx < 0 ? 1 : -1));
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  startCapstoneAutoplay();
 }
 
 function renderProjects(filter = currentFilter) {
   currentFilter = filter;
+  renderPinnedCapstone(filter);
+
   const container = document.getElementById('projectsList');
   if (!container) return;
 
+  const nonPinned = PROJECTS.filter((project) => !project.pinned);
   const visible =
     filter === 'all'
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.filters.includes(filter));
+      ? nonPinned
+      : nonPinned.filter((project) => project.filters.includes(filter));
 
   container.innerHTML = visible
     .map((project, idx) => {
@@ -1492,6 +1786,29 @@ document.addEventListener('DOMContentLoaded', async () => {
       const [projId, rawIdx] = thumbBtn.dataset.selectThumb.split(':');
       projectSelectedThumb[projId] = Number(rawIdx) || 0;
       renderProjects(currentFilter);
+      return;
+    }
+
+    const carouselStep = event.target.closest('[data-carousel-step]');
+    if (carouselStep) {
+      goToCapstoneSlide(capstoneSlideIdx + Number(carouselStep.dataset.carouselStep));
+      startCapstoneAutoplay();
+      return;
+    }
+
+    const carouselGoto = event.target.closest('[data-carousel-goto]');
+    if (carouselGoto) {
+      goToCapstoneSlide(Number(carouselGoto.dataset.carouselGoto) || 0);
+      startCapstoneAutoplay();
+      return;
+    }
+
+    const carouselTogglePlay = event.target.closest('[data-carousel-toggle-play]');
+    if (carouselTogglePlay) {
+      capstoneAutoplay = !capstoneAutoplay;
+      carouselTogglePlay.textContent = capstoneAutoplay ? 'Pause' : 'Play';
+      if (capstoneAutoplay) startCapstoneAutoplay();
+      else stopCapstoneAutoplay();
       return;
     }
 
