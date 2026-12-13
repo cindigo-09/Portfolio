@@ -92,8 +92,8 @@
   --amber-dim: rgba(251, 211, 141, 0.14);
   --amber-border: rgba(251, 211, 141, 0.36);
 
-  --sky: #4988c4;
-  --sky-dim: rgba(73, 136, 196, 0.22);
+  --sky: #7cc0eb;
+  --sky-dim: rgba(73, 136, 196, 0.24);
   --sky-border: rgba(189, 232, 245, 0.36);
 
   --shadow-sm: 0 6px 24px rgba(6, 17, 40, 0.35);
@@ -152,8 +152,8 @@
   --amber-dim: rgba(233, 196, 106, 0.14);
   --amber-border: rgba(233, 196, 106, 0.35);
 
-  --sky: #408a71;
-  --sky-dim: rgba(64, 138, 113, 0.22);
+  --sky: #6fc4a4;
+  --sky-dim: rgba(64, 138, 113, 0.24);
   --sky-border: rgba(176, 228, 204, 0.36);
 
   --shadow-sm: 0 6px 24px rgba(3, 10, 9, 0.36);
