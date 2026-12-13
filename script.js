@@ -1,32 +1,32 @@
 /* ==========================================================================
-   Arlindo B. Mayor Jr. — Portfolio Data & Interactive UI
+   Arlindo. — Portfolio Data, Workbench Ledger & Case-Study Drawer
    ========================================================================== */
 
 const PROJECTS = [
   {
     id: 'safedegrees',
+    num: '01',
     title: 'SafeDegrees',
     tagline: 'Real-time ESP32 water temperature monitoring & accessibility alarm ecosystem.',
-    category: 'IoT · Mobile · Cloud',
+    category: 'IOT · MOBILE · CLOUD',
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'iot'],
-    featured: true,
     codeLabel: 'IOT-01 // ESP32 + FLUTTER',
     repoUrl: 'https://github.com/cindigo-09/SafeDegrees-ESP32_Project',
     liveUrl: 'https://safedegrees.onrender.com/',
-    liveLabel: 'Live Web Dashboard',
+    liveLabel: 'Live website',
     summary:
-      'Monitors water temperature with a waterproof DS18B20 probe and ESP32, alerting users via a Flutter mobile app, live web dashboard, and paired Bluetooth A2DP speaker when water gets dangerously hot or cold.',
+      'Monitors water temperature in real time using a waterproof DS18B20 probe and an ESP32 microcontroller, alerting users through a Flutter mobile app, live cloud dashboard, and paired Bluetooth A2DP voice speaker whenever water becomes dangerously hot or cold.',
     highlights: [
-      'Designed with Dysesthesia accessibility in mind—combining audio voice alerts, visual dials, and phone notifications.',
-      'Auto-discovers the ESP32 on local Wi-Fi (mDNS + UDP broadcast) and seamlessly falls back to the Render/Supabase cloud dashboard.',
-      'Includes an Android home-screen widget, PDF event history export, and automated APK releases via GitHub Actions.'
+      'Designed with Dysesthesia accessibility in mind—pairing spoken Bluetooth alerts ("It’s hot!" / "It’s cold!") with clear visual dials and mobile notifications.',
+      'Auto-discovers the ESP32 on local Wi-Fi via mDNS and UDP broadcast, then switches seamlessly to the Render + Supabase cloud dashboard when away on mobile data.',
+      'Ships with an Android home-screen widget, PDF event history export, secret demo/test mode, and automated signed APK builds through GitHub Actions.'
     ],
     architecture:
-      'Waterproof DS18B20 sensor → ESP32-WROOM-32 firmware (Bluetooth A2DP voice playback, captive-portal Wi-Fi setup, HTTP API) → Flutter Android/iOS app + Node.js/Supabase cloud dashboard hosted on Render.',
+      'Waterproof DS18B20 Probe → ESP32-WROOM-32 Firmware (Captive Wi-Fi Portal, HTTP API, Bluetooth A2DP Voice) → Flutter Mobile Client (Android/iOS) + Node.js & Supabase Cloud Dashboard deployed on Render.',
     roleDetails:
-      'Built core firmware, mobile UI/telemetry flows, cloud ingestion pipeline, demo/test modes, PDF export, and automated Android APK CI/CD releases.',
+      'Worked as Programmer across the ESP32 firmware, Flutter mobile UI & local/cloud telemetry sync, Node.js ingestion pipeline, PDF export, and GitHub Actions APK release automation.',
     stack: [
       'Flutter',
       'Dart',
@@ -57,28 +57,28 @@ const PROJECTS = [
   },
   {
     id: 'restocksense',
+    num: '02',
     title: 'RestockSense',
     tagline: 'ESP32 + HX711 load-cell monitor for real-time facility handsoap & supply tracking.',
-    category: 'IoT · Web Service',
+    category: 'IOT · WEB SERVICE',
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'iot'],
-    featured: false,
     codeLabel: 'IOT-02 // ESP32 + HX711',
     repoUrl: 'https://github.com/cindigo-09/RestockSense-ESP32_Project',
     liveUrl: null,
-    liveLabel: 'Live Demo (Placeholder)',
+    liveLabel: 'Live website',
     summary:
-      'Tracks handsoap dispenser weight in real time using an ESP32 DevKit and HX711 load cell, pushing smoothed gram and percentage readings to a clean web dashboard so staff know exactly when to restock.',
+      'Monitors facility handsoap and dispenser supply levels in real time using an ESP32 DevKit paired with an HX711 load cell scale, streaming smoothed gram and fill-percentage readings to a clean web dashboard so maintenance teams know when to refill.',
     highlights: [
-      'Zero-config captive-portal Wi-Fi provisioning (RestockSense AP & restocksense.local) with physical BOOT-button reset.',
-      'Responsive scale smoothing tuned to filter jitter while snapping immediately on real dispense events.',
-      'Lightweight Node.js web service and animated SVG dispenser dashboard ready for Render deployment.'
+      'Zero-config captive-portal Wi-Fi setup (RestockSense AP and restocksense.local) plus physical BOOT-button Wi-Fi reset.',
+      'Tuned weight smoothing filters out sensor noise while snapping immediately to real dispense changes.',
+      'Lightweight Node.js web service paired with a custom animated SVG dispenser dashboard ready for Render.'
     ],
     architecture:
-      'HX711 24-bit ADC + Load Cell → ESP32 firmware (captive portal, mDNS, 300 ms cloud push) → Node.js HTTP server & live browser dashboard.',
+      'HX711 24-bit Load Cell ADC → ESP32 Firmware (Captive Wi-Fi Portal, mDNS, 300 ms Cloud Push) → Node.js HTTP Service & Live Browser Dashboard.',
     roleDetails:
-      'Programmed the ESP32 + HX711 firmware, Wi-Fi captive portal flow, Node.js ingestion server, and live web UI.',
+      'Programmed the ESP32 + HX711 firmware, Wi-Fi provisioning portal, Node.js telemetry server, and interactive frontend dashboard.',
     stack: [
       'ESP32',
       'C++ / Arduino',
@@ -106,28 +106,28 @@ const PROJECTS = [
   },
   {
     id: 'musika-ai',
+    num: '03',
     title: 'Musika.AI',
     tagline: 'Mood-driven AI web music player solving curation fatigue through NLP.',
-    category: 'AI · Full-Stack Web',
+    category: 'AI · FULL-STACK WEB',
     role: 'Programmer',
     roleTone: 'programmer',
     filters: ['programmer', 'ai-web'],
-    featured: false,
     codeLabel: 'WEB-03 // REACT + OPENROUTER',
     repoUrl: 'https://github.com/cindigo-09/musika.ai',
     liveUrl: null,
-    liveLabel: 'Live App (Placeholder)',
+    liveLabel: 'Live website',
     summary:
-      'An intelligent web music player styled as a digital grimoire that interprets a listener’s mood via natural language processing and curates playable tracks in seconds.',
+      'An intelligent web-based music player crafted as a digital grimoire that solves curation fatigue by interpreting natural-language mood prompts with AI and streaming matching tracks in seconds.',
     highlights: [
-      'Uses OpenRouter AI to map free-form mood prompts to curated music discovery via the Jamendo API.',
-      'Full-stack React 19 + Vite frontend paired with an Express 5 backend and Supabase persistence.',
-      'Includes listening analytics visualizations (Chart.js) and PDF / CSV report exports.'
+      'Integrates OpenRouter AI for natural-language mood interpretation and Jamendo API for playable music discovery.',
+      'Full-stack React 19 + Vite frontend connected to a Node.js / Express 5 backend and Supabase persistence.',
+      'Features interactive listening analytics via Chart.js plus PDF and CSV export workflows.'
     ],
     architecture:
-      'React 19 + Vite client (Bootstrap, Chart.js, jsPDF, PapaParse) → Node.js / Express 5 backend → Supabase + OpenRouter AI + Jamendo streaming API.',
+      'React 19 + Vite SPA (Bootstrap, Chart.js, jsPDF, PapaParse) → Node.js / Express 5 REST API → Supabase + OpenRouter AI + Jamendo Streaming API, configured for Vercel & Render.',
     roleDetails:
-      'Developed full-stack features across the React frontend and Express/Supabase backend, integrating AI mood matching and deployment configs for Vercel & Render.',
+      'Programmed full-stack features across the React frontend and Express/Supabase backend, integrating AI mood curation, analytics, and deployment routing.',
     stack: [
       'React 19',
       'Vite',
@@ -159,28 +159,28 @@ const PROJECTS = [
   },
   {
     id: 'aquagas',
+    num: '04',
     title: 'AquaGas (Capstone)',
-    tagline: 'Smart AI-IoT biogas monitoring ecosystem with methane yield prediction & route optimization.',
-    category: 'AI-IoT · Capstone · QA',
+    tagline: 'Smart AI-IoT biogas monitoring ecosystem with methane yield prediction & collection routing.',
+    category: 'CAPSTONE · AI-IOT · QA',
     role: 'QA Tester & Supporting Programmer',
     roleTone: 'hybrid',
     filters: ['qa', 'iot', 'ai-web'],
-    featured: false,
     codeLabel: 'CAP-04 // AI-IOT + 115 QA CASES',
     repoUrl: 'https://github.com/cindigo-09/AquaGas-CAPSTONE',
     liveUrl: null,
-    liveLabel: 'Live Demo (Placeholder)',
+    liveLabel: 'Live website',
     summary:
-      'Capstone AI-IoT ecosystem that monitors organic waste conversion and biogas parameters from ESP32 sensors, predicts methane yield via a Python FastAPI ML microservice, and calculates optimal waste collection routes.',
+      'Capstone AI-IoT platform designed to track organic waste conversion efficiency, monitor live biogas parameters from ESP32 sensors, predict methane yield through a Python FastAPI ML service, and compute optimal waste collection routes.',
     highlights: [
-      'Executed and verified structured QA across 115 documented unit, integration, and end-to-end test cases.',
-      'Provided supporting programming contributions alongside the core engineering team across mobile and backend flows.',
-      'Multi-service stack combining Flutter, TypeScript/Express, Python FastAPI, PostgreSQL/TimescaleDB, Redis, and Docker.'
+      'Executed and validated structured QA across 115 documented unit, integration, and end-to-end test cases.',
+      'Contributed supporting programming work alongside the primary developers across Flutter and backend flows.',
+      'Spans a production-grade stack: Flutter, TypeScript/Express, Python FastAPI, PostgreSQL/TimescaleDB, Redis, ESP32, and Docker.'
     ],
     architecture:
-      'ESP32-WROOM-32D Telemetry → Node.js/Express API Gateway (WebSockets + REST) → Python FastAPI AI Microservice + Redis Pub/Sub + PostgreSQL/TimescaleDB → Flutter Mobile Client.',
+      'ESP32-WROOM-32D Telemetry → Node.js / Express Gateway (REST + WebSockets) → Python FastAPI AI Microservice + Redis Pub/Sub + PostgreSQL / TimescaleDB → Flutter Mobile Client.',
     roleDetails:
-      'Served primarily as QA Tester—validating telemetry pipelines, auth/OTP flows, admin controls, emergency alarms, and 115 documented test scenarios—while also contributing supporting code fixes.',
+      'Served primarily as QA Tester—validating telemetry pipelines, auth/OTP flows, admin controls, emergency alarms, and 115 test cases—while pitching in as a supporting programmer on bug fixes and refinements.',
     stack: [
       'QA Testing (115 Cases)',
       'Flutter',
@@ -210,31 +210,31 @@ const PROJECTS = [
   },
   {
     id: 'cramrumble',
+    num: '05',
     title: 'CramRumble',
     tagline: 'Turn your class notes into live multiplayer quizzes in seconds.',
-    category: 'AI EdTech · Real-Time Multiplayer · QA',
+    category: 'AI EDTECH · MULTIPLAYER · QA',
     role: 'QA Tester',
     roleTone: 'qa',
     filters: ['qa', 'ai-web'],
-    featured: false,
     codeLabel: 'QA-05 // GEMINI AI + SOCKET.IO',
     repoUrl: null,
     liveUrl: null,
-    liveLabel: 'Live App (Placeholder)',
+    liveLabel: 'Live website',
     summary:
-      'Lets students and instructors upload lecture notes (PDF, DOCX, TXT, or pasted text), uses Google Gemini AI to generate editable multiple-choice quizzes, and hosts real-time study matches via 6-digit room codes.',
+      'Lets students and instructors upload lecture notes (PDF, DOCX, TXT, or pasted text), generates editable 5–30 question multiple-choice quizzes via Google Gemini AI, and lets study groups join via 6-digit room codes to review together in real time.',
     highlights: [
-      'Tested 3 shared-engine game modes: Cram Mode (untimed study), Party Mode (power-ups & streaks), and Team Battle (2v2–4v4 relays).',
-      'Validated end-to-end MVP flow: reviewer PDF upload → Gemini 5–30 MCQ generation → 6-digit live multiplayer match → Team Podium, MVP & Weak Topics Report.',
-      'Focused on API & Socket.io test suites, real-time room synchronization, and multiplayer edge-case testing.'
+      'Tested all 3 shared-engine game modes: Cram Mode (untimed study with immediate explanations), Party Mode (streaks & power-ups like 50/50 and Steal Points), and Team Battle (2v2–4v4 relays with comeback round, podium & MVP).',
+      'Verified full MVP end-to-end flow: reviewer PDF upload → Gemini Structured Output quiz generation → 4-player 2v2 live match → Weak Topics Report analytics.',
+      'Owned QA verification across API & Socket.io test suites, live RoomManager state transitions, and multiplayer disconnect/concurrency edge cases.'
     ],
     architecture:
-      'React + Vite + Tailwind CSS + Socket.io Client (/client) → Node.js + Express + MongoDB + Socket.io in-memory RoomManager + Multer/pdf-parse/mammoth (/server) → Google Gemini API Structured Outputs.',
+      'React + Vite + Tailwind CSS + Socket.io Client (/client) → Node.js + Express + MongoDB (Mongoose) + Socket.io in-memory RoomManager + Multer/pdf-parse/mammoth (/server) → Google Gemini API Structured Outputs.',
     roleDetails:
-      'Served as QA Tester (QA & DevOps track): verified API & Socket.io test suites, multiplayer concurrency/disconnect edge cases, quiz-generation outputs, and post-game analytics accuracy.',
+      'Served as QA Tester (QA & DevOps track): verified API & Socket.io test suites, real-time room synchronization, multiplayer edge cases, Gemini quiz parser outputs, and post-game Weak Topics analytics.',
     stack: [
       'QA Testing',
-      'API & Socket.io Tests',
+      'API & Socket.io Suites',
       'Multiplayer Edge Cases',
       'React',
       'Vite',
@@ -263,7 +263,6 @@ const PROJECTS = [
   }
 ];
 
-/* Helpers */
 function roleBadgeClass(tone) {
   if (tone === 'qa') return 'role-badge role-qa';
   if (tone === 'hybrid') return 'role-badge role-hybrid';
@@ -278,63 +277,80 @@ function showToast(message) {
   clearTimeout(showToast._timer);
   showToast._timer = setTimeout(() => {
     toast.hidden = true;
-  }, 2600);
+  }, 2800);
 }
 
-/* Render Projects */
+/* Render Hero Workbench Ledger */
+function renderLedger() {
+  const ledger = document.getElementById('ledgerList');
+  if (!ledger) return;
+
+  ledger.innerHTML = PROJECTS.map(
+    (project) => `
+      <li class="ledger-item">
+        <button class="ledger-btn" type="button" data-open-case="${project.id}">
+          <span class="ledger-num">${project.num}</span>
+          <span class="ledger-meta">
+            <span class="ledger-title">${project.title}</span>
+            <span class="ledger-role">${project.role}</span>
+          </span>
+          <span class="ledger-arrow" aria-hidden="true">↗</span>
+        </button>
+      </li>
+    `
+  ).join('');
+}
+
+/* Render 01 / PROJECTS Alternating Editorial Rows */
 function renderProjects(filter = 'all') {
-  const grid = document.getElementById('projectsGrid');
-  if (!grid) return;
+  const container = document.getElementById('projectsList');
+  if (!container) return;
 
   const visible =
     filter === 'all'
       ? PROJECTS
       : PROJECTS.filter((project) => project.filters.includes(filter));
 
-  grid.innerHTML = visible
-    .map((project) => {
-      const featuredClass = filter === 'all' && project.featured ? ' is-featured' : '';
-      const repoButton = project.repoUrl
+  container.innerHTML = visible
+    .map((project, idx) => {
+      const reversedClass = idx % 2 === 1 ? ' is-reversed' : '';
+      const repoAction = project.repoUrl
         ? `<a class="btn btn-sm btn-secondary" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
-        : `<button class="btn btn-sm btn-ghost" type="button" data-placeholder-link="${project.title} Repo">Repo (Placeholder)</button>`;
+        : `<button class="btn btn-sm btn-ghost is-placeholder" type="button" data-placeholder-link="${project.title} GitHub Repo">Repo (Placeholder)</button>`;
 
-      const liveButton = project.liveUrl
+      const liveAction = project.liveUrl
         ? `<a class="btn btn-sm btn-primary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${project.liveLabel} ↗</a>`
         : '';
 
       return `
-        <article class="project-card${featuredClass}" data-project-id="${project.id}">
-          <div class="project-visual">
-            <div class="visual-top">
-              <span class="visual-code">${project.codeLabel}</span>
+        <article class="project-row${reversedClass}" id="project-${project.id}">
+          <div class="row-visual">
+            <div class="row-visual-top">
+              <span class="row-index">${project.codeLabel}</span>
               <span class="${roleBadgeClass(project.roleTone)}">${project.role}</span>
             </div>
-            <div class="visual-stage">${project.visual}</div>
+            <div class="row-svg">${project.visual}</div>
           </div>
 
-          <div class="project-content">
-            <div class="project-title-row">
-              <h3>${project.title}</h3>
-              <span class="project-category">${project.category}</span>
+          <div class="row-body">
+            <div class="row-meta-top">
+              <span class="row-category">${project.num} · ${project.category}</span>
             </div>
 
-            <p class="project-summary">${project.summary}</p>
+            <h3>${project.title}</h3>
+            <p class="row-summary">${project.summary}</p>
 
-            <ul class="project-highlights">
-              ${project.highlights.slice(0, 2).map((item) => `<li>${item}</li>`).join('')}
-            </ul>
-
-            <ul class="tag-list" aria-label="Tech stack">
+            <ul class="tag-list" aria-label="Technologies used">
               ${project.stack.slice(0, 6).map((tech) => `<li>${tech}</li>`).join('')}
               ${project.stack.length > 6 ? `<li>+${project.stack.length - 6}</li>` : ''}
             </ul>
 
-            <div class="project-actions">
-              ${liveButton}
-              ${repoButton}
-              <button class="btn btn-sm btn-ghost card-link-btn" type="button" data-open-modal="${project.id}">
-                Details →
+            <div class="row-actions">
+              <button class="btn btn-sm btn-secondary" type="button" data-open-case="${project.id}">
+                Case study ↗
               </button>
+              ${liveAction}
+              ${repoAction}
             </div>
           </div>
         </article>
@@ -343,95 +359,126 @@ function renderProjects(filter = 'all') {
     .join('');
 }
 
-/* Modal */
-const modal = document.getElementById('projectModal');
-const modalTitle = document.getElementById('modalTitle');
-const modalTagline = document.getElementById('modalTagline');
-const modalRole = document.getElementById('modalRole');
-const modalBody = document.getElementById('modalBody');
-const modalFoot = document.getElementById('modalFoot');
-const modalClose = document.getElementById('modalClose');
+/* Slide-Over Case Study Drawer */
+const drawer = document.getElementById('caseDrawer');
+const drawerCode = document.getElementById('drawerCode');
+const drawerRole = document.getElementById('drawerRole');
+const drawerBody = document.getElementById('drawerBody');
+const drawerFoot = document.getElementById('drawerFoot');
+const drawerClose = document.getElementById('drawerClose');
 let lastFocusedElement = null;
 
-function openProjectModal(projectId) {
-  const project = PROJECTS.find((p) => p.id === projectId);
-  if (!project || !modal) return;
+function openCaseStudy(projectId, updateHash = true) {
+  const index = PROJECTS.findIndex((p) => p.id === projectId);
+  if (index === -1 || !drawer) return;
 
-  lastFocusedElement = document.activeElement;
-  modalRole.className = roleBadgeClass(project.roleTone);
-  modalRole.textContent = `Role: ${project.role}`;
-  modalTitle.textContent = project.title;
-  modalTagline.textContent = project.tagline;
+  const project = PROJECTS[index];
+  const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
 
-  modalBody.innerHTML = `
-    <div class="modal-section">
+  if (drawer.hidden) {
+    lastFocusedElement = document.activeElement;
+  }
+
+  drawerCode.textContent = project.codeLabel;
+  drawerRole.className = roleBadgeClass(project.roleTone);
+  drawerRole.textContent = project.role;
+
+  drawerBody.innerHTML = `
+    <div>
+      <h3 class="drawer-title" id="drawerTitle">${project.title}</h3>
+      <p class="drawer-tagline">${project.tagline}</p>
+    </div>
+
+    <div class="drawer-preview">${project.visual}</div>
+
+    <div class="drawer-block">
       <h4>Overview</h4>
       <p>${project.summary}</p>
     </div>
 
-    <div class="modal-section">
-      <h4>My Contribution</h4>
+    <div class="drawer-block">
+      <h4>My Role &amp; Contribution</h4>
       <p>${project.roleDetails}</p>
     </div>
 
-    <div class="modal-section">
+    <div class="drawer-block">
       <h4>Key Highlights</h4>
-      <ul class="modal-list">
-        ${project.highlights.map((h) => `<li>${h}</li>`).join('')}
+      <ul class="drawer-list">
+        ${project.highlights.map((item) => `<li>${item}</li>`).join('')}
       </ul>
     </div>
 
-    <div class="modal-section">
-      <h4>Architecture</h4>
+    <div class="drawer-block">
+      <h4>System Architecture</h4>
       <p>${project.architecture}</p>
     </div>
 
-    <div class="modal-section">
-      <h4>Tech Stack</h4>
+    <div class="drawer-block">
+      <h4>Full Tech Stack</h4>
       <ul class="tag-list">
         ${project.stack.map((tech) => `<li>${tech}</li>`).join('')}
       </ul>
     </div>
   `;
 
-  const actions = [];
-  if (project.repoUrl) {
-    actions.push(
-      `<a class="btn btn-sm btn-secondary" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a>`
-    );
-  } else {
-    actions.push(
-      `<button class="btn btn-sm btn-ghost" type="button" data-placeholder-link="${project.title} Repository">Repository Link (Placeholder)</button>`
-    );
-  }
+  const links = [];
   if (project.liveUrl) {
-    actions.push(
+    links.push(
       `<a class="btn btn-sm btn-primary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">${project.liveLabel} ↗</a>`
     );
   }
-  actions.push(`<button class="btn btn-sm btn-ghost" type="button" id="modalDoneBtn">Close</button>`);
-  modalFoot.innerHTML = actions.join('');
+  if (project.repoUrl) {
+    links.push(
+      `<a class="btn btn-sm btn-secondary" href="${project.repoUrl}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+    );
+  } else {
+    links.push(
+      `<button class="btn btn-sm btn-ghost is-placeholder" type="button" data-placeholder-link="${project.title} Repo">Repo (Placeholder)</button>`
+    );
+  }
 
-  modal.hidden = false;
+  drawerFoot.innerHTML = `
+    <div class="drawer-foot-links">${links.join('')}</div>
+    <button class="btn btn-sm btn-ghost" type="button" data-open-case="${nextProject.id}">
+      Next: ${nextProject.title} →
+    </button>
+  `;
+
+  drawer.hidden = false;
   document.body.style.overflow = 'hidden';
-  modalClose?.focus();
+  drawerBody.scrollTop = 0;
+  drawerClose?.focus();
+
+  if (updateHash && window.location.hash !== `#case-study/${project.id}`) {
+    history.replaceState(null, '', `#case-study/${project.id}`);
+  }
 }
 
-function closeProjectModal() {
-  if (!modal || modal.hidden) return;
-  modal.hidden = true;
+function closeCaseStudy() {
+  if (!drawer || drawer.hidden) return;
+  drawer.hidden = true;
   document.body.style.overflow = '';
+  if (window.location.hash.startsWith('#case-study/')) {
+    history.replaceState(null, '', '#projects');
+  }
   if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
     lastFocusedElement.focus();
   }
 }
 
-/* Events & Init */
+/* Init & Events */
 document.addEventListener('DOMContentLoaded', () => {
+  renderLedger();
   renderProjects('all');
 
   const yearEl = document.getElementById('currentYear');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Open deep-linked case study if present in URL hash
+  if (window.location.hash.startsWith('#case-study/')) {
+    const id = window.location.hash.replace('#case-study/', '');
+    openCaseStudy(id, false);
+  }
 
   // Filters
   const filterBtns = document.querySelectorAll('.filter-btn');
@@ -457,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast(`Switched to ${next} theme`);
   });
 
-  // Mobile nav
+  // Mobile menu
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   menuToggle?.addEventListener('click', () => {
@@ -484,16 +531,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Delegated click handler (modal open/close + placeholders)
+  // Delegated click handler
   document.addEventListener('click', (event) => {
-    const openTrigger = event.target.closest('[data-open-modal]');
-    if (openTrigger) {
-      openProjectModal(openTrigger.dataset.openModal);
+    const caseTrigger = event.target.closest('[data-open-case]');
+    if (caseTrigger) {
+      openCaseStudy(caseTrigger.dataset.openCase);
       return;
     }
 
-    if (event.target.id === 'modalDoneBtn' || event.target === modal) {
-      closeProjectModal();
+    if (event.target === drawer) {
+      closeCaseStudy();
       return;
     }
 
@@ -505,9 +552,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  modalClose?.addEventListener('click', closeProjectModal);
+  drawerClose?.addEventListener('click', closeCaseStudy);
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeProjectModal();
+    if (event.key === 'Escape') closeCaseStudy();
   });
 });
