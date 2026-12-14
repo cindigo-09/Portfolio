@@ -92,7 +92,6 @@ window.PORTFOLIO_MEDIA = {
         src: 'assets/projects/musika-ai/692094488_2117425605655068_3539850938706644496_n.png',
         caption: 'Musika.AI login screen deployed on Vercel'
       }
-    ],
-    cramrumble: []
+    ]
   }
 };

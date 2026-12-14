@@ -171,48 +171,6 @@ const PROJECTS = [
       'Chart.js',
       'Vercel'
     ]
-  },
-  {
-    id: 'cramrumble',
-    pinned: false,
-    title: 'CramRumble',
-    tagline: 'Multiplayer study quiz platform turning uploaded lecture notes into live room-code matches.',
-    category: 'AI · Multiplayer & QA',
-    role: 'QA Tester',
-    roleTone: 'qa',
-    filters: ['qa', 'ai-web'],
-    codeLabel: 'Gemini AI · Socket.IO QA',
-    repoUrl: 'https://github.com/antonialexis/cramrumble',
-    liveUrl: null,
-    liveLabel: 'Live website',
-    summary:
-      'CramRumble converts uploaded PDF, DOCX, TXT, or pasted lecture notes into editable multiple-choice quizzes with Google Gemini Structured Outputs, playable in live 6-digit room-code sessions.',
-    highlights: [
-      'Tested all three game modes on the shared engine: Cram Mode (untimed study), Party Mode (streaks & power-ups), and Team Battle (2v2 to 4v4 relays).',
-      'Verified the end-to-end flow from PDF/DOCX upload and Gemini quiz parsing through a 4-player 2v2 match and Weak Topics reports.',
-      'Checked API and Socket.io test suites, live RoomManager state transitions, and player disconnect edge cases.'
-    ],
-    architecture:
-      'A React, Vite, and Tailwind CSS frontend communicates via Socket.io and HTTP with a Node.js, Express, and MongoDB backend. The server parses uploads with Multer, pdf-parse, and mammoth, calls Google Gemini Structured Outputs, and tracks live match state with RoomManager.',
-    roleDetails:
-      'I worked as a QA tester on CramRumble. I verified the API and Socket.io test suites, room sync, multiplayer disconnect recovery, Gemini quiz parser output, and Weak Topics reports.',
-    qaMatrix: [
-      { label: 'Upload & AI parser', detail: 'PDF, DOCX & TXT → Gemini Structured MCQs', status: 'Verified' },
-      { label: 'Game modes', detail: 'Cram, Party (streaks) & 2v2–4v4 Team Battle', status: 'Verified' },
-      { label: 'Live room sync', detail: '6-digit room codes & RoomManager transitions', status: 'Verified' },
-      { label: 'Failure & edge cases', detail: 'Mid-match disconnects, API & Socket.IO suites', status: 'Verified' }
-    ],
-    stack: [
-      'QA Testing',
-      'API & Socket.io Suites',
-      'Multiplayer Edge Cases',
-      'React',
-      'Vite',
-      'Tailwind CSS',
-      'Node.js / Express',
-      'MongoDB',
-      'Google Gemini API'
-    ]
   }
 ];
 

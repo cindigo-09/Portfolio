@@ -12,11 +12,11 @@ Primary users are IT, software engineering, and QA internship (OJT) recruiters, 
 
 ## Product Purpose
 
-Arlindo B. Mayor Jr.'s developer portfolio exists to turn recruiter visits into internship (OJT) interviews. It showcases five real software, IoT, and QA projects with concrete roles, technical architectures, and visual evidence, paired with direct access to his CV (`assets/Arlindo_Mayor-CV.pdf`) and contact details. Success means a visitor can verify his dual build-and-test capability within seconds and immediately open his resume or reach out.
+Arlindo B. Mayor Jr.'s developer portfolio exists to turn recruiter visits into internship (OJT) interviews. It showcases four real software, IoT, and QA projects with concrete roles, technical architectures, and visual evidence, paired with direct access to his CV (`assets/Arlindo_Mayor-CV.pdf`) and contact details. Success means a visitor can verify his dual build-and-test capability within seconds and immediately open his resume or reach out.
 
 ## Positioning
 
-A balanced full-stack/IoT builder and hands-on QA engineer: unlike typical student portfolios that only show frontend clones, Arlindo ships end-to-end systems spanning physical ESP32 hardware (DS18B20 probes, HX711 load cells, Bluetooth A2DP voice alerts), Flutter mobile apps, and Node.js/React/FastAPI backends—and backs that up with disciplined QA execution (115 documented unit, integration, and end-to-end test cases on the AquaGas capstone, plus API and Socket.io multiplayer edge-case testing on CramRumble).
+A balanced full-stack/IoT builder and hands-on QA engineer: unlike typical student portfolios that only show frontend clones, Arlindo ships end-to-end systems spanning physical ESP32 hardware (DS18B20 probes, HX711 load cells, Bluetooth A2DP voice alerts), Flutter mobile apps, and Node.js/React/FastAPI backends—and backs that up with disciplined QA execution (115 documented unit, integration, and end-to-end test cases on the AquaGas capstone).
 
 ## Operating Context
 
@@ -38,7 +38,6 @@ A balanced full-stack/IoT builder and hands-on QA engineer: unlike typical stude
   - Personal social channels (Facebook, Instagram, Viber) vs. focusing on professional recruiter channels (GitHub, LinkedIn, Email, CV).
 - **Open / undecided facts:**
   - No personal portrait photo or personal gallery photos are currently provided in `assets/profile/`.
-  - CramRumble has no project screenshots yet (`assets/projects/cramrumble/` is empty) and no live deployment URL.
   - Additional certifications, awards, or conferences beyond Dean's Lister (2023–present, University of Cebu – Lapu-Lapu and Mandaue) are not yet supplied and must not be fabricated.
 
 ## Brand Commitments
@@ -60,7 +59,6 @@ A balanced full-stack/IoT builder and hands-on QA engineer: unlike typical stude
 - **SafeDegrees (Programmer):** 5 real photos in `assets/projects/safedegrees/` (team presentation, web dashboard, Flutter live dial, dispenser prototype, ESP32 wiring); repo `https://github.com/cindigo-09/SafeDegrees-ESP32_Project`; live site `https://safedegrees.onrender.com/`.
 - **RestockSense (Programmer):** 4 real photos in `assets/projects/restocksense/` (Node.js dashboard, ESP32 DevKit, HX711 amplifier, 5kg load cell); repo `https://github.com/cindigo-09/RestockSense-ESP32_Project`.
 - **Musika.AI (Programmer):** 3 real screenshots in `assets/projects/musika-ai/` (mood playlist, library/player, login screen); repo `https://github.com/cindigo-09/musika.ai`.
-- **CramRumble (QA Tester):** repo `https://github.com/antonialexis/cramrumble`; no screenshots or live URL on hand (do not fabricate screenshots).
 - **Absences not to fabricate:** portrait photo, testimonials, client logos, unverified awards/certifications, or live URLs for projects without them.
 
 ## Product Principles
