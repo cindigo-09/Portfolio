@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T03:15:00+08:00",
+  "title": "Design System: Arlindo B. Mayor Jr. Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-signal": {
+        "role": "primary",
+        "displayName": "Cobalt Signal",
+        "canonical": "#63a4ff",
+        "tonalRamp": ["#0b1b36", "#142e5c", "#1d4587", "#2c61b8", "#4381e6", "#63a4ff", "#99c3ff", "#d6e7ff"]
+      },
+      "blueprint-cobalt": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt",
+        "canonical": "#0f52ba",
+        "tonalRamp": ["#071c3d", "#0a2d66", "#0d3f91", "#0f52ba", "#2e6fd4", "#5e95e6", "#9ec0f2", "#e6effd"]
+      },
+      "obsidian-ground": {
+        "role": "neutral",
+        "displayName": "Obsidian Ground",
+        "canonical": "#0b0e14",
+        "tonalRamp": ["#06080c", "#0b0e14", "#111620", "#161c28", "#253044", "#3c4d6b", "#98a8c0", "#f2f5fa"]
+      },
+      "mineral-paper": {
+        "role": "neutral",
+        "displayName": "Mineral Paper",
+        "canonical": "#f7f8fa",
+        "tonalRamp": ["#0d131c", "#243042", "#374357", "#4b5a72", "#9fb0c7", "#d5dde8", "#eef2f7", "#f7f8fa"]
+      },
+      "pine-hybrid-dark": {
+        "role": "secondary",
+        "displayName": "Pine Hybrid",
+        "canonical": "#6ee7d8",
+        "tonalRamp": ["#071d1b", "#0c2b28", "#12423d", "#1a635b", "#299186", "#42bfa9", "#6ee7d8", "#ccf7f2"]
+      },
+      "amber-qa-dark": {
+        "role": "secondary",
+        "displayName": "Burnt Amber QA",
+        "canonical": "#ffc078",
+        "tonalRamp": ["#211306", "#2f1d0a", "#523210", "#873a00", "#b85c14", "#e08738", "#ffc078", "#fff0dd"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero thesis headline only." },
+      "headline": { "displayName": "Headline", "purpose": "Top-level section headings." },
+      "title": { "displayName": "Title", "purpose": "Project card titles and case-study drawer headings." },
+      "body": { "displayName": "Body", "purpose": "Summaries, bio copy, highlights, and timeline entries." },
+      "label-mono": { "displayName": "Label Mono", "purpose": "Tabular counters, dates, role badges, and engineering specs." }
+    },
+    "shadows": [
+      { "name": "shadow-sm-dark", "value": "0 6px 20px rgba(3, 6, 12, 0.32)", "purpose": "Hero proof plate, capstone container, carousel arrows, hovered project cards." },
+      { "name": "shadow-lg-dark", "value": "0 24px 64px rgba(2, 4, 10, 0.62)", "purpose": "Slide-over case study drawer and toast notifications." },
+      { "name": "shadow-sm-light", "value": "0 4px 16px rgba(13, 19, 28, 0.06)", "purpose": "Light-mode focal plates and hovered cards." },
+      { "name": "shadow-lg-light", "value": "0 22px 56px rgba(13, 19, 28, 0.14)", "purpose": "Light-mode slide-over drawer and toast." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Drawer entrance, carousel track slide, and gentle image hover zoom." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "1024px" },
+      { "name": "mobile", "value": "720px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion and case-study action button.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Read case study <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-primary { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px; border-radius:8px; border:1px solid transparent; background:#63a4ff; color:#061325; font-family:'Public Sans',sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:filter 0.18s ease, transform 0.18s cubic-bezier(0.22,1,0.36,1); } .ds-btn-primary:hover { filter:brightness(1.07); } .ds-btn-primary:active { transform:translateY(1px); } .ds-btn-primary:focus-visible { outline:2px solid #63a4ff; outline-offset:3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action button for Resume PDF, Copy Email, and live site links.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Resume PDF <svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17L17 7M9 7h8v8\"/></svg></button>",
+      "css": ".ds-btn-secondary { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:10px 18px; border-radius:8px; border:1px solid #3c4d6b; background:#161c28; color:#f2f5fa; font-family:'Public Sans',sans-serif; font-size:15px; font-weight:600; cursor:pointer; transition:background-color 0.18s ease, border-color 0.18s ease; } .ds-btn-secondary:hover { background:#1e2738; border-color:#2f558e; } .ds-btn-secondary:focus-visible { outline:2px solid #63a4ff; outline-offset:3px; }"
+    },
+    {
+      "name": "Role Badges",
+      "kind": "chip",
+      "refersTo": "role-badge-programmer",
+      "description": "Semantic monospace role badges distinguishing Programmer, Hybrid QA+Dev, and QA Tester.",
+      "html": "<div class=\"ds-badge-row\"><span class=\"ds-badge ds-dev\">Programmer</span><span class=\"ds-badge ds-hybrid\">QA &amp; Dev</span><span class=\"ds-badge ds-qa\">QA Tester</span></div>",
+      "css": ".ds-badge-row { display:flex; gap:8px; flex-wrap:wrap; } .ds-badge { font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500; padding:4px 10px; border-radius:6px; border:1px solid transparent; } .ds-dev { background:#142744; color:#a8ccff; border-color:#2f558e; } .ds-hybrid { background:#0c2b28; color:#6ee7d8; border-color:#1e625b; } .ds-qa { background:#2f1d0a; color:#ffc078; border-color:#6e4418; }"
+    },
+    {
+      "name": "Filter Group",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Role and capability filter buttons with tabular counts.",
+      "html": "<div class=\"ds-filter-bar\"><button class=\"ds-filter ds-active\" type=\"button\" aria-pressed=\"true\">All <span>5</span></button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">Programmer <span>3</span></button><button class=\"ds-filter\" type=\"button\" aria-pressed=\"false\">QA &amp; Testing <span>2</span></button></div>",
+      "css": ".ds-filter-bar { display:flex; gap:8px; flex-wrap:wrap; } .ds-filter { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 16px; border-radius:8px; border:1px solid #253044; background:#161c28; color:#c4cfdf; font-family:'Public Sans',sans-serif; font-size:14px; font-weight:600; cursor:pointer; } .ds-filter:hover { border-color:#3c4d6b; color:#f2f5fa; } .ds-filter.ds-active { background:#63a4ff; border-color:#63a4ff; color:#061325; } .ds-filter span { font-family:'JetBrains Mono',monospace; font-size:13px; }"
+    },
+    {
+      "name": "QA Verification Scope Card",
+      "kind": "custom",
+      "refersTo": "project-card",
+      "description": "Signature static QA matrix presenting verified CramRumble test areas.",
+      "html": "<div class=\"ds-qa-card\"><div class=\"ds-qa-head\"><strong>QA Verification Scope</strong><span class=\"ds-qa-tag\">Test Matrix</span></div><div class=\"ds-qa-row\"><span>Upload &amp; AI parser</span><span class=\"ds-qa-ok\">Verified</span></div><div class=\"ds-qa-row\"><span>Live room sync &amp; disconnects</span><span class=\"ds-qa-ok\">Verified</span></div></div>",
+      "css": ".ds-qa-card { background:#161c28; border:1px solid #3c4d6b; border-radius:12px; padding:18px; color:#f2f5fa; font-family:'Public Sans',sans-serif; display:flex; flex-direction:column; gap:10px; } .ds-qa-head { display:flex; justify-content:space-between; align-items:center; padding-bottom:10px; border-bottom:1px solid #253044; } .ds-qa-tag { font-family:'JetBrains Mono',monospace; font-size:13px; background:#2f1d0a; color:#ffc078; border:1px solid #6e4418; padding:2px 8px; border-radius:6px; } .ds-qa-row { display:flex; justify-content:space-between; font-size:14px; color:#c4cfdf; } .ds-qa-ok { font-family:'JetBrains Mono',monospace; font-size:13px; color:#6ee7d8; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Field Test Dossier",
+    "overview": "This system treats Arlindo B. Mayor Jr.'s developer portfolio like an engineering field dossier rather than a decorative startup landing page. It pairs real hardware and interface photography with hairline structural borders, calibrated dark and light surfaces, and disciplined monospace telemetry so OJT recruiters and engineering leads can verify both builder and QA rigor within seconds.",
+    "keyCharacteristics": [
+      "Architectural two-mode calibration (Obsidian Bench dark mode and Mineral Paper light mode) clearing ≥6:1 contrast across core pairs.",
+      "Immediate proof in the first viewport via a clickable ESP32 hardware proof plate and tabular dossier metadata.",
+      "Strict semantic role color-coding distinguishing Programmer, Hybrid QA + Dev, and QA Tester contributions.",
+      "Crisp inline SVG iconography in a single 1.75px stroke weight replacing Unicode arrows and emoji."
+    ],
+    "rules": [
+      {
+        "name": "The Six-to-One Floor Rule",
+        "body": "Every body, label, and role badge pairing must clear WCAG AA (4.5:1) in both dark and light modes, targeting ≥6:1 on primary surfaces so corporate Windows light-mode viewers never encounter washed-out buttons or metadata.",
+        "section": "colors"
+      },
+      {
+        "name": "The Role-Color Honesty Rule",
+        "body": "Semantic tints (Cobalt, Pine, Amber) carry meaning only for project contribution roles and verification indicators—never decorative gradients or random section accents.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do keep min-width: 0 on every CSS Grid child that wraps media or horizontal thumbnail strips so 390px viewports never overflow.",
+      "Do use JetBrains Mono strictly for tabular numbers, dates, counters, role badges, and technical specifications at ≥13px (0.8125rem).",
+      "Do pair every local drawer trigger with a right-arrow SVG and reserve up-right external-arrow SVGs strictly for external URLs and PDFs.",
+      "Do update project thumbnails in place without re-rendering surrounding lists so keyboard focus and carousel state remain intact."
+    ],
+    "donts": [
+      "Don't place uppercase kickers or eyebrows above headings (<h1> or <h2>).",
+      "Don't apply text-align: justify, elastic bounce easing (cubic-bezier with y > 1), or pulsing status dots.",
+      "Don't add multi-theme color pickers, blank initial-letter avatar boxes, or personal social links (Facebook, Instagram, viber://) to recruiter CTAs.",
+      "Don't ship empty <img src=\"\"> elements in static HTML or gate initial project rendering behind IndexedDB."
+    ]
+  }
+}

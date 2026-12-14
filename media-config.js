@@ -64,7 +64,7 @@ window.PORTFOLIO_MEDIA = {
     restocksense: [
       {
         src: 'assets/projects/restocksense/Screenshot%202026-12-13%20184434.png',
-        caption: 'RestockSense Node.js web dashboard polling every 200 milliseconds'
+        caption: 'RestockSense Node.js web dashboard updating live every 300 milliseconds'
       },
       {
         src: 'assets/projects/restocksense/5e72e5d0-08e3-40fe-9829-7dd9e210f328.jpg',
