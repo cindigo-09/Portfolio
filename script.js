@@ -44,14 +44,14 @@ const PROJECTS = [
     summary:
       'AquaGas tracks organic waste conversion and live biogas telemetry from ESP32 sensors. A Python FastAPI service predicts methane yield and calculates waste collection routes.',
     highlights: [
-      'Executed and verified 115 documented unit, integration, and end-to-end test cases.',
-      'Contributed supporting bug fixes across the Flutter client and Node.js backend routes.',
+      'Ran and verified 115 documented unit, integration, and end-to-end test cases.',
+      'Contributed bug fixes on the Flutter client and Node.js backend routes.',
       'Verified ESP32 telemetry, OTP login flows, admin valve controls, and emergency alarms.'
     ],
     architecture:
       'ESP32 sensors send gas and pressure readings to a Node.js and Express gateway over REST and WebSockets. The gateway connects to a Python FastAPI prediction model, Redis pub/sub, PostgreSQL with TimescaleDB, and the Flutter mobile app.',
     roleDetails:
-      'I worked as the primary QA tester on this capstone project—verifying telemetry pipelines, login and OTP flows, admin controls, emergency alarms, and 115 documented test cases—while writing supporting bug fixes with the engineering team.',
+      'I was the primary QA tester on this capstone. I verified telemetry pipelines, login and OTP flows, admin controls, and emergency alarms across 115 documented test cases, and I helped the team fix bugs in the Flutter client and Node.js routes.',
     stack: [
       'QA Testing (115 Cases)',
       'Flutter',
@@ -78,10 +78,10 @@ const PROJECTS = [
     liveUrl: 'https://safedegrees.onrender.com/',
     liveLabel: 'Live website',
     summary:
-      'SafeDegrees reads water temperature in real time with a waterproof DS18B20 thermal probe and an ESP32 microcontroller. It alerts users with dysesthesia (impaired heat/cold sensation) via a Flutter mobile app, cloud dashboard, and Bluetooth A2DP spoken voice alerts.',
+      'SafeDegrees reads water temperature in real time with a waterproof DS18B20 thermal probe and an ESP32 microcontroller. It warns users with dysesthesia (impaired heat/cold sensation) through a Flutter mobile app, a cloud dashboard, and Bluetooth A2DP spoken voice alerts.',
     highlights: [
       'Plays spoken Bluetooth audio alerts ("It\'s hot!" / "It\'s cold!") alongside a live visual dial for users with impaired heat/cold sensation.',
-      'Discovers the ESP32 on local Wi-Fi via mDNS and UDP broadcast, seamlessly switching to Render and Supabase cloud sync on mobile data.',
+      'Finds the ESP32 on local Wi-Fi via mDNS and UDP broadcast, and falls back to Render and Supabase cloud sync on mobile data.',
       'Ships an Android home-screen widget, PDF event history export, demo mode, and automated signed APK builds via GitHub Actions.'
     ],
     architecture:
@@ -150,14 +150,14 @@ const PROJECTS = [
     liveUrl: null,
     liveLabel: 'Live website',
     summary:
-      'Musika.AI matches natural-language mood prompts to playable music tracks. It parses intent via OpenRouter AI, streams tracks through the Jamendo API, and tracks listening trends with Chart.js analytics.',
+      'Musika.AI matches plain-text mood prompts to playable songs. It reads prompt intent via OpenRouter AI, streams audio through the Jamendo API, and charts listening history with Chart.js.',
     highlights: [
       'Parses free-text mood prompts via OpenRouter AI and queries Jamendo for instant streaming playlists.',
       'Pairs a React 19 + Vite frontend on Vercel with an Express 5 REST backend and Supabase storage.',
       'Generates listening analytics charts in Chart.js and exports playlists to PDF and CSV.'
     ],
     architecture:
-      'The React 19 and Vite client communicates with a Node.js and Express 5 REST API hosted on Render. The server integrates Supabase persistence, OpenRouter AI prompt parsing, and Jamendo streaming.',
+      'The React 19 and Vite client communicates with a Node.js and Express 5 REST API hosted on Render. The server handles Supabase storage, OpenRouter AI prompt parsing, and Jamendo streaming.',
     roleDetails:
       'I programmed the React interface, Express and Supabase endpoints, AI mood matching, Chart.js analytics, PDF/CSV exports, and Vercel/Render deployments.',
     stack: [
@@ -195,7 +195,7 @@ const PROJECTS = [
     architecture:
       'A React, Vite, and Tailwind CSS frontend communicates via Socket.io and HTTP with a Node.js, Express, and MongoDB backend. The server parses uploads with Multer, pdf-parse, and mammoth, calls Google Gemini Structured Outputs, and tracks live match state with RoomManager.',
     roleDetails:
-      'I worked as a QA tester—verifying API and Socket.io test suites, room synchronization, multiplayer disconnect recovery, Gemini quiz parser output, and Weak Topics reports.',
+      'I worked as a QA tester on CramRumble. I verified the API and Socket.io test suites, room sync, multiplayer disconnect recovery, Gemini quiz parser output, and Weak Topics reports.',
     qaMatrix: [
       { label: 'Upload & AI parser', detail: 'PDF, DOCX & TXT → Gemini Structured MCQs', status: 'Verified' },
       { label: 'Game modes', detail: 'Cram, Party (streaks) & 2v2–4v4 Team Battle', status: 'Verified' },
@@ -704,7 +704,7 @@ function openCaseStudy(projectId, historyMode = 'push') {
   if (index === -1 || !drawer) {
     if (window.location.hash.startsWith('#case-study/')) {
       history.replaceState(null, '', '#projects');
-      showToast('Project not found — showing all projects');
+      showToast('Project not found. Showing all projects.');
     }
     return;
   }

@@ -1,10 +1,10 @@
-# Arlindo B. Mayor Jr. — Developer, IoT Builder & QA Portfolio
+# Arlindo B. Mayor Jr. | Software, IoT & QA Portfolio
 
-A clean, zero-dependency portfolio website showcasing full-stack web applications, ESP32 IoT systems, and QA testing work.
+Static portfolio site for my ESP32 hardware, mobile and web apps, and QA testing work.
 
 - **GitHub:** [@cindigo-09](https://github.com/cindigo-09)
 - **Email:** arlindo.mayoruc@gmail.com
-- **Live Site (GitHub Pages):** `https://cindigo-09.github.io/Portfolio/` *(enable in repo **Settings → Pages → main / root**)*
+- **Live site:** `https://cindigo-09.github.io/Portfolio/`
 
 ---
 
@@ -12,47 +12,45 @@ A clean, zero-dependency portfolio website showcasing full-stack web application
 
 | Project | Role | Stack | Links |
 |---|---|---|---|
+| **AquaGas (Capstone)** | QA Tester & Supporting Programmer | Flutter, TypeScript, Node.js, Python FastAPI, TimescaleDB, Redis, ESP32, Docker, 115 QA Test Cases | [Repo](https://github.com/cindigo-09/AquaGas-CAPSTONE) |
 | **SafeDegrees** | Programmer | Flutter, Dart, ESP32, DS18B20, Bluetooth A2DP, Node.js, Supabase, Render, GitHub Actions | [Repo](https://github.com/cindigo-09/SafeDegrees-ESP32_Project) · [Live Web](https://safedegrees.onrender.com/) |
 | **RestockSense** | Programmer | ESP32, C++, HX711 Load Cell, Node.js, HTML/CSS/JS, mDNS, Captive Portal, Render | [Repo](https://github.com/cindigo-09/RestockSense-ESP32_Project) |
 | **Musika.AI** | Programmer | React 19, Vite, Node.js, Express 5, Supabase, OpenRouter AI, Jamendo API, Chart.js, Vercel | [Repo](https://github.com/cindigo-09/musika.ai) |
-| **AquaGas (Capstone)** | QA Tester & Supporting Programmer | Flutter, TypeScript, Node.js, Python FastAPI, TimescaleDB, Redis, ESP32, Docker, 115 QA Test Cases | [Repo](https://github.com/cindigo-09/AquaGas-CAPSTONE) |
-| **CramRumble** | QA Tester | React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Socket.io, Google Gemini API | *Placeholder link* |
+| **CramRumble** | QA Tester | React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Socket.io, Google Gemini API | [Repo](https://github.com/antonialexis/cramrumble) |
 
 ### Project Summaries
 
-- **SafeDegrees** (*Programmer*): Real-time water temperature monitoring & accessibility alarm system (built with Dysesthesia accessibility in mind) using an ESP32 + waterproof DS18B20 probe, Flutter app, Bluetooth A2DP voice alerts, local Wi-Fi auto-discovery with cloud fallback, Android home-screen widget, and PDF event history export.
-- **RestockSense** (*Programmer*): Facility handsoap & supply monitor using an ESP32 + HX711 load cell scale, zero-config captive-portal Wi-Fi setup (`restocksense.local`), noise-smoothed weight telemetry, and a live Node.js web dashboard.
-- **Musika.AI** (*Programmer*): Mood-driven web music player tackling curation fatigue with OpenRouter NLP mood matching, Jamendo track streaming, Chart.js analytics, and PDF/CSV exports.
-- **AquaGas (Capstone)** (*QA Tester & Supporting Programmer*): AI-IoT biogas monitoring ecosystem combining ESP32 telemetry, Python FastAPI methane yield prediction, waste collection routing, Flutter mobile client, TimescaleDB, and Redis—verified across 115 documented test cases.
-- **CramRumble** (*QA Tester*): *"Turn your class notes into live multiplayer quizzes in seconds."* Upload PDF/DOCX/TXT notes to generate Gemini AI quizzes playable via 6-digit room codes across **Cram Mode**, **Party Mode**, and **Team Battle** (2v2–4v4) with Weak Topics Reports. Focused on API/Socket.io test suites and multiplayer edge-case QA.
+- **AquaGas (Capstone)** (*QA Tester & Supporting Programmer*): AI-IoT biogas monitor with ESP32 telemetry, Python FastAPI methane yield prediction, waste collection routing, a Flutter mobile client, TimescaleDB, and Redis. Verified across 115 documented QA test cases, with supporting bug fixes on the Flutter client and Node.js routes.
+- **SafeDegrees** (*Programmer*): Real-time water temperature monitor and voice alarm for users with dysesthesia. Uses an ESP32 and waterproof DS18B20 probe, a Flutter app, Bluetooth A2DP voice alerts, local Wi-Fi discovery with Render/Supabase cloud fallback, an Android home-screen widget, and PDF event export.
+- **RestockSense** (*Programmer*): Facility handsoap dispenser monitor using an ESP32 and HX711 load-cell scale, a captive-portal Wi-Fi setup (`restocksense.local`), noise-smoothed weight readings, and a Node.js web dashboard updating every 300ms.
+- **Musika.AI** (*Programmer*): Web music player that turns plain-text mood prompts into playable playlists using OpenRouter AI and the Jamendo API, with Chart.js listening charts and PDF/CSV exports.
+- **CramRumble** (*QA Tester*): Multiplayer quiz app that turns uploaded PDF, DOCX, or TXT lecture notes into live 6-digit room-code matches using Google Gemini Structured Outputs. Tested Cram Mode, Party Mode, Team Battle (2v2 to 4v4), Weak Topics reports, API and Socket.io test suites, and disconnect edge cases.
 
 ---
 
-## Features of This Portfolio Site
+## Site Setup
 
-- Pure static **HTML, CSS, and Vanilla JS** — zero build step required, GitHub Pages ready (`.nojekyll` included)
-- **6 built-in color themes** (`Carbon Dark`, `Paper Light`, `Ocean`, `Espresso`, `Forest`, `Crimson`) with swatch picker, `localStorage` persistence, and system-theme detection
-- **Photos & Project Galleries (Media Studio)** — upload your portrait, personal photos, and multi-photo project galleries via drag-and-drop (saved in IndexedDB), zoom with a fullscreen Lightbox, and export `media-config.js` to publish photos permanently on GitHub Pages
-- **Interactive role/category filtering** (`All`, `Programmer`, `QA & Testing`, `IoT / ESP32`, `AI & Web`)
-- **Slide-over Case Study Drawer** with `#case-study/<id>` deep links, screenshot galleries, architecture overview, role breakdown, and tech stack
-- **One-click email copy** with toast notifications and responsive mobile navigation
+- Pure static HTML, CSS, and vanilla JavaScript with no build step (`.nojekyll` included for GitHub Pages)
+- Dark and light themes with `localStorage` persistence and system preference detection
+- Role and category filters (`All`, `Programmer`, `QA & Testing`, `IoT / ESP32`, `AI & Web`)
+- Slide-over case study drawer with `#case-study/<id>` deep links, architecture notes, role details, and tech stack
+- Project galleries configured in `media-config.js` with fullscreen lightbox zoom and keyboard navigation
+- One-click email copy and direct PDF resume link (`assets/Arlindo_Mayor-CV.pdf`)
 
 ---
 
-## Quick Customization (Placeholders)
+## Updating Content
 
-Update the placeholder links and optional profile info whenever you're ready:
-
-1. **Social links, Resume PDF, Location & Education:** edit `index.html` (search for `Placeholder` or `Editable`).
-2. **Project live demos or CramRumble repo link:** edit the `PROJECTS` array in `script.js` (`repoUrl` and `liveUrl` fields).
-3. **Your Pictures & Project Screenshots:** click **Photos** in the navbar to upload/preview right in the browser, or place permanent image files inside `assets/profile/` and `assets/projects/<project>/` and update `media-config.js` (or use **Export media-config.js**). See `assets/README.md` for details.
+1. **Profile, bio, timeline, and contact links:** edit `index.html`.
+2. **Project descriptions, highlights, architecture, and links:** edit the `PROJECTS` array in `script.js`.
+3. **Project photos:** place image files inside `assets/projects/<project>/` and list them in `media-config.js`.
 
 ---
 
 ## Local Preview & Deployment
 
-- **Preview locally:** open `index.html` in a browser, or run any static server (e.g., `npx serve .` or `python -m http.server 8080`).
+- **Preview locally:** open `index.html` in a browser, or run a static server such as `npx serve .` or `python -m http.server 8080`.
 - **Deploy on GitHub Pages:**
-  1. Go to **Settings → Pages** in `cindigo-09/Portfolio`.
-  2. Under **Build and deployment**, select **Deploy from a branch** → `main` → `/ (root)` → **Save**.
-  3. Your portfolio will be live at `https://cindigo-09.github.io/Portfolio/`.
+  1. Open **Settings → Pages** in `cindigo-09/Portfolio`.
+  2. Under **Build and deployment**, choose **Deploy from a branch** → `main` → `/ (root)` → **Save**.
+  3. The site publishes to `https://cindigo-09.github.io/Portfolio/`.
