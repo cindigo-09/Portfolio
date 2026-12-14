@@ -939,8 +939,45 @@ function syncFromHash() {
   }
 }
 
+function initProfilePortrait() {
+  const slot = document.getElementById('profilePortraitSlot');
+  const avatarSrc = window.PORTFOLIO_MEDIA && window.PORTFOLIO_MEDIA.profile && window.PORTFOLIO_MEDIA.profile.avatar;
+  if (!slot || !avatarSrc) return;
+
+  const probe = new Image();
+  probe.onload = () => {
+    slot.innerHTML = '';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'portrait-zoom-btn';
+    btn.setAttribute('aria-label', 'View full-size portrait of Arlindo B. Mayor Jr.');
+
+    const img = document.createElement('img');
+    img.src = avatarSrc;
+    img.alt = 'Arlindo B. Mayor Jr. 2x2 portrait';
+    btn.appendChild(img);
+    slot.appendChild(btn);
+    slot.classList.add('has-photo');
+
+    btn.addEventListener('click', () => {
+      openLightbox([{ src: avatarSrc, caption: 'Arlindo B. Mayor Jr.' }], 0);
+    });
+  };
+  probe.src = avatarSrc;
+}
+
+function initHeaderScroll() {
+  const header = document.getElementById('siteHeader');
+  if (!header) return;
+  const sync = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderProjects('all', false);
+  initProfilePortrait();
+  initHeaderScroll();
   applyTheme(document.documentElement.getAttribute('data-theme') || 'dark', false);
   initScrollSpy();
 

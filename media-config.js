@@ -8,7 +8,8 @@
 
 window.PORTFOLIO_MEDIA = {
   profile: {
-    // Drop your portrait in assets/profile/ (e.g. "assets/profile/portrait.jpg")
+    // Put your 2x2 portrait in assets/profile/ (e.g. "assets/profile/portrait-2x2.jpg")
+    // and set its path below to display it in the hero profile card.
     avatar: '',
     gallery: []
   },
