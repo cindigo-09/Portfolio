@@ -941,8 +941,22 @@ function syncFromHash() {
 
 function initProfilePortrait() {
   const slot = document.getElementById('profilePortraitSlot');
-  const avatarSrc = window.PORTFOLIO_MEDIA && window.PORTFOLIO_MEDIA.profile && window.PORTFOLIO_MEDIA.profile.avatar;
+  const avatarSrc =
+    (window.PORTFOLIO_MEDIA && window.PORTFOLIO_MEDIA.profile && window.PORTFOLIO_MEDIA.profile.avatar) ||
+    slot?.querySelector('img')?.getAttribute('src');
   if (!slot || !avatarSrc) return;
+
+  const existingBtn = slot.querySelector('.portrait-zoom-btn');
+  const existingImg = slot.querySelector('img');
+  if (existingBtn && existingImg) {
+    if (existingImg.getAttribute('src') !== avatarSrc) {
+      existingImg.src = avatarSrc;
+    }
+    existingBtn.addEventListener('click', () => {
+      openLightbox([{ src: avatarSrc, caption: 'Arlindo B. Mayor Jr.' }], 0);
+    });
+    return;
+  }
 
   const probe = new Image();
   probe.onload = () => {

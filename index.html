@@ -160,14 +160,16 @@
 
         <aside class="hero-plate profile-dossier" aria-label="Candidate profile and capstone summary">
           <div class="profile-top">
-            <div class="portrait-frame" id="profilePortraitSlot" data-portrait-slot>
-              <div class="portrait-placeholder" aria-label="2x2 portrait photo slot">
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="8.5" r="3.5"></circle>
-                  <path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"></path>
-                </svg>
-                <span class="portrait-label mono-val">2&times;2 Photo</span>
-              </div>
+            <div class="portrait-frame has-photo" id="profilePortraitSlot" data-portrait-slot>
+              <button class="portrait-zoom-btn" type="button" aria-label="View full-size portrait of Arlindo B. Mayor Jr.">
+                <img
+                  src="assets/profile/portrait-2x2.jpg"
+                  alt="Arlindo B. Mayor Jr. 2x2 portrait"
+                  width="124"
+                  height="124"
+                  fetchpriority="high"
+                />
+              </button>
             </div>
 
             <div class="profile-identity">
