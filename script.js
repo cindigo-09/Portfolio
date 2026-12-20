@@ -885,7 +885,7 @@ function applyTheme(theme, announce = false) {
   localStorage.setItem('portfolio-theme', next);
 
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', next === 'light' ? '#f7f8fa' : '#0b0e14');
+  if (meta) meta.setAttribute('content', next === 'light' ? '#f8f5ee' : '#111524');
 
   const toggle = document.getElementById('themeToggle');
   if (toggle) {
