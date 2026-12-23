@@ -19,6 +19,10 @@ window.PORTFOLIO_MEDIA = {
         caption: 'AquaGas capstone defense with the project team and panelists'
       },
       {
+        src: 'assets/projects/aquagas/958275933_960940330319293_1712934025398220727_n.jpg',
+        caption: 'AquaGas project team with the bound capstone manuscripts'
+      },
+      {
         src: 'assets/projects/aquagas/a112.jpg',
         caption: 'AquaGas Home Monitor Flutter app showing gas purity, tank pressure, and valve controls'
       },
