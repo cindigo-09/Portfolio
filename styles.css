@@ -193,8 +193,17 @@ h4 {
 }
 
 p {
-  text-align: left;
+  text-align: justify;
   text-wrap: pretty;
+}
+
+.profile-role,
+.profile-school,
+.timeline-org,
+.footer-note,
+.guide-subtitle,
+.guide-msg p {
+  text-align: left;
 }
 
 :where(a, button, input, [tabindex]):focus-visible {
@@ -1365,6 +1374,47 @@ p {
 }
 
 #capabilities > .container {
+  position: relative;
+  z-index: 1;
+}
+
+#contact {
+  isolation: isolate;
+}
+
+#contact::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--bg-alt) 0%,
+      rgba(17, 21, 36, 0.56) 16%,
+      rgba(17, 21, 36, 0.64) 84%,
+      var(--bg-alt) 100%
+    ),
+    url('assets/Open%20for%20IT%2C%20developer%2C%20or%20QA%20internships.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="light"] #contact::after {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--bg-alt) 0%,
+      rgba(248, 245, 238, 0.62) 16%,
+      rgba(248, 245, 238, 0.7) 84%,
+      var(--bg-alt) 100%
+    ),
+    url('assets/Open%20for%20IT%2C%20developer%2C%20or%20QA%20internships.jpg');
+}
+
+#contact > .container {
   position: relative;
   z-index: 1;
 }
