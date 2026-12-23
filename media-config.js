@@ -96,6 +96,20 @@ window.PORTFOLIO_MEDIA = {
         src: 'assets/projects/musika-ai/692094488_2117425605655068_3539850938706644496_n.png',
         caption: 'Musika.AI login screen deployed on Vercel'
       }
+    ],
+    cramrumble: [
+      {
+        src: 'assets/projects/cramrumble/Screenshot%202026-12-23%20234245.png',
+        caption: 'CramRumble overview dashboard with note upload, recent matches, and weak-topic shortcut'
+      },
+      {
+        src: 'assets/projects/cramrumble/Screenshot%202026-12-23%20234333.png',
+        caption: 'CramRumble live Cram Mode quiz session with question view and standings sidebar'
+      },
+      {
+        src: 'assets/projects/cramrumble/Screenshot%202026-12-23%20234528.png',
+        caption: 'CramRumble notes library, match history accuracy chart, and topic accuracy breakdown'
+      }
     ]
   }
 };

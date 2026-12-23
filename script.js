@@ -39,7 +39,7 @@ const PROJECTS = [
     filters: ['qa', 'iot', 'ai-web'],
     codeLabel: 'AI-IoT · 115 QA cases',
     repoUrl: 'https://github.com/cindigo-09/AquaGas-CAPSTONE',
-    liveUrl: null,
+    liveUrl: 'https://aquagas-web.vercel.app/',
     liveLabel: 'Live website',
     summary:
       'AquaGas tracks organic waste conversion and live biogas telemetry from ESP32 sensors. A Python FastAPI service predicts methane yield and calculates waste collection routes.',
@@ -170,6 +170,48 @@ const PROJECTS = [
       'Jamendo API',
       'Chart.js',
       'Vercel'
+    ]
+  },
+  {
+    id: 'cramrumble',
+    pinned: false,
+    title: 'CramRumble',
+    tagline: 'Multiplayer study quiz platform turning uploaded lecture notes into live room-code matches.',
+    category: 'AI · Multiplayer & QA',
+    role: 'QA Tester',
+    roleTone: 'qa',
+    filters: ['qa', 'ai-web'],
+    codeLabel: 'Gemini AI · Socket.IO QA',
+    repoUrl: 'https://github.com/antonialexis/cramrumble',
+    liveUrl: 'https://cramrumble.antonialexis.workers.dev/',
+    liveLabel: 'Live website',
+    summary:
+      'CramRumble converts uploaded PDF, DOCX, TXT, or pasted lecture notes into editable multiple-choice quizzes with Google Gemini Structured Outputs, playable in live 6-digit room-code sessions.',
+    highlights: [
+      'Tested all three game modes on the shared engine: Cram Mode (untimed study), Party Mode (streaks & power-ups), and Team Battle (2v2 to 4v4 relays).',
+      'Verified the end-to-end flow from PDF/DOCX upload and Gemini quiz parsing through a 4-player 2v2 match and Weak Topics reports.',
+      'Checked API and Socket.io test suites, live RoomManager state transitions, and player disconnect edge cases.'
+    ],
+    architecture:
+      'A React, Vite, and Tailwind CSS frontend communicates via Socket.io and HTTP with a Node.js, Express, and MongoDB backend. The server parses uploads with Multer, pdf-parse, and mammoth, calls Google Gemini Structured Outputs, and tracks live match state with RoomManager.',
+    roleDetails:
+      'I worked as a QA tester on CramRumble. I verified the API and Socket.io test suites, room sync, multiplayer disconnect recovery, Gemini quiz parser output, and Weak Topics reports.',
+    qaMatrix: [
+      { label: 'Upload & AI parser', detail: 'PDF, DOCX & TXT → Gemini Structured MCQs', status: 'Verified' },
+      { label: 'Game modes', detail: 'Cram, Party (streaks) & 2v2–4v4 Team Battle', status: 'Verified' },
+      { label: 'Live room sync', detail: '6-digit room codes & RoomManager transitions', status: 'Verified' },
+      { label: 'Failure & edge cases', detail: 'Mid-match disconnects, API & Socket.IO suites', status: 'Verified' }
+    ],
+    stack: [
+      'QA Testing',
+      'API & Socket.io Suites',
+      'Multiplayer Edge Cases',
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js / Express',
+      'MongoDB',
+      'Google Gemini API'
     ]
   }
 ];
@@ -420,6 +462,14 @@ function renderPinnedCapstone(filter = currentFilter) {
               <span>Read case study</span>
               ${ICON_ARROW_RIGHT}
             </button>
+            ${
+              capstone.liveUrl
+                ? `<a class="btn btn-sm btn-secondary" href="${capstone.liveUrl}" target="_blank" rel="noopener noreferrer">
+              <span>${escapeHtml(capstone.liveLabel || 'Live website')}</span>
+              ${ICON_EXTERNAL}
+            </a>`
+                : ''
+            }
             <a class="btn btn-sm btn-secondary" href="${capstone.repoUrl}" target="_blank" rel="noopener noreferrer">
               <span>GitHub</span>
               ${ICON_EXTERNAL}
@@ -1183,4 +1233,167 @@ document.addEventListener('DOMContentLoaded', () => {
       closeMobileMenu(true);
     }
   });
+
+  // Frieren-inspired AI Portfolio Guide Chatbot
+  const guideFab = document.getElementById('guideFab');
+  const guidePanel = document.getElementById('guidePanel');
+  const guideClose = document.getElementById('guideClose');
+  const guideMessages = document.getElementById('guideMessages');
+  const guideChips = document.getElementById('guideChips');
+  const guideForm = document.getElementById('guideForm');
+  const guideInput = document.getElementById('guideInput');
+  const guideSend = document.getElementById('guideSend');
+
+  if (guideFab && guidePanel && guideMessages && guideForm && guideInput && guideSend) {
+    const guideHistory = [];
+    let guideBusy = false;
+
+    const formatGuideInline = (raw) => {
+      let safe = escapeHtml(raw);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+      safe = safe.replace(
+        /(^|[\s(])(https?:\/\/[^\s<)]+)/g,
+        '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>'
+      );
+      return safe;
+    };
+
+    const formatGuideHtml = (raw) => {
+      const lines = String(raw || '').split(/\r?\n/);
+      const out = [];
+      let inList = false;
+
+      const closeList = () => {
+        if (inList) {
+          out.push('</ul>');
+          inList = false;
+        }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          continue;
+        }
+        const bulletMatch = /^[-*•]\s+(.*)$/.exec(trimmed);
+        if (bulletMatch) {
+          if (!inList) {
+            out.push('<ul class="guide-list">');
+            inList = true;
+          }
+          out.push(`<li>${formatGuideInline(bulletMatch[1])}</li>`);
+        } else {
+          closeList();
+          out.push(`<p>${formatGuideInline(trimmed)}</p>`);
+        }
+      }
+      closeList();
+      return out.join('');
+    };
+
+    const appendGuideMsg = (role, text) => {
+      const bubble = document.createElement('div');
+      bubble.className = `guide-msg ${role === 'user' ? 'guide-msg-user' : 'guide-msg-bot'}`;
+      if (role === 'user') {
+        const p = document.createElement('p');
+        p.textContent = text;
+        bubble.appendChild(p);
+      } else {
+        bubble.innerHTML = formatGuideHtml(text);
+      }
+      guideMessages.appendChild(bubble);
+      guideMessages.scrollTop = guideMessages.scrollHeight;
+      return bubble;
+    };
+
+    const setGuideOpen = (open) => {
+      guidePanel.hidden = !open;
+      guideFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) guideInput.focus();
+    };
+
+    const sendGuideQuestion = async (rawText) => {
+      const text = String(rawText || '').trim();
+      if (!text || guideBusy) return;
+
+      guideBusy = true;
+      guideSend.disabled = true;
+      guideInput.value = '';
+      appendGuideMsg('user', text);
+
+      const typingEl = document.createElement('div');
+      typingEl.className = 'guide-msg guide-msg-bot guide-typing';
+      typingEl.setAttribute('aria-label', 'Thinking');
+      typingEl.innerHTML = '<span></span><span></span><span></span>';
+      guideMessages.appendChild(typingEl);
+      guideMessages.scrollTop = guideMessages.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: guideHistory.slice(-6) })
+        });
+        typingEl.remove();
+
+        if (res.status === 404) {
+          appendGuideMsg(
+            'model',
+            'The AI endpoint (/api/chat) only runs once deployed on Vercel (or locally via `npx vercel dev`). In the meantime, feel free to explore the projects or email arlindo.mayoruc@gmail.com!'
+          );
+          return;
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          appendGuideMsg('model', data?.error || 'Sorry, the grimoire hit a snag. Please try again in a moment.');
+          return;
+        }
+
+        const reply = data?.reply || 'I could not find an answer for that.';
+        appendGuideMsg('model', reply);
+        guideHistory.push({ role: 'user', text });
+        guideHistory.push({ role: 'model', text: reply });
+      } catch {
+        typingEl.remove();
+        appendGuideMsg('model', 'Could not reach the AI guide right now. Please try again or email arlindo.mayoruc@gmail.com.');
+      } finally {
+        guideBusy = false;
+        guideSend.disabled = false;
+        guideInput.focus();
+      }
+    };
+
+    guideFab.addEventListener('click', () => {
+      setGuideOpen(guidePanel.hidden);
+    });
+
+    if (guideClose) {
+      guideClose.addEventListener('click', () => setGuideOpen(false));
+    }
+
+    if (guideChips) {
+      guideChips.addEventListener('click', (event) => {
+        const chip = event.target.closest('[data-guide-prompt]');
+        if (!chip) return;
+        sendGuideQuestion(chip.getAttribute('data-guide-prompt'));
+      });
+    }
+
+    guideForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendGuideQuestion(guideInput.value);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !guidePanel.hidden) {
+        setGuideOpen(false);
+        guideFab.focus();
+      }
+    });
+  }
 });

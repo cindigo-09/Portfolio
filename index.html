@@ -100,35 +100,19 @@
   <main id="mainContent">
     <!-- Hero -->
     <section class="hero" id="home">
+      <video class="hero-bg-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="assets/372912_medium.mp4" type="video/mp4" />
+      </video>
+      <div class="mana-motes" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 class="hero-title">I build software and ESP32 hardware, then test them.</h1>
-
           <p class="hero-lead">
-            I&rsquo;m <strong>Arlindo B. Mayor Jr.</strong>, a BSIT Dean&rsquo;s Lister in Cebu looking for an IT, software development, or QA internship (OJT). I write ESP32 firmware, Flutter apps, and React/Node.js web apps, and I have tested full-stack releases across 115+ documented QA cases.
+            I&rsquo;m <strong>Arlindo B. Mayor Jr.</strong>, 4th-year BSIT student in University of Cebu Lapu-Lapu &amp; Mandaue specializing in full-stack development, IoT, and software QA. Currently seeking an IT, Software Development, or QA Internship (OJT) in Cebu.
           </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              <span>View selected work</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14M6 13l6 6 6-6"></path>
-              </svg>
-            </a>
-            <a class="btn btn-secondary" href="assets/Arlindo_Mayor-CV.pdf" target="_blank" rel="noopener noreferrer">
-              <span>Resume PDF</span>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17L17 7M9 7h8v8"></path>
-              </svg>
-            </a>
-            <button class="btn btn-ghost" id="heroCopyEmailBtn" type="button" data-copy-email="arlindo.mayoruc@gmail.com">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copy email</span>
-            </button>
-          </div>
 
           <div class="hero-meta" aria-label="Availability and professional profiles">
             <div class="hero-status">
@@ -158,58 +142,88 @@
           </div>
         </div>
 
-        <aside class="hero-plate profile-dossier" aria-label="Candidate profile and capstone summary">
-          <div class="profile-top">
-            <div class="portrait-frame has-photo" id="profilePortraitSlot" data-portrait-slot>
-              <button class="portrait-zoom-btn" type="button" aria-label="View full-size portrait of Arlindo B. Mayor Jr.">
-                <img
-                  src="assets/profile/portrait-2x2.jpg"
-                  alt="Arlindo B. Mayor Jr. 2x2 portrait"
-                  width="124"
-                  height="124"
-                  fetchpriority="high"
-                />
+        <div class="dossier-shell">
+          <aside class="hero-plate profile-dossier" aria-label="Candidate profile and capstone summary">
+            <div class="profile-top">
+              <div class="portrait-frame has-photo" id="profilePortraitSlot" data-portrait-slot>
+                <button class="portrait-zoom-btn" type="button" aria-label="View full-size portrait of Arlindo B. Mayor Jr.">
+                  <img
+                    src="assets/profile/portrait-2x2.jpg"
+                    alt="Arlindo B. Mayor Jr. 2x2 portrait"
+                    width="124"
+                    height="124"
+                    fetchpriority="high"
+                  />
+                </button>
+              </div>
+
+              <div class="profile-identity">
+                <div class="profile-name-row">
+                  <span class="plate-title">Arlindo B. Mayor Jr.</span>
+                  <span class="role-badge role-hybrid">Open for OJT</span>
+                </div>
+                <p class="profile-role">Software, IoT &amp; QA Intern</p>
+                <p class="profile-school">BSIT &middot; University of Cebu &ndash; LM</p>
+              </div>
+            </div>
+
+            <div class="plate-body">
+              <dl class="dossier-list">
+                <div class="dossier-row">
+                  <dt>Core stack</dt>
+                  <dd>ESP32, Flutter, React &amp; Node.js</dd>
+                </div>
+                <div class="dossier-row">
+                  <dt>Location</dt>
+                  <dd>Fairchild Villas, Subabasbas, Lapu-Lapu City, Cebu</dd>
+                </div>
+              </dl>
+
+              <button class="plate-action" type="button" data-open-case="aquagas">
+                <span>Inspect AquaGas capstone</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
               </button>
             </div>
+          </aside>
 
-            <div class="profile-identity">
-              <div class="profile-name-row">
-                <span class="plate-title">Arlindo B. Mayor Jr.</span>
-                <span class="role-badge role-hybrid">Open for OJT</span>
-              </div>
-              <p class="profile-role">Software, IoT &amp; QA Intern</p>
-              <p class="profile-school">BSIT &middot; University of Cebu &ndash; LM</p>
-            </div>
-          </div>
+          <nav class="dossier-rail-actions" aria-label="Quick actions">
+            <a class="rail-btn rail-btn-primary" href="#projects">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                </svg>
+              </span>
+              <span class="rail-label">View selected work</span>
+            </a>
 
-          <div class="plate-body">
-            <dl class="dossier-list">
-              <div class="dossier-row">
-                <dt>Standing</dt>
-                <dd>Dean&rsquo;s Lister (2023&ndash;Present)</dd>
-              </div>
-              <div class="dossier-row">
-                <dt>Core stack</dt>
-                <dd>ESP32, Flutter, React &amp; Node.js</dd>
-              </div>
-              <div class="dossier-row">
-                <dt>QA scope</dt>
-                <dd class="mono-val">115 verified test cases</dd>
-              </div>
-              <div class="dossier-row">
-                <dt>Location</dt>
-                <dd>Lapu-Lapu City, Cebu</dd>
-              </div>
-            </dl>
+            <a class="rail-btn" href="assets/Arlindo_Mayor-CV.pdf" target="_blank" rel="noopener noreferrer">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+              </span>
+              <span class="rail-label">Resume PDF</span>
+            </a>
 
-            <button class="plate-action" type="button" data-open-case="aquagas">
-              <span>Inspect AquaGas capstone</span>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
+            <button class="rail-btn" id="heroCopyEmailBtn" type="button" data-copy-email="arlindo.mayoruc@gmail.com">
+              <span class="rail-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <span class="rail-label">Copy email</span>
             </button>
-          </div>
-        </aside>
+          </nav>
+        </div>
       </div>
     </section>
 
@@ -219,14 +233,14 @@
         <div class="section-head">
           <h2>Selected work</h2>
           <p class="section-lead">
-            Four projects covering ESP32 hardware, mobile and web apps, and QA testing. Each entry lists my exact role.
+            Five projects covering ESP32 hardware, mobile and web apps, and QA testing. Each entry lists my exact role.
           </p>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter projects by role or focus">
           <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">
             <span>All</span>
-            <span class="filter-count">4</span>
+            <span class="filter-count">5</span>
           </button>
           <button class="filter-btn" type="button" data-filter="programmer" aria-pressed="false">
             <span>Programmer</span>
@@ -234,7 +248,7 @@
           </button>
           <button class="filter-btn" type="button" data-filter="qa" aria-pressed="false">
             <span>QA &amp; Testing</span>
-            <span class="filter-count">1</span>
+            <span class="filter-count">2</span>
           </button>
           <button class="filter-btn" type="button" data-filter="iot" aria-pressed="false">
             <span>IoT / ESP32</span>
@@ -242,7 +256,7 @@
           </button>
           <button class="filter-btn" type="button" data-filter="ai-web" aria-pressed="false">
             <span>AI &amp; Web</span>
-            <span class="filter-count">2</span>
+            <span class="filter-count">3</span>
           </button>
         </div>
 
@@ -255,7 +269,7 @@
           <div class="noscript-list">
             <article class="noscript-item">
               <h3>AquaGas Capstone &middot; QA Tester &amp; Supporting Programmer</h3>
-              <p>AI-IoT biogas telemetry, Python FastAPI methane yield prediction, Flutter client, and 115 documented QA test cases. <a href="https://github.com/cindigo-09/AquaGas-CAPSTONE">View repository</a></p>
+              <p>AI-IoT biogas telemetry, Python FastAPI methane yield prediction, Flutter client, and 115 documented QA test cases. <a href="https://aquagas-web.vercel.app/">Live site</a> &middot; <a href="https://github.com/cindigo-09/AquaGas-CAPSTONE">Repository</a></p>
             </article>
             <article class="noscript-item">
               <h3>SafeDegrees &middot; Programmer</h3>
@@ -269,6 +283,10 @@
               <h3>Musika.AI &middot; Programmer</h3>
               <p>React 19 + Express 5 mood-matched music player using OpenRouter AI and Jamendo streaming. <a href="https://github.com/cindigo-09/musika.ai">View repository</a></p>
             </article>
+            <article class="noscript-item">
+              <h3>CramRumble &middot; QA Tester</h3>
+              <p>Multiplayer lecture-note quiz app verified across Gemini PDF/DOCX parsing, Cram/Party/Team Battle modes, and Socket.io disconnect edge cases. <a href="https://cramrumble.antonialexis.workers.dev/">Live site</a> &middot; <a href="https://github.com/antonialexis/cramrumble">Repository</a></p>
+            </article>
           </div>
         </noscript>
       </div>
@@ -280,86 +298,87 @@
         <div class="section-head">
           <h2>Capabilities</h2>
           <p class="section-lead">
-            The languages, frameworks, ESP32 hardware, and QA methods I use across these projects.
+            Aligned with my resume &mdash; technical languages, web and mobile frameworks, databases, IoT hardware, QA, DevOps, and AI tools.
           </p>
         </div>
 
         <div class="filter-bar cap-filter-bar" role="group" aria-label="Filter capabilities">
           <button class="filter-btn is-active" type="button" data-cap-filter="all" aria-pressed="true">All</button>
-          <button class="filter-btn" type="button" data-cap-filter="frontend" aria-pressed="false">Frontend &amp; Mobile</button>
-          <button class="filter-btn" type="button" data-cap-filter="backend" aria-pressed="false">Backend &amp; Data</button>
-          <button class="filter-btn" type="button" data-cap-filter="iot-qa" aria-pressed="false">IoT &amp; QA</button>
+          <button class="filter-btn" type="button" data-cap-filter="frontend" aria-pressed="false">Languages &amp; Web</button>
+          <button class="filter-btn" type="button" data-cap-filter="backend" aria-pressed="false">Databases &amp; Cloud</button>
+          <button class="filter-btn" type="button" data-cap-filter="iot-qa" aria-pressed="false">IoT, QA &amp; AI</button>
         </div>
 
         <div class="capabilities-grid" id="capabilitiesGrid">
           <article class="capability-group" data-cap-group="frontend">
             <div class="capability-top">
-              <h3>Frontend &amp; Mobile</h3>
-              <span class="mono-count">8 tools</span>
+              <h3>Languages, Web &amp; Mobile</h3>
+              <span class="mono-count">9 items</span>
             </div>
             <ul class="capability-list">
-              <li>Flutter &amp; Dart</li>
-              <li>React 19 &amp; Vite</li>
               <li>JavaScript &amp; TypeScript</li>
-              <li>HTML &amp; Modern CSS</li>
-              <li>Tailwind CSS</li>
-              <li>Chart.js Analytics</li>
-              <li>Responsive Layouts</li>
-              <li>Android Release APKs</li>
-            </ul>
-          </article>
-
-          <article class="capability-group" data-cap-group="backend">
-            <div class="capability-top">
-              <h3>Backend &amp; APIs</h3>
-              <span class="mono-count">7 tools</span>
-            </div>
-            <ul class="capability-list">
-              <li>Node.js &amp; Express 5</li>
+              <li>Dart &amp; Flutter</li>
+              <li>C++ (ESP32 / Arduino)</li>
               <li>Python &amp; FastAPI</li>
-              <li>REST &amp; WebSockets</li>
-              <li>Socket.IO Rooms</li>
-              <li>OpenRouter &amp; Gemini APIs</li>
-              <li>PDF &amp; CSV Generation</li>
-              <li>Render &amp; Vercel Deploys</li>
+              <li>HTML/CSS &amp; SQL</li>
+              <li>React &amp; Vite</li>
+              <li>Node.js &amp; Express</li>
+              <li>Tailwind CSS</li>
+              <li>Socket.IO &amp; WebSockets</li>
             </ul>
           </article>
 
           <article class="capability-group" data-cap-group="backend">
             <div class="capability-top">
-              <h3>Data &amp; Infrastructure</h3>
+              <h3>Databases &amp; Cloud</h3>
               <span class="mono-count">7 tools</span>
             </div>
             <ul class="capability-list">
-              <li>PostgreSQL &amp; TimescaleDB</li>
               <li>Supabase</li>
-              <li>MongoDB &amp; SQLite</li>
-              <li>Redis Pub/Sub</li>
-              <li>SQL Schema Design</li>
-              <li>Docker Containers</li>
-              <li>Git &amp; GitHub Actions</li>
+              <li>PostgreSQL</li>
+              <li>TimescaleDB</li>
+              <li>SQLite</li>
+              <li>Redis</li>
+              <li>Render</li>
+              <li>Vercel</li>
             </ul>
           </article>
 
           <article class="capability-group" data-cap-group="iot-qa">
             <div class="capability-top">
-              <h3>Embedded IoT &amp; QA</h3>
-              <span class="mono-count">7 practices</span>
+              <h3>IoT &amp; Hardware</h3>
+              <span class="mono-count">6 items</span>
             </div>
             <ul class="capability-list">
-              <li>ESP32 Firmware (C++ / Arduino)</li>
-              <li>DS18B20 Thermal Probes</li>
-              <li>HX711 Load-Cell Scales</li>
-              <li>Bluetooth A2DP Voice Output</li>
-              <li>Captive Wi-Fi Portals &amp; mDNS</li>
-              <li>Unit, Integration &amp; E2E Suites</li>
-              <li>115+ Documented QA Cases</li>
+              <li>ESP32</li>
+              <li>DS18B20 Sensor</li>
+              <li>HX711 Load Cell</li>
+              <li>Bluetooth A2DP</li>
+              <li>mDNS</li>
+              <li>Captive Portal Wi-Fi</li>
+            </ul>
+          </article>
+
+          <article class="capability-group" data-cap-group="iot-qa">
+            <div class="capability-top">
+              <h3>QA, DevOps &amp; AI</h3>
+              <span class="mono-count">7 items</span>
+            </div>
+            <ul class="capability-list">
+              <li>QA Testing (115+ Test Cases)</li>
+              <li>API &amp; Multiplayer Edge-Case Testing</li>
+              <li>Git / GitHub</li>
+              <li>GitHub Actions CI/CD</li>
+              <li>Docker</li>
+              <li>Google Gemini API</li>
+              <li>OpenRouter AI</li>
             </ul>
           </article>
         </div>
 
         <p class="capabilities-note">
-          <strong>How I work:</strong> I reproduce bugs before reporting them, read the source code to narrow down the cause, and keep test cases updated after fixes.
+          <strong>Interpersonal:</strong> Teamwork, Communication (Written &amp; Verbal), Adaptability, Problem-Solving, Attention to Detail.<br />
+          <strong>Languages:</strong> Filipino (Fluent), English (Fluent), Cebuano (Native).
         </p>
       </div>
     </section>
@@ -404,6 +423,17 @@
               <p class="timeline-org">AquaGas AI-IoT Biogas Capstone</p>
               <p>
                 Ran and verified 115 documented unit, integration, and end-to-end test cases across ESP32 telemetry, Python FastAPI methane predictions, Flutter dashboards, OTP login flows, and emergency alarms. Also contributed bug fixes on the Flutter client and Node.js routes.
+              </p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <span class="timeline-date">Dec 2026</span>
+            <div class="timeline-content">
+              <h3>QA Tester</h3>
+              <p class="timeline-org">CramRumble Multiplayer Study Quiz Platform</p>
+              <p>
+                Tested PDF and DOCX quiz generation using Google Gemini Structured Outputs, along with Cram, Party, and 2v2&ndash;4v4 Team Battle modes. Ran API and Socket.io test suites and checked live multiplayer disconnect edge cases.
               </p>
             </div>
           </li>
@@ -567,6 +597,68 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Frieren-inspired AI Portfolio Guide -->
+  <button
+    class="guide-fab"
+    id="guideFab"
+    type="button"
+    aria-label="Ask the portfolio AI guide"
+    aria-expanded="false"
+    aria-controls="guidePanel"
+  >
+    <img src="assets/guide-avatar.jpg" alt="" width="56" height="56" />
+    <span class="guide-fab-sparkle" aria-hidden="true"></span>
+  </button>
+
+  <section class="guide-panel" id="guidePanel" role="dialog" aria-modal="false" aria-labelledby="guideTitle" hidden>
+    <header class="guide-head">
+      <div class="guide-identity">
+        <img class="guide-avatar-sm" src="assets/guide-avatar.jpg" alt="" width="36" height="36" />
+        <div>
+          <h2 class="guide-title" id="guideTitle">Frieren.</h2>
+          <p class="guide-subtitle">Ask about Arlindo&rsquo;s work &amp; skills</p>
+        </div>
+      </div>
+      <button class="icon-btn guide-close" id="guideClose" type="button" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </header>
+
+    <div class="guide-messages" id="guideMessages" role="log" aria-live="polite">
+      <div class="guide-msg guide-msg-bot">
+        <p>Greetings, traveler. I can tell you about Arlindo&rsquo;s projects, roles, skills, or how to reach him &mdash; no confidential secrets, of course.</p>
+      </div>
+    </div>
+
+    <div class="guide-chips" id="guideChips" aria-label="Suggested questions">
+      <button class="guide-chip" type="button" data-guide-prompt="Tell me about Arlindo">About me</button>
+      <button class="guide-chip" type="button" data-guide-prompt="How can I contact Arlindo?">Contact</button>
+      <button class="guide-chip" type="button" data-guide-prompt="What are Arlindo's core skills and capabilities?">Core skills</button>
+      <button class="guide-chip" type="button" data-guide-prompt="Tell me about Arlindo's projects and work">Work</button>
+      <button class="guide-chip" type="button" data-guide-prompt="Tell me about the AquaGas capstone in detail">Capstone details</button>
+    </div>
+
+    <form class="guide-form" id="guideForm">
+      <input
+        class="guide-input"
+        id="guideInput"
+        type="text"
+        maxlength="500"
+        placeholder="Ask about projects, skills, contact..."
+        aria-label="Ask a question about Arlindo"
+        autocomplete="off"
+      />
+      <button class="guide-send" id="guideSend" type="submit" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m22 2-7 20-4-9-9-4Z"></path>
+          <path d="M22 2 11 13"></path>
+        </svg>
+      </button>
+    </form>
+  </section>
 
   <script src="media-config.js"></script>
   <script src="script.js"></script>
