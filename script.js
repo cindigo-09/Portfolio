@@ -1330,6 +1330,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!note || !letterBody) return;
     if (letterKicker) letterKicker.textContent = note.kicker || '';
     if (letterTitle) letterTitle.textContent = note.title || '';
+    const formatNoteLine = (text) =>
+      escapeHtml(text).replace(
+        /(https?:\/\/[^\s<)]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
     const stanzaHtml = (lines, boldLast = 0) =>
       `<div class="letter-stanza">${(Array.isArray(lines) ? lines : [])
         .map((line, i, arr) =>
@@ -1343,13 +1348,19 @@ document.addEventListener('DOMContentLoaded', () => {
       .join('<br />');
     letterBody.innerHTML = [
       note.salutation ? `<p class="letter-salutation">${escapeHtml(note.salutation)}</p>` : '',
-      note.p1 ? `<p class="letter-prose">${escapeHtml(note.p1)}</p>` : '',
+      note.p1 ? `<p class="letter-prose">${formatNoteLine(note.p1)}</p>` : '',
       note.leadin ? `<p class="letter-leadin"><strong>${escapeHtml(note.leadin)}</strong></p>` : '',
       Array.isArray(note.stanza1) ? stanzaHtml(note.stanza1, 2) : '',
-      note.bridge ? `<p>${escapeHtml(note.bridge)}</p>` : '',
+      note.bridge ? `<p>${formatNoteLine(note.bridge)}</p>` : '',
       Array.isArray(note.stanza2) ? stanzaHtml(note.stanza2, 0) : '',
-      note.p2 ? `<p class="letter-prose">${escapeHtml(note.p2)}</p>` : '',
-      note.p3 ? `<p class="letter-prose">${escapeHtml(note.p3)}</p>` : '',
+      note.p2 ? `<p class="letter-prose">${formatNoteLine(note.p2)}</p>` : '',
+      note.p3 ? `<p class="letter-prose">${formatNoteLine(note.p3)}</p>` : '',
+      note.p4 ? `<p class="letter-prose">${formatNoteLine(note.p4)}</p>` : '',
+      note.playlistUrl
+        ? `<p class="letter-playlist"><a href="${escapeHtml(note.playlistUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(note.playlistLabel || 'Listen to the playlist')}</a></p>`
+        : '',
+      note.p5 ? `<p class="letter-prose">${formatNoteLine(note.p5)}</p>` : '',
+      note.p6 ? `<p class="letter-prose">${formatNoteLine(note.p6)}</p>` : '',
       closingHtml ? `<p class="letter-closing">${closingHtml}</p>` : ''
     ].join('');
   };

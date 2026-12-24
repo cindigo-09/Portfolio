@@ -4007,6 +4007,39 @@ model-viewer {
   text-align: left;
 }
 
+.letter-body a {
+  color: #7d5318;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-word;
+}
+
+.letter-playlist {
+  margin: -0.35rem 0 1rem !important;
+  text-align: center !important;
+}
+
+.letter-playlist a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(138, 100, 36, 0.45);
+  background: rgba(255, 250, 238, 0.72);
+  color: #6f4810;
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.letter-playlist a:hover {
+  background: #8a6424;
+  border-color: #8a6424;
+  color: #fdf7e9;
+}
+
 .letter-salutation {
   font-weight: 700;
   color: #1f1911 !important;
