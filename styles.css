@@ -3808,6 +3808,22 @@ model-viewer {
   }
 }
 
+@keyframes tavernFadeOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) rotate(0.8deg) scale(0.95);
+  }
+}
+
+.tavern-stage.is-leaving {
+  pointer-events: none;
+  animation: tavernFadeOut 0.6s var(--ease-out) both !important;
+}
+
 .tavern-stage {
   display: flex;
   flex-direction: column;

@@ -1582,13 +1582,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (tavernContinueBtn) {
     tavernContinueBtn.addEventListener('click', () => {
-      if (tavernPosterStage) tavernPosterStage.hidden = true;
-      if (envelopeStage) {
-        envelopeStage.hidden = false;
-        envelopeStage.disabled = false;
-        envelopeStage.classList.remove('is-opening', 'is-leaving');
-        envelopeStage.focus();
-      }
+      if (!tavernPosterStage || tavernContinueBtn.disabled) return;
+      tavernContinueBtn.disabled = true;
+      tavernPosterStage.classList.add('is-leaving');
+      letterTimers.push(
+        setTimeout(() => {
+          tavernPosterStage.hidden = true;
+          tavernPosterStage.classList.remove('is-leaving');
+          tavernContinueBtn.disabled = false;
+          if (envelopeStage) {
+            envelopeStage.hidden = false;
+            envelopeStage.disabled = false;
+            envelopeStage.classList.remove('is-opening', 'is-leaving');
+            envelopeStage.focus();
+          }
+        }, 580)
+      );
     });
   }
 
