@@ -83,6 +83,8 @@ const PROJECTS = [
     repoUrl: 'https://github.com/cindigo-09/SafeDegrees-ESP32_Project',
     liveUrl: 'https://safedegrees.onrender.com/',
     liveLabel: 'Live website',
+    videoUrl: 'assets/projects/safedegrees/explainer-vid.mp4',
+    videoLabel: 'Explainer video',
     summary:
       'SafeDegrees reads water temperature in real time with a waterproof DS18B20 thermal probe and an ESP32 microcontroller. It warns users with dysesthesia (impaired heat/cold sensation) through a Flutter mobile app, a cloud dashboard, and Bluetooth A2DP spoken voice alerts.',
     highlights: [
@@ -757,6 +759,19 @@ function openCaseStudy(projectId, historyMode = 'push') {
   drawerRole.className = roleBadgeClass(project.roleTone);
   drawerRole.textContent = project.role;
 
+  const videoBlock = project.videoUrl
+    ? `
+      <div class="drawer-block">
+        <h4>${escapeHtml(project.videoLabel || 'Explainer video')}</h4>
+        <div class="drawer-video-wrap">
+          <video class="drawer-video" controls playsinline preload="metadata">
+            <source src="${escapeHtml(project.videoUrl)}" type="video/mp4" />
+          </video>
+        </div>
+      </div>
+    `
+    : '';
+
   const galleryBlock = photos.length
     ? `
       <div class="drawer-block">
@@ -801,6 +816,8 @@ function openCaseStudy(projectId, historyMode = 'push') {
       <h3 class="drawer-title" id="drawerTitle">${escapeHtml(project.title)}</h3>
       <p class="drawer-tagline">${escapeHtml(project.tagline)}</p>
     </div>
+
+    ${videoBlock}
 
     ${galleryBlock}
 
