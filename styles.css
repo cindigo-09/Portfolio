@@ -3739,10 +3739,91 @@ model-viewer {
   display: none;
 }
 
+.letter-reveal-layout[hidden],
+.letter-playlist-panel[hidden],
 .letter-card[hidden],
 .envelope-stage[hidden],
 .letter-gif-stage[hidden] {
   display: none !important;
+}
+
+/* Stage 3: Side-by-side Spotify Playlist + Unfolded Letter */
+.letter-reveal-layout {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1.25rem;
+  width: min(980px, 100%);
+  max-height: min(86dvh, 720px);
+}
+
+.letter-playlist-panel {
+  width: 340px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(168, 128, 56, 0.55);
+  background: linear-gradient(180deg, rgba(22, 26, 40, 0.94) 0%, rgba(14, 17, 28, 0.96) 100%);
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(226, 194, 133, 0.14) inset;
+  animation: letterCardIn 0.5s var(--ease-out) both !important;
+}
+
+.letter-playlist-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.7rem;
+}
+
+.letter-playlist-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.letter-playlist-frame {
+  flex: 1;
+  min-height: 352px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #121212;
+}
+
+.letter-playlist-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 352px;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 880px) {
+  .letter-reveal-layout {
+    flex-direction: column-reverse;
+    align-items: center;
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 0.25rem 0;
+  }
+
+  .letter-playlist-panel {
+    width: min(580px, 100%);
+  }
+
+  .letter-playlist-frame,
+  .letter-playlist-frame iframe {
+    min-height: 352px;
+    height: 352px;
+  }
+
+  .letter-card {
+    max-height: none;
+    overflow-y: visible;
+  }
 }
 
 /* Stage 1: Aged Textured Sealed Envelope */

@@ -1313,6 +1313,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const envelopeStage = document.getElementById('envelopeStage');
   const letterGifStage = document.getElementById('letterGifStage');
   const letterGifImg = document.getElementById('letterGifImg');
+  const letterRevealLayout = document.getElementById('letterRevealLayout');
+  const letterPlaylistPanel = document.getElementById('letterPlaylistPanel');
+  const letterPlaylistFrame = document.getElementById('letterPlaylistFrame');
   const letterCard = document.getElementById('letterCard');
   const letterKicker = document.getElementById('letterKicker');
   const letterTitle = document.getElementById('letterTitle');
@@ -1363,6 +1366,18 @@ document.addEventListener('DOMContentLoaded', () => {
       note.p6 ? `<p class="letter-prose">${formatNoteLine(note.p6)}</p>` : '',
       closingHtml ? `<p class="letter-closing">${closingHtml}</p>` : ''
     ].join('');
+
+    if (letterPlaylistPanel && letterPlaylistFrame) {
+      const playlistMatch = /open\.spotify\.com\/playlist\/([A-Za-z0-9]+)/.exec(note.playlistUrl || '');
+      if (playlistMatch) {
+        const embedUrl = `https://open.spotify.com/embed/playlist/${playlistMatch[1]}?utm_source=generator&theme=0`;
+        letterPlaylistFrame.innerHTML = `<iframe src="${embedUrl}" title="Spotify playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+        letterPlaylistPanel.hidden = false;
+      } else {
+        letterPlaylistFrame.innerHTML = '';
+        letterPlaylistPanel.hidden = true;
+      }
+    }
   };
 
   const openLetterModal = (note) => {
@@ -1371,7 +1386,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSecretNote(note);
 
     // Stage 1: Show sealed aged envelope first
-    if (letterCard) letterCard.hidden = true;
+    if (letterRevealLayout) letterRevealLayout.hidden = true;
     if (letterGifStage) {
       letterGifStage.hidden = true;
       letterGifStage.classList.remove('is-visible', 'is-fading');
@@ -1429,7 +1444,7 @@ document.addEventListener('DOMContentLoaded', () => {
           letterGifStage.hidden = true;
           letterGifStage.classList.remove('is-fading');
         }
-        if (letterCard) letterCard.hidden = false;
+        if (letterRevealLayout) letterRevealLayout.hidden = false;
         if (letterClose) letterClose.focus();
       }, 3850)
     );
@@ -1448,7 +1463,9 @@ document.addEventListener('DOMContentLoaded', () => {
       letterGifStage.hidden = true;
       letterGifStage.classList.remove('is-visible', 'is-fading');
     }
-    if (letterCard) letterCard.hidden = true;
+    if (letterRevealLayout) letterRevealLayout.hidden = true;
+    if (letterPlaylistFrame) letterPlaylistFrame.innerHTML = '';
+    if (letterPlaylistPanel) letterPlaylistPanel.hidden = true;
     syncBackgroundInert();
     if (guideFab) guideFab.focus();
   };
@@ -1459,7 +1476,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (letterCloseBtn) letterCloseBtn.addEventListener('click', closeLetterModal);
   if (letterModal) {
     letterModal.addEventListener('click', (event) => {
-      if (event.target === letterModal) closeLetterModal();
+      if (event.target === letterModal || event.target === letterRevealLayout) closeLetterModal();
     });
   }
   document.addEventListener('keydown', (event) => {

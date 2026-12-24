@@ -595,28 +595,37 @@
       <img class="letter-gif-img" id="letterGifImg" src="assets/frieren-blow-kiss.gif" alt="" />
     </div>
 
-    <!-- Stage 3: Unfolded Letter Card -->
-    <article class="letter-card" id="letterCard" hidden>
-      <button class="icon-btn letter-close" id="letterClose" type="button" aria-label="Close note">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18"></path>
-        </svg>
-      </button>
+    <!-- Stage 3: Side-by-side Playlist + Unfolded Letter Card -->
+    <div class="letter-reveal-layout" id="letterRevealLayout" hidden>
+      <aside class="letter-playlist-panel" id="letterPlaylistPanel" hidden aria-label="Spotify playlist">
+        <div class="letter-playlist-head">
+          <span class="letter-playlist-kicker">Now Playing</span>
+        </div>
+        <div class="letter-playlist-frame" id="letterPlaylistFrame"></div>
+      </aside>
 
-      <div class="letter-seal" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-          <path d="M12 21s-7-4.35-9.33-8.18C.8 9.75 2.4 5.5 6.4 4.8 8.6 4.4 10.6 5.5 12 7.2c1.4-1.7 3.4-2.8 5.6-2.4 4 .7 5.6 4.95 3.73 8.02C19 16.65 12 21 12 21Z"></path>
-        </svg>
-      </div>
+      <article class="letter-card" id="letterCard">
+        <button class="icon-btn letter-close" id="letterClose" type="button" aria-label="Close note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
 
-      <p class="letter-kicker" id="letterKicker"></p>
-      <h2 class="letter-title" id="letterTitle"></h2>
-      <div class="letter-body" id="letterBody"></div>
+        <div class="letter-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 21s-7-4.35-9.33-8.18C.8 9.75 2.4 5.5 6.4 4.8 8.6 4.4 10.6 5.5 12 7.2c1.4-1.7 3.4-2.8 5.6-2.4 4 .7 5.6 4.95 3.73 8.02C19 16.65 12 21 12 21Z"></path>
+          </svg>
+        </div>
 
-      <div class="letter-actions">
-        <button class="btn btn-sm btn-secondary" id="letterCloseBtn" type="button">Close</button>
-      </div>
-    </article>
+        <p class="letter-kicker" id="letterKicker"></p>
+        <h2 class="letter-title" id="letterTitle"></h2>
+        <div class="letter-body" id="letterBody"></div>
+
+        <div class="letter-actions">
+          <button class="btn btn-sm btn-secondary" id="letterCloseBtn" type="button">Close</button>
+        </div>
+      </article>
+    </div>
   </div>
 
   <!-- Frieren-inspired AI Portfolio Guide (3D Model Button) -->
