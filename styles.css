@@ -4990,12 +4990,110 @@ model-viewer {
   color: #fdf7e9;
 }
 
-@media (max-width: 520px) {
-  .letter-card {
-    padding: 1.9rem 1.35rem 1.4rem;
+@media (max-width: 480px) {
+  /* Oppo (360-412px) & iPhone 11 (414x896) + all small phones */
+  .site-header {
+    padding-top: env(safe-area-inset-top, 0px);
   }
 
-  .letter-title {
-    font-size: 1.6rem;
+  .letter-backdrop {
+    padding: calc(env(safe-area-inset-top, 0px) + 1.65rem) 0.7rem calc(env(safe-area-inset-bottom, 0px) + 2.25rem);
+  }
+
+  .tavern-stage {
+    width: 100%;
+    max-height: none;
+  }
+
+  .tavern-banner {
+    width: 96%;
+    padding: 0.65rem 1.4rem;
+  }
+
+  .tavern-banner-text {
+    font-size: clamp(1.35rem, 6.2vw, 1.85rem);
+  }
+
+  .tavern-poster {
+    padding: 1.35rem 1.05rem 1.15rem;
+  }
+
+  .tavern-poster-body p {
+    font-size: 0.9rem;
+    line-height: 1.66;
+    text-align: left;
+  }
+
+  .tavern-continue-btn,
+  .letter-actions .btn,
+  .playlist-card-link {
+    min-height: 44px;
+  }
+
+  .envelope-box {
+    width: min(320px, 88vw);
+  }
+
+  .letter-gif-stage {
+    width: min(320px, 88vw);
+  }
+
+  .letter-card {
+    padding: 1.85rem 1.1rem 1.3rem;
+  }
+
+  .letter-body p {
+    font-size: 0.92rem;
+    line-height: 1.66;
+  }
+
+  .letter-prose {
+    text-indent: 1.25rem;
+    text-align: left !important;
+  }
+
+  .letter-stanza {
+    margin: 0.5rem 0 1rem 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .letter-close {
+    width: 38px;
+    height: 38px;
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .letter-playlist-panel,
+  .letter-bgm-panel {
+    padding: 1.15rem 1rem;
+  }
+
+  .guide-fab.guide-fab-3d {
+    right: calc(env(safe-area-inset-right, 0px) + 0.5rem);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+    width: 80px;
+    height: 84px;
+  }
+
+  .guide-panel {
+    right: 0.55rem;
+    left: 0.55rem;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.75rem);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 7rem);
+  }
+
+  .guide-send {
+    width: 42px;
+    height: 42px;
+  }
+
+  .drawer-foot {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  }
+
+  .letter-body a,
+  .guide-msg a {
+    overflow-wrap: anywhere;
   }
 }
