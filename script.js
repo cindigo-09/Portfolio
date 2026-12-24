@@ -1316,14 +1316,135 @@ document.addEventListener('DOMContentLoaded', () => {
   const letterGifImg = document.getElementById('letterGifImg');
   const letterRevealLayout = document.getElementById('letterRevealLayout');
   const letterPlaylistPanel = document.getElementById('letterPlaylistPanel');
-  const letterPlaylistFrame = document.getElementById('letterPlaylistFrame');
+  const playlistCardCover = document.getElementById('playlistCardCover');
+  const playlistCardTitle = document.getElementById('playlistCardTitle');
+  const playlistCardDesc = document.getElementById('playlistCardDesc');
+  const playlistCardLink = document.getElementById('playlistCardLink');
+  const letterBgmAudio = document.getElementById('letterBgmAudio');
+  const bgmDisc = document.getElementById('bgmDisc');
+  const bgmStatus = document.getElementById('bgmStatus');
+  const bgmPlayBtn = document.getElementById('bgmPlayBtn');
+  const bgmIconPlay = bgmPlayBtn ? bgmPlayBtn.querySelector('.bgm-icon-play') : null;
+  const bgmIconPause = bgmPlayBtn ? bgmPlayBtn.querySelector('.bgm-icon-pause') : null;
+  const bgmSeek = document.getElementById('bgmSeek');
+  const bgmCurrent = document.getElementById('bgmCurrent');
+  const bgmDuration = document.getElementById('bgmDuration');
+  const bgmMuteBtn = document.getElementById('bgmMuteBtn');
+  const bgmVolOn = bgmMuteBtn ? bgmMuteBtn.querySelector('.bgm-vol-on') : null;
+  const bgmVolOff = bgmMuteBtn ? bgmMuteBtn.querySelector('.bgm-vol-off') : null;
+  const bgmVolume = document.getElementById('bgmVolume');
   const letterCard = document.getElementById('letterCard');
   const letterKicker = document.getElementById('letterKicker');
   const letterTitle = document.getElementById('letterTitle');
   const letterBody = document.getElementById('letterBody');
   const letterClose = document.getElementById('letterClose');
   const letterCloseBtn = document.getElementById('letterCloseBtn');
+  const pinkPulseOverlay = document.getElementById('pinkPulseOverlay');
   let letterTimers = [];
+
+  const triggerPinkPulse = () => {
+    if (!pinkPulseOverlay) return;
+    pinkPulseOverlay.hidden = false;
+    pinkPulseOverlay.classList.remove('is-pulsing');
+    void pinkPulseOverlay.offsetWidth;
+    pinkPulseOverlay.classList.add('is-pulsing');
+    letterTimers.push(
+      setTimeout(() => {
+        pinkPulseOverlay.hidden = true;
+        pinkPulseOverlay.classList.remove('is-pulsing');
+      }, 1250)
+    );
+  };
+
+  const formatAudioTime = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
+  const syncBgmUi = () => {
+    if (!letterBgmAudio) return;
+    const playing = !letterBgmAudio.paused && !letterBgmAudio.ended;
+    if (bgmDisc) bgmDisc.classList.toggle('is-playing', playing);
+    if (bgmStatus) bgmStatus.textContent = playing ? 'Playing' : 'Paused';
+    if (bgmIconPlay) bgmIconPlay.hidden = !playing;
+    if (bgmIconPause) bgmIconPause.hidden = playing;
+    if (bgmPlayBtn) bgmPlayBtn.setAttribute('aria-label', playing ? 'Pause background music' : 'Resume background music');
+    const muted = letterBgmAudio.muted || letterBgmAudio.volume === 0;
+    if (bgmVolOn) bgmVolOn.hidden = muted;
+    if (bgmVolOff) bgmVolOff.hidden = !muted;
+    if (bgmVolume) {
+      const volPct = muted ? 0 : Math.round(letterBgmAudio.volume * 100);
+      bgmVolume.style.setProperty('--fill', `${volPct}%`);
+      bgmVolume.classList.toggle('is-muted', muted);
+    }
+    if (bgmSeek && letterBgmAudio.duration > 0) {
+      const pct = (letterBgmAudio.currentTime / letterBgmAudio.duration) * 100;
+      bgmSeek.value = String(pct);
+      bgmSeek.style.setProperty('--fill', `${pct}%`);
+    }
+  };
+
+  const updateBgmTimeUi = () => {
+    if (!letterBgmAudio) return;
+    const dur = letterBgmAudio.duration;
+    const cur = letterBgmAudio.currentTime || 0;
+    if (bgmCurrent) bgmCurrent.textContent = formatAudioTime(cur);
+    if (Number.isFinite(dur) && dur > 0) {
+      const remaining = Math.max(0, dur - cur);
+      if (bgmDuration) bgmDuration.textContent = `-${formatAudioTime(remaining)}`;
+      if (bgmSeek) {
+        const pct = (cur / dur) * 100;
+        bgmSeek.value = String(pct);
+        bgmSeek.style.setProperty('--fill', `${pct}%`);
+      }
+    }
+  };
+
+  if (letterBgmAudio) {
+    letterBgmAudio.volume = bgmVolume ? Number(bgmVolume.value) : 0.6;
+    letterBgmAudio.addEventListener('play', syncBgmUi);
+    letterBgmAudio.addEventListener('pause', syncBgmUi);
+    letterBgmAudio.addEventListener('loadedmetadata', updateBgmTimeUi);
+    letterBgmAudio.addEventListener('durationchange', updateBgmTimeUi);
+    letterBgmAudio.addEventListener('canplay', updateBgmTimeUi);
+    letterBgmAudio.addEventListener('timeupdate', updateBgmTimeUi);
+    if (letterBgmAudio.readyState >= 1) updateBgmTimeUi();
+  }
+
+  if (bgmPlayBtn && letterBgmAudio) {
+    bgmPlayBtn.addEventListener('click', () => {
+      if (letterBgmAudio.paused) {
+        letterBgmAudio.play().catch(() => {});
+      } else {
+        letterBgmAudio.pause();
+      }
+    });
+  }
+
+  if (bgmSeek && letterBgmAudio) {
+    bgmSeek.addEventListener('input', () => {
+      if (letterBgmAudio.duration > 0) {
+        letterBgmAudio.currentTime = (Number(bgmSeek.value) / 100) * letterBgmAudio.duration;
+      }
+    });
+  }
+
+  if (bgmVolume && letterBgmAudio) {
+    bgmVolume.addEventListener('input', () => {
+      letterBgmAudio.volume = Number(bgmVolume.value);
+      letterBgmAudio.muted = letterBgmAudio.volume === 0;
+      syncBgmUi();
+    });
+  }
+
+  if (bgmMuteBtn && letterBgmAudio) {
+    bgmMuteBtn.addEventListener('click', () => {
+      letterBgmAudio.muted = !letterBgmAudio.muted;
+      syncBgmUi();
+    });
+  }
 
   const clearLetterTimers = () => {
     letterTimers.forEach((id) => clearTimeout(id));
@@ -1368,14 +1489,31 @@ document.addEventListener('DOMContentLoaded', () => {
       closingHtml ? `<p class="letter-closing">${closingHtml}</p>` : ''
     ].join('');
 
-    if (letterPlaylistPanel && letterPlaylistFrame) {
-      const playlistMatch = /open\.spotify\.com\/playlist\/([A-Za-z0-9]+)/.exec(note.playlistUrl || '');
-      if (playlistMatch) {
-        const embedUrl = `https://open.spotify.com/embed/playlist/${playlistMatch[1]}?utm_source=generator&theme=0`;
-        letterPlaylistFrame.innerHTML = `<iframe src="${embedUrl}" title="Spotify playlist" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    if (letterPlaylistPanel) {
+      if (note.playlistUrl) {
+        if (playlistCardDesc) playlistCardDesc.textContent = note.playlistDescription || '';
+        if (playlistCardLink) playlistCardLink.href = note.playlistUrl;
         letterPlaylistPanel.hidden = false;
+
+        // Fetch real playlist cover & title via Spotify's public oEmbed endpoint (no spoilers in repo)
+        fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(note.playlistUrl)}`)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((meta) => {
+            if (!meta) return;
+            if (meta.title && playlistCardTitle) {
+              playlistCardTitle.textContent = meta.title;
+            }
+            if (meta.thumbnail_url && playlistCardCover) {
+              const img = document.createElement('img');
+              img.src = meta.thumbnail_url;
+              img.alt = meta.title || 'Spotify playlist cover';
+              img.loading = 'lazy';
+              playlistCardCover.innerHTML = '';
+              playlistCardCover.appendChild(img);
+            }
+          })
+          .catch(() => {});
       } else {
-        letterPlaylistFrame.innerHTML = '';
         letterPlaylistPanel.hidden = true;
       }
     }
@@ -1429,9 +1567,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1050)
     );
 
-    // Stage 3: Fade out GIF and present the unfolded parchment letter
+    // Stage 3: Pulse the site pink as the GIF heart finishes, then present letter + playlist + BGM
     letterTimers.push(
       setTimeout(() => {
+        triggerPinkPulse();
         if (letterGifStage) {
           letterGifStage.classList.remove('is-visible');
           letterGifStage.classList.add('is-fading');
@@ -1446,6 +1585,13 @@ document.addEventListener('DOMContentLoaded', () => {
           letterGifStage.classList.remove('is-fading');
         }
         if (letterRevealLayout) letterRevealLayout.hidden = false;
+        if (letterBgmAudio) {
+          try {
+            letterBgmAudio.currentTime = 0;
+          } catch {}
+          letterBgmAudio.play().catch(() => syncBgmUi());
+          syncBgmUi();
+        }
         if (letterClose) letterClose.focus();
       }, 3850)
     );
@@ -1454,6 +1600,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeLetterModal = () => {
     if (!letterModal || letterModal.hidden) return;
     clearLetterTimers();
+    if (letterBgmAudio) {
+      letterBgmAudio.pause();
+      try {
+        letterBgmAudio.currentTime = 0;
+      } catch {}
+      if (bgmSeek) {
+        bgmSeek.value = '0';
+        bgmSeek.style.setProperty('--fill', '0%');
+      }
+      if (bgmCurrent) bgmCurrent.textContent = '0:00';
+      if (bgmDuration && Number.isFinite(letterBgmAudio.duration) && letterBgmAudio.duration > 0) {
+        bgmDuration.textContent = `-${formatAudioTime(letterBgmAudio.duration)}`;
+      }
+      syncBgmUi();
+    }
     letterModal.hidden = true;
     if (envelopeStage) {
       envelopeStage.hidden = false;
@@ -1465,7 +1626,6 @@ document.addEventListener('DOMContentLoaded', () => {
       letterGifStage.classList.remove('is-visible', 'is-fading');
     }
     if (letterRevealLayout) letterRevealLayout.hidden = true;
-    if (letterPlaylistFrame) letterPlaylistFrame.innerHTML = '';
     if (letterPlaylistPanel) letterPlaylistPanel.hidden = true;
     syncBackgroundInert();
     if (guideFab) guideFab.focus();
@@ -1475,16 +1635,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (letterClose) letterClose.addEventListener('click', closeLetterModal);
   if (letterCloseBtn) letterCloseBtn.addEventListener('click', closeLetterModal);
-  if (letterModal) {
-    letterModal.addEventListener('click', (event) => {
-      if (event.target === letterModal || event.target === letterRevealLayout) closeLetterModal();
-    });
-  }
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && letterModal && !letterModal.hidden) {
-      closeLetterModal();
-    }
-  });
 
   if (guideFab && guidePanel && guideMessages && guideForm && guideInput && guideSend) {
     const guideHistory = [];

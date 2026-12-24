@@ -596,6 +596,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <div class="pink-pulse-overlay" id="pinkPulseOverlay" aria-hidden="true" hidden></div>
+
   <!-- Hidden Note Modal (populated dynamically only via server response) -->
   <div class="letter-backdrop" id="letterModal" hidden role="dialog" aria-modal="true" aria-labelledby="letterTitle">
     <!-- Stage 1: Sealed Aged Envelope -->
@@ -621,11 +623,23 @@
 
     <!-- Stage 3: Side-by-side Playlist + Unfolded Letter Card -->
     <div class="letter-reveal-layout" id="letterRevealLayout" hidden>
-      <aside class="letter-playlist-panel" id="letterPlaylistPanel" hidden aria-label="Spotify playlist">
-        <div class="letter-playlist-head">
-          <span class="letter-playlist-kicker">Now Playing</span>
+      <aside class="letter-playlist-panel" id="letterPlaylistPanel" hidden aria-label="Playlist details">
+        <div class="playlist-card-cover" id="playlistCardCover" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor">
+            <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.42a.62.62 0 0 1-.86.2c-2.36-1.44-5.34-1.76-8.84-.96a.62.62 0 1 1-.28-1.22c3.84-.88 7.13-.5 9.78 1.12a.62.62 0 0 1 .2.86Zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.7-1.66-6.82-2.14-10.02-1.17a.78.78 0 0 1-.45-1.5c3.65-1.1 8.19-.57 11.28 1.34.37.22.49.7.26 1.07Zm.1-2.83C14.66 8.95 9.32 8.78 6.23 9.72a.94.94 0 0 1-.54-1.8c3.55-1.08 9.45-.87 13.17 1.34a.94.94 0 0 1-.96 1.61Z"></path>
+          </svg>
         </div>
-        <div class="letter-playlist-frame" id="letterPlaylistFrame"></div>
+        <div class="playlist-card-meta">
+          <span class="letter-playlist-kicker playlist-kicker-exact" id="playlistCardTitle">m_</span>
+          <h3 class="playlist-card-title">Created by ar__</h3>
+          <p class="playlist-card-desc" id="playlistCardDesc"></p>
+        </div>
+        <a class="btn btn-sm btn-secondary playlist-card-link" id="playlistCardLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span>Open in Spotify</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7M9 7h8v8"></path>
+          </svg>
+        </a>
       </aside>
 
       <article class="letter-card" id="letterCard">
@@ -649,6 +663,48 @@
           <button class="btn btn-sm btn-secondary" id="letterCloseBtn" type="button">Close</button>
         </div>
       </article>
+
+      <aside class="letter-bgm-panel" id="letterBgmPanel" aria-label="Background music player">
+        <span class="letter-playlist-kicker">Background Music</span>
+        <div class="bgm-disc" id="bgmDisc" aria-hidden="true">
+          <div class="bgm-disc-core"></div>
+        </div>
+        <p class="bgm-status" id="bgmStatus">Paused</p>
+
+        <div class="bgm-progress-wrap">
+          <input class="bgm-seek" id="bgmSeek" type="range" min="0" max="100" value="0" aria-label="Seek background music" />
+          <div class="bgm-times">
+            <span id="bgmCurrent">0:00</span>
+            <span id="bgmDuration">0:00</span>
+          </div>
+        </div>
+
+        <button class="bgm-play-btn" id="bgmPlayBtn" type="button" aria-label="Pause background music">
+          <svg class="bgm-icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" hidden>
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          <svg class="bgm-icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1.2"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1.2"></rect>
+          </svg>
+        </button>
+
+        <div class="bgm-vol-wrap">
+          <button class="icon-btn bgm-mute-btn" id="bgmMuteBtn" type="button" aria-label="Mute background music" title="Mute / Unmute">
+            <svg class="bgm-vol-on" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg class="bgm-vol-off" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <input class="bgm-volume" id="bgmVolume" type="range" min="0" max="1" step="0.02" value="0.6" aria-label="Volume" />
+        </div>
+        <audio id="letterBgmAudio" src="assets/letter-bgm.MP3" loop preload="auto"></audio>
+      </aside>
     </div>
   </div>
 
