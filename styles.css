@@ -3732,6 +3732,7 @@ model-viewer {
   place-items: center;
   background: rgba(10, 13, 24, 0.72);
   backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
   animation: letterOverlayIn 0.35s ease both !important;
 }
 
@@ -4024,6 +4025,7 @@ model-viewer {
   width: min(580px, 100%);
   max-height: min(86dvh, 720px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 2.3rem 2.3rem 1.8rem;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(168, 128, 56, 0.55);

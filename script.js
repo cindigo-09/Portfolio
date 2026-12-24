@@ -313,6 +313,7 @@ function syncBackgroundInert() {
     drawerEl.inert = false;
   }
 
+  document.documentElement.style.overflow = anyOpen ? 'hidden' : '';
   document.body.style.overflow = anyOpen ? 'hidden' : '';
 }
 

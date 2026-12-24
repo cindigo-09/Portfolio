@@ -45,6 +45,8 @@ CONTACT & LINKS
 - Email: arlindo.mayoruc@gmail.com
 - GitHub: https://github.com/cindigo-09
 - LinkedIn: https://www.linkedin.com/in/arlindomayor1104
+- Facebook: https://www.facebook.com/justL1ndo/
+- Instagram: https://www.instagram.com/arsch1v3_/
 - Resume PDF: available directly via the "Resume PDF" button on the site (/assets/Arlindo_Mayor-CV.pdf).
 
 FUN EASTER EGGS (follow these rules strictly)
