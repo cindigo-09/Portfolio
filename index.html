@@ -621,6 +621,35 @@
       <img class="letter-gif-img" id="letterGifImg" src="assets/frieren-blow-kiss.gif" alt="" />
     </div>
 
+    <!-- Stage 2.5: Secret Tavern Banner & Poster (populated dynamically from server) -->
+    <div class="tavern-stage" id="tavernPosterStage" hidden>
+      <div class="tavern-chains" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </div>
+      <div class="tavern-banner">
+        <span class="tavern-rivet is-left" aria-hidden="true"></span>
+        <span class="tavern-banner-text" id="tavernBannerText"></span>
+        <span class="tavern-rivet is-right" aria-hidden="true"></span>
+      </div>
+      <div class="tavern-ropes" aria-hidden="true">
+        <span></span>
+        <span></span>
+      </div>
+      <article class="tavern-poster">
+        <span class="tavern-star" aria-hidden="true"></span>
+        <div class="tavern-poster-body" id="tavernPosterBody"></div>
+        <div class="tavern-poster-actions">
+          <button class="btn btn-sm btn-primary tavern-continue-btn" id="tavernContinueBtn" type="button">
+            <span>Open the letter</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </div>
+
     <!-- Stage 3: Side-by-side Playlist + Unfolded Letter Card -->
     <div class="letter-reveal-layout" id="letterRevealLayout" hidden>
       <aside class="letter-playlist-panel" id="letterPlaylistPanel" hidden aria-label="Playlist details">

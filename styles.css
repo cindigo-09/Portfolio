@@ -3783,12 +3783,235 @@ model-viewer {
   display: none;
 }
 
+.tavern-stage[hidden],
 .letter-reveal-layout[hidden],
 .letter-playlist-panel[hidden],
 .letter-card[hidden],
 .envelope-stage[hidden],
 .letter-gif-stage[hidden] {
   display: none !important;
+}
+
+/* Stage 2.5: Frieren-Style Hanging Tavern Banner & Parchment Poster */
+@keyframes tavernSwingIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-26px) rotate(-1.6deg) scale(0.96);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(4px) rotate(0.7deg) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.tavern-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(540px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 0.75rem;
+  transform-origin: top center;
+  animation: tavernSwingIn 0.7s var(--ease-out) both !important;
+}
+
+.tavern-chains,
+.tavern-ropes {
+  width: 68%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.tavern-chains span {
+  width: 4px;
+  height: 22px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    #b68c42 0px,
+    #b68c42 4px,
+    #3d2e1a 4px,
+    #3d2e1a 7px
+  );
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.tavern-banner {
+  position: relative;
+  width: 92%;
+  padding: 0.85rem 2.2rem;
+  text-align: center;
+  border-radius: 8px;
+  border: 2px solid #9d7430;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 166, 0.04) 0px,
+      rgba(255, 224, 166, 0.04) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    linear-gradient(180deg, #4f3822 0%, #3a2716 55%, #2b1d10 100%);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.55),
+    inset 0 2px 0 rgba(236, 200, 128, 0.35),
+    inset 0 -3px 8px rgba(15, 9, 4, 0.55);
+}
+
+.tavern-banner-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 4.4vw, 2.3rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #f6e1b2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65), 0 0 18px rgba(226, 194, 133, 0.35);
+}
+
+.tavern-rivet {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0cd80, #8a6220);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.tavern-rivet.is-left {
+  left: 14px;
+}
+
+.tavern-rivet.is-right {
+  right: 14px;
+}
+
+.tavern-ropes span {
+  width: 3px;
+  height: 16px;
+  background: linear-gradient(180deg, #8b6528, #c79d52);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.tavern-poster {
+  position: relative;
+  width: 100%;
+  padding: 2rem 2rem 1.55rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(154, 114, 46, 0.62);
+  background:
+    repeating-linear-gradient(
+      1deg,
+      rgba(128, 92, 42, 0.035) 0px,
+      rgba(128, 92, 42, 0.035) 2px,
+      transparent 2px,
+      transparent 7px
+    ),
+    radial-gradient(ellipse at 25% 15%, #f7efe0 0%, #eadbc0 68%, #dbc49b 100%);
+  color: #261f16;
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.55),
+    inset 0 0 36px rgba(120, 82, 32, 0.22);
+}
+
+.tavern-poster::before,
+.tavern-poster::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-image: var(--corner-tl);
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.tavern-poster::before {
+  top: 10px;
+  left: 10px;
+}
+
+.tavern-poster::after {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+.tavern-star {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 0 auto 0.9rem;
+  background: var(--ornament-star) center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(180, 134, 52, 0.45));
+}
+
+.tavern-poster-body p {
+  margin: 0 0 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.72;
+  color: #2d251b;
+  text-align: justify;
+}
+
+.tavern-salutation {
+  font-weight: 700;
+  color: #1c160f !important;
+  text-align: left !important;
+}
+
+.tavern-headline {
+  font-family: var(--font-display);
+  font-size: 1.25rem !important;
+  font-weight: 700;
+  color: #7c4f18 !important;
+  text-align: left !important;
+}
+
+.tavern-signoff {
+  margin-top: 1.2rem !important;
+  font-style: italic;
+  text-align: left !important;
+  line-height: 1.7 !important;
+  color: #362b1d !important;
+}
+
+.tavern-signoff strong {
+  font-style: normal;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: #1c160f;
+}
+
+.tavern-poster-actions {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(138, 100, 36, 0.28);
+  display: flex;
+  justify-content: center;
+}
+
+.tavern-continue-btn {
+  min-width: 190px;
+  justify-content: center;
+}
+
+@media (max-width: 520px) {
+  .tavern-banner {
+    width: 96%;
+    padding: 0.7rem 1.5rem;
+  }
+
+  .tavern-poster {
+    padding: 1.5rem 1.2rem 1.25rem;
+  }
 }
 
 /* Stage 3: Playlist Card (left) + Unfolded Letter (center) + BGM Player (right) */

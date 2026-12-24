@@ -1314,6 +1314,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const envelopeStage = document.getElementById('envelopeStage');
   const letterGifStage = document.getElementById('letterGifStage');
   const letterGifImg = document.getElementById('letterGifImg');
+  const tavernPosterStage = document.getElementById('tavernPosterStage');
+  const tavernBannerText = document.getElementById('tavernBannerText');
+  const tavernPosterBody = document.getElementById('tavernPosterBody');
+  const tavernContinueBtn = document.getElementById('tavernContinueBtn');
   const letterRevealLayout = document.getElementById('letterRevealLayout');
   const letterPlaylistPanel = document.getElementById('letterPlaylistPanel');
   const playlistCardCover = document.getElementById('playlistCardCover');
@@ -1453,6 +1457,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const renderSecretNote = (note) => {
     if (!note || !letterBody) return;
+    if (tavernBannerText && tavernPosterBody) {
+      const cp = note.christmasPoster;
+      if (cp) {
+        tavernBannerText.textContent = cp.banner || '';
+        const paragraphsHtml = (Array.isArray(cp.paragraphs) ? cp.paragraphs : [])
+          .map((p) => `<p>${escapeHtml(p)}</p>`)
+          .join('');
+        const signoffLines = Array.isArray(cp.signoff) ? cp.signoff : [];
+        const signoffHtml = signoffLines.length
+          ? `<p class="tavern-signoff">${signoffLines
+              .map((line, i, arr) =>
+                i === arr.length - 1 ? `<strong>${escapeHtml(line)}</strong>` : escapeHtml(line)
+              )
+              .join('<br />')}</p>`
+          : '';
+        tavernPosterBody.innerHTML = [
+          cp.salutation ? `<p class="tavern-salutation">${escapeHtml(cp.salutation)}</p>` : '',
+          cp.headline ? `<p class="tavern-headline">${escapeHtml(cp.headline)}</p>` : '',
+          paragraphsHtml,
+          signoffHtml
+        ].join('');
+      } else {
+        tavernPosterBody.innerHTML = '';
+      }
+    }
     if (letterKicker) letterKicker.textContent = note.kicker || '';
     if (letterTitle) letterTitle.textContent = note.title || '';
     const formatNoteLine = (text) =>
@@ -1524,22 +1553,44 @@ document.addEventListener('DOMContentLoaded', () => {
     clearLetterTimers();
     renderSecretNote(note);
 
-    // Stage 1: Show sealed aged envelope first
     if (letterRevealLayout) letterRevealLayout.hidden = true;
     if (letterGifStage) {
       letterGifStage.hidden = true;
       letterGifStage.classList.remove('is-visible', 'is-fading');
     }
     if (envelopeStage) {
-      envelopeStage.hidden = false;
+      envelopeStage.hidden = true;
       envelopeStage.disabled = false;
       envelopeStage.classList.remove('is-opening', 'is-leaving');
     }
 
-    letterModal.hidden = false;
-    syncBackgroundInert();
-    if (envelopeStage) envelopeStage.focus();
+    // Show Tavern Banner & Christmas Poster FIRST (before the envelope)
+    const hasPoster = tavernPosterStage && tavernPosterBody && tavernPosterBody.innerHTML.trim().length > 0;
+    if (hasPoster) {
+      tavernPosterStage.hidden = false;
+      letterModal.hidden = false;
+      syncBackgroundInert();
+      if (tavernContinueBtn) tavernContinueBtn.focus();
+    } else {
+      if (tavernPosterStage) tavernPosterStage.hidden = true;
+      if (envelopeStage) envelopeStage.hidden = false;
+      letterModal.hidden = false;
+      syncBackgroundInert();
+      if (envelopeStage) envelopeStage.focus();
+    }
   };
+
+  if (tavernContinueBtn) {
+    tavernContinueBtn.addEventListener('click', () => {
+      if (tavernPosterStage) tavernPosterStage.hidden = true;
+      if (envelopeStage) {
+        envelopeStage.hidden = false;
+        envelopeStage.disabled = false;
+        envelopeStage.classList.remove('is-opening', 'is-leaving');
+        envelopeStage.focus();
+      }
+    });
+  }
 
   const revealEnvelopeSequence = () => {
     if (!envelopeStage || envelopeStage.disabled) return;
@@ -1565,7 +1616,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Stage 2: After flap opens, fade out envelope and show frieren-blow-kiss.gif
+    // After flap opens, fade out envelope and show frieren-blow-kiss.gif
     letterTimers.push(
       setTimeout(() => {
         envelopeStage.classList.add('is-leaving');
@@ -1585,7 +1636,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1050)
     );
 
-    // Stage 3: Pulse the site pink as the GIF heart finishes, then present letter + playlist + BGM
+    // Pulse the site pink as the GIF heart finishes
     letterTimers.push(
       setTimeout(() => {
         triggerPinkPulse();
@@ -1596,6 +1647,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 3350)
     );
 
+    // Reveal the Playlist Card + Main Letter + BGM Player and start music
     letterTimers.push(
       setTimeout(() => {
         if (letterGifStage) {
@@ -1643,6 +1695,7 @@ document.addEventListener('DOMContentLoaded', () => {
       letterGifStage.hidden = true;
       letterGifStage.classList.remove('is-visible', 'is-fading');
     }
+    if (tavernPosterStage) tavernPosterStage.hidden = true;
     if (letterRevealLayout) letterRevealLayout.hidden = true;
     if (letterPlaylistPanel) letterPlaylistPanel.hidden = true;
     syncBackgroundInert();
