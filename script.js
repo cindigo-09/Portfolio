@@ -1547,6 +1547,24 @@ document.addEventListener('DOMContentLoaded', () => {
     clearLetterTimers();
     envelopeStage.classList.add('is-opening');
 
+    // Unlock audio element inside the user tap so iOS Safari/mobile allows delayed auto-play
+    if (letterBgmAudio) {
+      const targetVol = bgmVolume ? Number(bgmVolume.value) : 0.6;
+      letterBgmAudio.muted = true;
+      letterBgmAudio
+        .play()
+        .then(() => {
+          letterBgmAudio.pause();
+          letterBgmAudio.currentTime = 0;
+          letterBgmAudio.muted = false;
+          letterBgmAudio.volume = targetVol;
+        })
+        .catch(() => {
+          letterBgmAudio.muted = false;
+          letterBgmAudio.volume = targetVol;
+        });
+    }
+
     // Stage 2: After flap opens, fade out envelope and show frieren-blow-kiss.gif
     letterTimers.push(
       setTimeout(() => {
