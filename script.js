@@ -618,6 +618,17 @@ function renderProjects(filter = currentFilter, announce = false) {
         `
         : renderQaMatrixMarkup(project);
 
+      const videoAction = project.videoUrl
+        ? `
+          <button class="btn btn-sm btn-secondary" type="button" data-open-case="${project.id}">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M8 5v14l11-7z"></path>
+            </svg>
+            <span>${escapeHtml(project.videoLabel || 'Explainer video')}</span>
+          </button>
+        `
+        : '';
+
       const liveAction = project.liveUrl
         ? `
           <a class="btn btn-sm btn-secondary" href="${project.liveUrl}" target="_blank" rel="noopener noreferrer">
@@ -661,6 +672,7 @@ function renderProjects(filter = currentFilter, announce = false) {
                 <span>Read case study</span>
                 ${ICON_ARROW_RIGHT}
               </button>
+              ${videoAction}
               ${liveAction}
               ${repoAction}
             </div>
