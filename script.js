@@ -1315,6 +1315,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const letterGifStage = document.getElementById('letterGifStage');
   const letterGifImg = document.getElementById('letterGifImg');
   const tavernPosterStage = document.getElementById('tavernPosterStage');
+  const festiveFrameOverlay = document.getElementById('festiveFrameOverlay');
   const tavernBgmAudio = document.getElementById('tavernBgmAudio');
   const tavernBannerText = document.getElementById('tavernBannerText');
   const tavernPosterBody = document.getElementById('tavernPosterBody');
@@ -1576,6 +1577,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Show Tavern Banner & Christmas Poster FIRST (before the envelope)
     const hasPoster = tavernPosterStage && tavernPosterBody && tavernPosterBody.innerHTML.trim().length > 0;
+    if (festiveFrameOverlay) {
+      festiveFrameOverlay.hidden = false;
+      festiveFrameOverlay.classList.remove('is-fading');
+    }
     if (hasPoster) {
       tavernPosterStage.hidden = false;
       tavernPosterStage.classList.remove('is-leaving');
@@ -1591,7 +1596,11 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (tavernContinueBtn) tavernContinueBtn.focus();
     } else {
-      if (tavernPosterStage) tavernPosterStage.hidden = true;
+      if (festiveFrameOverlay) {
+      festiveFrameOverlay.hidden = true;
+      festiveFrameOverlay.classList.remove('is-fading');
+    }
+    if (tavernPosterStage) tavernPosterStage.hidden = true;
       if (envelopeStage) envelopeStage.hidden = false;
       letterModal.hidden = false;
       syncBackgroundInert();
@@ -1665,10 +1674,13 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1050)
     );
 
-    // Pulse the site pink as the GIF heart finishes
+    // Pulse the site pink as the GIF heart finishes and fade out festive lights/garlands
     letterTimers.push(
       setTimeout(() => {
         triggerPinkPulse();
+        if (festiveFrameOverlay) {
+          festiveFrameOverlay.classList.add('is-fading');
+        }
         if (letterGifStage) {
           letterGifStage.classList.remove('is-visible');
           letterGifStage.classList.add('is-fading');
@@ -1679,6 +1691,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // Reveal the Playlist Card + Main Letter + BGM Player and start music
     letterTimers.push(
       setTimeout(() => {
+        if (festiveFrameOverlay) {
+          festiveFrameOverlay.hidden = true;
+          festiveFrameOverlay.classList.remove('is-fading');
+        }
         if (letterGifStage) {
           letterGifStage.hidden = true;
           letterGifStage.classList.remove('is-fading');
@@ -1724,6 +1740,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (letterGifStage) {
       letterGifStage.hidden = true;
       letterGifStage.classList.remove('is-visible', 'is-fading');
+    }
+    if (festiveFrameOverlay) {
+      festiveFrameOverlay.hidden = true;
+      festiveFrameOverlay.classList.remove('is-fading');
     }
     if (tavernPosterStage) tavernPosterStage.hidden = true;
     if (letterRevealLayout) letterRevealLayout.hidden = true;
