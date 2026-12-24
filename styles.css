@@ -4252,23 +4252,44 @@ model-viewer {
 }
 
 @media (max-width: 1020px) {
+  .letter-backdrop {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1rem 0.85rem 2.5rem;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
   .letter-reveal-layout {
     flex-direction: column;
-    align-items: center;
-    max-height: 90dvh;
-    overflow-y: auto;
-    padding: 0.25rem 0;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: min(580px, 100%);
+    max-height: none;
+    overflow: visible;
+    gap: 1rem;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .letter-card {
+    order: -1;
+    width: 100%;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .letter-playlist-panel,
   .letter-bgm-panel {
-    width: min(580px, 100%);
+    width: 100%;
+    padding: 1.25rem 1.15rem;
   }
 
-  .letter-card {
-    max-height: none;
-    overflow-y: visible;
-    order: -1;
+  .envelope-stage,
+  .letter-gif-stage,
+  .tavern-stage {
+    margin: auto;
   }
 }
 

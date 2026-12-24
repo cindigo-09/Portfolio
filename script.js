@@ -1315,6 +1315,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const letterGifStage = document.getElementById('letterGifStage');
   const letterGifImg = document.getElementById('letterGifImg');
   const tavernPosterStage = document.getElementById('tavernPosterStage');
+  const tavernBgmAudio = document.getElementById('tavernBgmAudio');
   const tavernBannerText = document.getElementById('tavernBannerText');
   const tavernPosterBody = document.getElementById('tavernPosterBody');
   const tavernContinueBtn = document.getElementById('tavernContinueBtn');
@@ -1548,9 +1549,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  const stopTavernBgm = () => {
+    if (!tavernBgmAudio) return;
+    tavernBgmAudio.pause();
+    try {
+      tavernBgmAudio.currentTime = 0;
+    } catch {}
+  };
+
   const openLetterModal = (note) => {
     if (!letterModal) return;
     clearLetterTimers();
+    stopTavernBgm();
     renderSecretNote(note);
 
     if (letterRevealLayout) letterRevealLayout.hidden = true;
@@ -1568,8 +1578,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasPoster = tavernPosterStage && tavernPosterBody && tavernPosterBody.innerHTML.trim().length > 0;
     if (hasPoster) {
       tavernPosterStage.hidden = false;
+      tavernPosterStage.classList.remove('is-leaving');
+      if (tavernContinueBtn) tavernContinueBtn.disabled = false;
       letterModal.hidden = false;
       syncBackgroundInert();
+      if (tavernBgmAudio) {
+        tavernBgmAudio.volume = 0.55;
+        try {
+          tavernBgmAudio.currentTime = 0;
+        } catch {}
+        tavernBgmAudio.play().catch(() => {});
+      }
       if (tavernContinueBtn) tavernContinueBtn.focus();
     } else {
       if (tavernPosterStage) tavernPosterStage.hidden = true;
@@ -1584,6 +1603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     tavernContinueBtn.addEventListener('click', () => {
       if (!tavernPosterStage || tavernContinueBtn.disabled) return;
       tavernContinueBtn.disabled = true;
+      stopTavernBgm();
       tavernPosterStage.classList.add('is-leaving');
       letterTimers.push(
         setTimeout(() => {
@@ -1679,6 +1699,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const closeLetterModal = () => {
     if (!letterModal || letterModal.hidden) return;
     clearLetterTimers();
+    stopTavernBgm();
     if (letterBgmAudio) {
       letterBgmAudio.pause();
       try {
