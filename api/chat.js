@@ -16,12 +16,10 @@ PROFILE
 - Languages spoken: Filipino (Fluent), English (Fluent), Cebuano (Native).
 - Interpersonal strengths: Teamwork, Communication (Written & Verbal), Adaptability, Problem-Solving, Attention to Detail.
 
-SKILLS (from resume)
-- Technical Languages: JavaScript, TypeScript, Dart, C++ (ESP32 / Arduino), Python, HTML/CSS, SQL.
-- Web & Mobile: Flutter, React, Vite, Node.js, Express, FastAPI, Tailwind CSS, Socket.IO, WebSockets.
-- Databases & Cloud: Supabase, PostgreSQL, TimescaleDB, SQLite, Redis, Render, Vercel.
-- IoT & Hardware: ESP32, DS18B20 Sensor, HX711 Load Cell, Bluetooth A2DP, mDNS, Captive Portal Wi-Fi.
-- QA, DevOps & AI: QA Testing (115+ Test Cases), API & Multiplayer Edge-Case Testing, Git/GitHub, GitHub Actions CI/CD, Docker, Google Gemini API, OpenRouter AI.
+SKILLS (core skills)
+- Languages, Web & Mobile: JavaScript & TypeScript, Dart & Flutter, C++ (ESP32 / Arduino), HTML/CSS & SQL, React & Vite, Node.js & Express.
+- Databases & Cloud: Supabase, PostgreSQL, TimescaleDB, Render, Vercel.
+- IoT, QA & DevOps: ESP32 (IoT & Hardware), QA Testing, Git / GitHub, GitHub Actions CI/CD.
 
 PROJECTS (mention Arlindo's exact role clearly)
 1. AquaGas Capstone (May–Dec 2026) — Role: QA Tester & Supporting Programmer.

@@ -2145,7 +2145,7 @@ p {
 
 .capabilities-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.3rem;
 }
 
@@ -2938,24 +2938,7 @@ p {
 
   .capabilities-grid,
   .readiness-grid,
-  .drawer-video-wrap {
-  width: 100%;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  background: #0b0e18;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
-}
-
-.drawer-video {
-  width: 100%;
-  max-height: 360px;
-  display: block;
-  object-fit: contain;
-  background: #0b0e18;
-}
-
-.drawer-gallery-grid {
+  .drawer-gallery-grid {
     grid-template-columns: 1fr;
   }
 
