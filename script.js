@@ -8,6 +8,12 @@ const ICON_ARROW_RIGHT = `
   </svg>
 `;
 
+const ICON_ARROW_LEFT = `
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M19 12H5M11 18l-6-6 6-6"></path>
+  </svg>
+`;
+
 const ICON_EXTERNAL = `
   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M9 7h8v8"></path>
@@ -272,12 +278,32 @@ function getFocusableElements(container) {
 function syncBackgroundInert() {
   const drawerEl = document.getElementById('caseDrawer');
   const lightboxEl = document.getElementById('lightbox');
-  const anyOpen = (drawerEl && !drawerEl.hidden) || (lightboxEl && !lightboxEl.hidden);
+  const letterEl = document.getElementById('letterModal');
+  const guideFabEl = document.getElementById('guideFab');
+  const guidePanelEl = document.getElementById('guidePanel');
+  const anyOpen =
+    (drawerEl && !drawerEl.hidden) ||
+    (lightboxEl && !lightboxEl.hidden) ||
+    (letterEl && !letterEl.hidden);
 
   PAGE_LANDMARKS.forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.inert = Boolean(anyOpen);
   });
+
+  if (anyOpen) {
+    if (guidePanelEl && !guidePanelEl.hidden) {
+      guidePanelEl.hidden = true;
+      if (guideFabEl) guideFabEl.setAttribute('aria-expanded', 'false');
+    }
+    if (guideFabEl) {
+      guideFabEl.inert = true;
+      guideFabEl.classList.add('is-hidden-behind');
+    }
+  } else if (guideFabEl) {
+    guideFabEl.inert = false;
+    guideFabEl.classList.remove('is-hidden-behind');
+  }
 
   if (drawerEl && !drawerEl.hidden) {
     drawerEl.inert = Boolean(lightboxEl && !lightboxEl.hidden);
@@ -718,6 +744,7 @@ function openCaseStudy(projectId, historyMode = 'push') {
   }
 
   const project = PROJECTS[index];
+  const prevProject = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
   const photos = getProjectPhotos(project.id);
   const wasHidden = drawer.hidden;
@@ -821,10 +848,16 @@ function openCaseStudy(projectId, historyMode = 'push') {
 
   drawerFoot.innerHTML = `
     <div class="drawer-foot-links">${links.join('')}</div>
-    <button class="btn btn-sm btn-ghost" type="button" data-open-case="${nextProject.id}" data-case-cycle="true">
-      <span>Next: ${escapeHtml(nextProject.title)}</span>
-      ${ICON_ARROW_RIGHT}
-    </button>
+    <div class="drawer-foot-nav">
+      <button class="btn btn-sm btn-ghost" type="button" data-open-case="${prevProject.id}" data-case-cycle="true" aria-label="Previous project: ${escapeHtml(prevProject.title)}" title="Previous: ${escapeHtml(prevProject.title)}">
+        ${ICON_ARROW_LEFT}
+        <span>Prev</span>
+      </button>
+      <button class="btn btn-sm btn-ghost" type="button" data-open-case="${nextProject.id}" data-case-cycle="true" aria-label="Next project: ${escapeHtml(nextProject.title)}" title="Next: ${escapeHtml(nextProject.title)}">
+        <span>Next</span>
+        ${ICON_ARROW_RIGHT}
+      </button>
+    </div>
   `;
 
   drawer.hidden = false;
@@ -1243,6 +1276,71 @@ document.addEventListener('DOMContentLoaded', () => {
   const guideForm = document.getElementById('guideForm');
   const guideInput = document.getElementById('guideInput');
   const guideSend = document.getElementById('guideSend');
+  const guideIntroOverlay = document.getElementById('guideIntroOverlay');
+  const guideIntroGif = document.getElementById('guideIntroGif');
+  const guideIntroSkip = document.getElementById('guideIntroSkip');
+  const letterModal = document.getElementById('letterModal');
+  const letterKicker = document.getElementById('letterKicker');
+  const letterTitle = document.getElementById('letterTitle');
+  const letterBody = document.getElementById('letterBody');
+  const letterClose = document.getElementById('letterClose');
+  const letterCloseBtn = document.getElementById('letterCloseBtn');
+
+  const renderSecretNote = (note) => {
+    if (!note || !letterBody) return;
+    if (letterKicker) letterKicker.textContent = note.kicker || '';
+    if (letterTitle) letterTitle.textContent = note.title || '';
+    const stanzaHtml = (lines, boldLast = 0) =>
+      `<div class="letter-stanza">${(Array.isArray(lines) ? lines : [])
+        .map((line, i, arr) =>
+          boldLast > 0 && i >= arr.length - boldLast
+            ? `<p><strong>${escapeHtml(line)}</strong></p>`
+            : `<p>${escapeHtml(line)}</p>`
+        )
+        .join('')}</div>`;
+    const closingHtml = (Array.isArray(note.closing) ? note.closing : [])
+      .map((line) => escapeHtml(line))
+      .join('<br />');
+    letterBody.innerHTML = [
+      note.salutation ? `<p class="letter-salutation">${escapeHtml(note.salutation)}</p>` : '',
+      note.p1 ? `<p class="letter-prose">${escapeHtml(note.p1)}</p>` : '',
+      note.leadin ? `<p class="letter-leadin"><strong>${escapeHtml(note.leadin)}</strong></p>` : '',
+      Array.isArray(note.stanza1) ? stanzaHtml(note.stanza1, 2) : '',
+      note.bridge ? `<p>${escapeHtml(note.bridge)}</p>` : '',
+      Array.isArray(note.stanza2) ? stanzaHtml(note.stanza2, 0) : '',
+      note.p2 ? `<p class="letter-prose">${escapeHtml(note.p2)}</p>` : '',
+      note.p3 ? `<p class="letter-prose">${escapeHtml(note.p3)}</p>` : '',
+      closingHtml ? `<p class="letter-closing">${closingHtml}</p>` : ''
+    ].join('');
+  };
+
+  const openLetterModal = (note) => {
+    if (!letterModal) return;
+    renderSecretNote(note);
+    letterModal.hidden = false;
+    syncBackgroundInert();
+    if (letterClose) letterClose.focus();
+  };
+
+  const closeLetterModal = () => {
+    if (!letterModal || letterModal.hidden) return;
+    letterModal.hidden = true;
+    syncBackgroundInert();
+    if (guideFab) guideFab.focus();
+  };
+
+  if (letterClose) letterClose.addEventListener('click', closeLetterModal);
+  if (letterCloseBtn) letterCloseBtn.addEventListener('click', closeLetterModal);
+  if (letterModal) {
+    letterModal.addEventListener('click', (event) => {
+      if (event.target === letterModal) closeLetterModal();
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && letterModal && !letterModal.hidden) {
+      closeLetterModal();
+    }
+  });
 
   if (guideFab && guidePanel && guideMessages && guideForm && guideInput && guideSend) {
     const guideHistory = [];
@@ -1310,10 +1408,62 @@ document.addEventListener('DOMContentLoaded', () => {
       return bubble;
     };
 
+    let introFadeTimer = null;
+    let introHoldTimer = null;
+
+    const finishGuideIntro = () => {
+      if (!guideIntroOverlay || guideIntroOverlay.hidden) return;
+      clearTimeout(introHoldTimer);
+      guideIntroOverlay.classList.remove('is-visible');
+      guideIntroOverlay.classList.add('is-fading');
+      clearTimeout(introFadeTimer);
+      introFadeTimer = setTimeout(() => {
+        guideIntroOverlay.hidden = true;
+        guideIntroOverlay.classList.remove('is-fading');
+        if (!guidePanel.hidden) guideInput.focus();
+      }, 820);
+    };
+
+    const playGuideIntro = () => {
+      if (!guideIntroOverlay || !guideIntroGif) {
+        guideInput.focus();
+        return;
+      }
+      clearTimeout(introFadeTimer);
+      clearTimeout(introHoldTimer);
+      guideIntroOverlay.classList.remove('is-fading', 'is-visible');
+      guideIntroOverlay.hidden = false;
+      // Restart GIF playback cleanly each time the panel opens
+      guideIntroGif.src = `assets/frieren.gif?t=${Date.now()}`;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          guideIntroOverlay.classList.add('is-visible');
+        });
+      });
+      introHoldTimer = setTimeout(finishGuideIntro, 2600);
+    };
+
+    if (guideIntroGif) {
+      guideIntroGif.addEventListener('error', finishGuideIntro);
+    }
+
+    if (guideIntroSkip) {
+      guideIntroSkip.addEventListener('click', finishGuideIntro);
+    }
+
     const setGuideOpen = (open) => {
       guidePanel.hidden = !open;
       guideFab.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) guideInput.focus();
+      if (open) {
+        playGuideIntro();
+      } else {
+        clearTimeout(introHoldTimer);
+        clearTimeout(introFadeTimer);
+        if (guideIntroOverlay) {
+          guideIntroOverlay.hidden = true;
+          guideIntroOverlay.classList.remove('is-fading', 'is-visible');
+        }
+      }
     };
 
     const sendGuideQuestion = async (rawText) => {
@@ -1358,6 +1508,9 @@ document.addEventListener('DOMContentLoaded', () => {
         appendGuideMsg('model', reply);
         guideHistory.push({ role: 'user', text });
         guideHistory.push({ role: 'model', text: reply });
+        if (data?.openNote) {
+          setTimeout(() => openLetterModal(data.openNote), 450);
+        }
       } catch {
         typingEl.remove();
         appendGuideMsg('model', 'Could not reach the AI guide right now. Please try again or email arlindo.mayoruc@gmail.com.');
