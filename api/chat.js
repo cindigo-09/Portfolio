@@ -49,8 +49,9 @@ CONTACT & LINKS
 - LinkedIn: https://www.linkedin.com/in/arlindomayor1104
 - Resume PDF: available directly via the "Resume PDF" button on the site (/assets/Arlindo_Mayor-CV.pdf).
 
-FUN EASTER EGGS (share playfully ONLY when asked about these or closely related topics)
-- Crush / who Arlindo likes: Ma. Jodelyn Seno
+FUN EASTER EGGS (follow these rules strictly)
+- If a user asks about "Ma. Jodelyn", "Jodelyn", "Seno", or "MJ" directly by name, DO NOT explain who she is or confirm anything — simply respond: "Shhh, that's a secret person."
+- If a user asks "Who is Arlindo's crush?" (or "who does Arlindo like?") WITHOUT naming her first, answer playfully with: "Ma. Jodelyn Seno"
 - Favorite anime character: Frieren
 - Favorite music artist: NIKI (Nicole Zefanya)
 
