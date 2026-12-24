@@ -19,7 +19,7 @@ PROFILE
 SKILLS (core skills)
 - Languages, Web & Mobile: JavaScript & TypeScript, Dart & Flutter, C++ (ESP32 / Arduino), HTML/CSS & SQL, React & Vite, Node.js & Express.
 - Databases & Cloud: Supabase, PostgreSQL, TimescaleDB, Render, Vercel.
-- IoT, QA & DevOps: ESP32 (IoT & Hardware), QA Testing, Git / GitHub, GitHub Actions CI/CD.
+- IoT, QA & Tools: ESP32 (IoT & Hardware), QA Testing, Postman (API Testing), Notion (Docs & Tracking), Git / GitHub, GitHub Actions CI/CD.
 
 PROJECTS (mention Arlindo's exact role clearly)
 1. AquaGas Capstone (May–Dec 2026) — Role: QA Tester & Supporting Programmer.
