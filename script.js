@@ -1288,6 +1288,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const guideFab = document.getElementById('guideFab');
   const guidePanel = document.getElementById('guidePanel');
   const guideClose = document.getElementById('guideClose');
+  const guideClear = document.getElementById('guideClear');
   const guideMessages = document.getElementById('guideMessages');
   const guideChips = document.getElementById('guideChips');
   const guideForm = document.getElementById('guideForm');
@@ -1297,11 +1298,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const guideIntroGif = document.getElementById('guideIntroGif');
   const guideIntroSkip = document.getElementById('guideIntroSkip');
   const letterModal = document.getElementById('letterModal');
+  const envelopeStage = document.getElementById('envelopeStage');
+  const letterGifStage = document.getElementById('letterGifStage');
+  const letterGifImg = document.getElementById('letterGifImg');
+  const letterCard = document.getElementById('letterCard');
   const letterKicker = document.getElementById('letterKicker');
   const letterTitle = document.getElementById('letterTitle');
   const letterBody = document.getElementById('letterBody');
   const letterClose = document.getElementById('letterClose');
   const letterCloseBtn = document.getElementById('letterCloseBtn');
+  let letterTimers = [];
+
+  const clearLetterTimers = () => {
+    letterTimers.forEach((id) => clearTimeout(id));
+    letterTimers = [];
+  };
 
   const renderSecretNote = (note) => {
     if (!note || !letterBody) return;
@@ -1333,18 +1344,93 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const openLetterModal = (note) => {
     if (!letterModal) return;
+    clearLetterTimers();
     renderSecretNote(note);
+
+    // Stage 1: Show sealed aged envelope first
+    if (letterCard) letterCard.hidden = true;
+    if (letterGifStage) {
+      letterGifStage.hidden = true;
+      letterGifStage.classList.remove('is-visible', 'is-fading');
+    }
+    if (envelopeStage) {
+      envelopeStage.hidden = false;
+      envelopeStage.disabled = false;
+      envelopeStage.classList.remove('is-opening', 'is-leaving');
+    }
+
     letterModal.hidden = false;
     syncBackgroundInert();
-    if (letterClose) letterClose.focus();
+    if (envelopeStage) envelopeStage.focus();
+  };
+
+  const revealEnvelopeSequence = () => {
+    if (!envelopeStage || envelopeStage.disabled) return;
+    envelopeStage.disabled = true;
+    clearLetterTimers();
+    envelopeStage.classList.add('is-opening');
+
+    // Stage 2: After flap opens, fade out envelope and show frieren-blow-kiss.gif
+    letterTimers.push(
+      setTimeout(() => {
+        envelopeStage.classList.add('is-leaving');
+      }, 650)
+    );
+
+    letterTimers.push(
+      setTimeout(() => {
+        envelopeStage.hidden = true;
+        envelopeStage.classList.remove('is-opening', 'is-leaving');
+        if (letterGifStage && letterGifImg) {
+          letterGifImg.src = `assets/frieren-blow-kiss.gif?t=${Date.now()}`;
+          letterGifStage.hidden = false;
+          letterGifStage.classList.remove('is-fading');
+          letterGifStage.classList.add('is-visible');
+        }
+      }, 1050)
+    );
+
+    // Stage 3: Fade out GIF and present the unfolded parchment letter
+    letterTimers.push(
+      setTimeout(() => {
+        if (letterGifStage) {
+          letterGifStage.classList.remove('is-visible');
+          letterGifStage.classList.add('is-fading');
+        }
+      }, 3350)
+    );
+
+    letterTimers.push(
+      setTimeout(() => {
+        if (letterGifStage) {
+          letterGifStage.hidden = true;
+          letterGifStage.classList.remove('is-fading');
+        }
+        if (letterCard) letterCard.hidden = false;
+        if (letterClose) letterClose.focus();
+      }, 3850)
+    );
   };
 
   const closeLetterModal = () => {
     if (!letterModal || letterModal.hidden) return;
+    clearLetterTimers();
     letterModal.hidden = true;
+    if (envelopeStage) {
+      envelopeStage.hidden = false;
+      envelopeStage.disabled = false;
+      envelopeStage.classList.remove('is-opening', 'is-leaving');
+    }
+    if (letterGifStage) {
+      letterGifStage.hidden = true;
+      letterGifStage.classList.remove('is-visible', 'is-fading');
+    }
+    if (letterCard) letterCard.hidden = true;
     syncBackgroundInert();
     if (guideFab) guideFab.focus();
   };
+
+  if (envelopeStage) envelopeStage.addEventListener('click', revealEnvelopeSequence);
 
   if (letterClose) letterClose.addEventListener('click', closeLetterModal);
   if (letterCloseBtn) letterCloseBtn.addEventListener('click', closeLetterModal);
@@ -1483,9 +1569,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
+    const clearGuideHistory = () => {
+      guideHistory.length = 0;
+      guideInput.value = '';
+      guideMessages.innerHTML =
+        '<div class="guide-msg guide-msg-bot"><p>Good day to you. I can tell you about Arlindo&rsquo;s projects, roles, skills, or how to reach him &mdash; no confidential secrets, of course.</p></div>';
+      guideInput.focus();
+    };
+
     const sendGuideQuestion = async (rawText) => {
       const text = String(rawText || '').trim();
       if (!text || guideBusy) return;
+
+      if (text.toLowerCase() === '/clear') {
+        clearGuideHistory();
+        return;
+      }
 
       guideBusy = true;
       guideSend.disabled = true;
@@ -1544,6 +1643,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (guideClose) {
       guideClose.addEventListener('click', () => setGuideOpen(false));
+    }
+
+    if (guideClear) {
+      guideClear.addEventListener('click', clearGuideHistory);
     }
 
     if (guideChips) {
