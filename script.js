@@ -8,6 +8,12 @@ const ICON_ARROW_RIGHT = `
   </svg>
 `;
 
+const ICON_ARROW_LEFT = `
+  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M19 12H5M11 18l-6-6 6-6"></path>
+  </svg>
+`;
+
 const ICON_EXTERNAL = `
   <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <path d="M7 17L17 7M9 7h8v8"></path>
@@ -39,7 +45,7 @@ const PROJECTS = [
     filters: ['qa', 'iot', 'ai-web'],
     codeLabel: 'AI-IoT · 115 QA cases',
     repoUrl: 'https://github.com/cindigo-09/AquaGas-CAPSTONE',
-    liveUrl: null,
+    liveUrl: 'https://aquagas-web.vercel.app/',
     liveLabel: 'Live website',
     summary:
       'AquaGas tracks organic waste conversion and live biogas telemetry from ESP32 sensors. A Python FastAPI service predicts methane yield and calculates waste collection routes.',
@@ -171,6 +177,48 @@ const PROJECTS = [
       'Chart.js',
       'Vercel'
     ]
+  },
+  {
+    id: 'cramrumble',
+    pinned: false,
+    title: 'CramRumble',
+    tagline: 'Multiplayer study quiz platform turning uploaded lecture notes into live room-code matches.',
+    category: 'AI · Multiplayer & QA',
+    role: 'QA Tester',
+    roleTone: 'qa',
+    filters: ['qa', 'ai-web'],
+    codeLabel: 'Gemini AI · Socket.IO QA',
+    repoUrl: 'https://github.com/antonialexis/cramrumble',
+    liveUrl: 'https://cramrumble.antonialexis.workers.dev/',
+    liveLabel: 'Live website',
+    summary:
+      'CramRumble converts uploaded PDF, DOCX, TXT, or pasted lecture notes into editable multiple-choice quizzes with Google Gemini Structured Outputs, playable in live 6-digit room-code sessions.',
+    highlights: [
+      'Tested all three game modes on the shared engine: Cram Mode (untimed study), Party Mode (streaks & power-ups), and Team Battle (2v2 to 4v4 relays).',
+      'Verified the end-to-end flow from PDF/DOCX upload and Gemini quiz parsing through a 4-player 2v2 match and Weak Topics reports.',
+      'Checked API and Socket.io test suites, live RoomManager state transitions, and player disconnect edge cases.'
+    ],
+    architecture:
+      'A React, Vite, and Tailwind CSS frontend communicates via Socket.io and HTTP with a Node.js, Express, and MongoDB backend. The server parses uploads with Multer, pdf-parse, and mammoth, calls Google Gemini Structured Outputs, and tracks live match state with RoomManager.',
+    roleDetails:
+      'I worked as a QA tester on CramRumble. I verified the API and Socket.io test suites, room sync, multiplayer disconnect recovery, Gemini quiz parser output, and Weak Topics reports.',
+    qaMatrix: [
+      { label: 'Upload & AI parser', detail: 'PDF, DOCX & TXT → Gemini Structured MCQs', status: 'Verified' },
+      { label: 'Game modes', detail: 'Cram, Party (streaks) & 2v2–4v4 Team Battle', status: 'Verified' },
+      { label: 'Live room sync', detail: '6-digit room codes & RoomManager transitions', status: 'Verified' },
+      { label: 'Failure & edge cases', detail: 'Mid-match disconnects, API & Socket.IO suites', status: 'Verified' }
+    ],
+    stack: [
+      'QA Testing',
+      'API & Socket.io Suites',
+      'Multiplayer Edge Cases',
+      'React',
+      'Vite',
+      'Tailwind CSS',
+      'Node.js / Express',
+      'MongoDB',
+      'Google Gemini API'
+    ]
   }
 ];
 
@@ -230,12 +278,32 @@ function getFocusableElements(container) {
 function syncBackgroundInert() {
   const drawerEl = document.getElementById('caseDrawer');
   const lightboxEl = document.getElementById('lightbox');
-  const anyOpen = (drawerEl && !drawerEl.hidden) || (lightboxEl && !lightboxEl.hidden);
+  const letterEl = document.getElementById('letterModal');
+  const guideFabEl = document.getElementById('guideFab');
+  const guidePanelEl = document.getElementById('guidePanel');
+  const anyOpen =
+    (drawerEl && !drawerEl.hidden) ||
+    (lightboxEl && !lightboxEl.hidden) ||
+    (letterEl && !letterEl.hidden);
 
   PAGE_LANDMARKS.forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.inert = Boolean(anyOpen);
   });
+
+  if (anyOpen) {
+    if (guidePanelEl && !guidePanelEl.hidden) {
+      guidePanelEl.hidden = true;
+      if (guideFabEl) guideFabEl.setAttribute('aria-expanded', 'false');
+    }
+    if (guideFabEl) {
+      guideFabEl.inert = true;
+      guideFabEl.classList.add('is-hidden-behind');
+    }
+  } else if (guideFabEl) {
+    guideFabEl.inert = false;
+    guideFabEl.classList.remove('is-hidden-behind');
+  }
 
   if (drawerEl && !drawerEl.hidden) {
     drawerEl.inert = Boolean(lightboxEl && !lightboxEl.hidden);
@@ -420,6 +488,14 @@ function renderPinnedCapstone(filter = currentFilter) {
               <span>Read case study</span>
               ${ICON_ARROW_RIGHT}
             </button>
+            ${
+              capstone.liveUrl
+                ? `<a class="btn btn-sm btn-secondary" href="${capstone.liveUrl}" target="_blank" rel="noopener noreferrer">
+              <span>${escapeHtml(capstone.liveLabel || 'Live website')}</span>
+              ${ICON_EXTERNAL}
+            </a>`
+                : ''
+            }
             <a class="btn btn-sm btn-secondary" href="${capstone.repoUrl}" target="_blank" rel="noopener noreferrer">
               <span>GitHub</span>
               ${ICON_EXTERNAL}
@@ -668,6 +744,7 @@ function openCaseStudy(projectId, historyMode = 'push') {
   }
 
   const project = PROJECTS[index];
+  const prevProject = PROJECTS[(index - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
   const photos = getProjectPhotos(project.id);
   const wasHidden = drawer.hidden;
@@ -771,10 +848,16 @@ function openCaseStudy(projectId, historyMode = 'push') {
 
   drawerFoot.innerHTML = `
     <div class="drawer-foot-links">${links.join('')}</div>
-    <button class="btn btn-sm btn-ghost" type="button" data-open-case="${nextProject.id}" data-case-cycle="true">
-      <span>Next: ${escapeHtml(nextProject.title)}</span>
-      ${ICON_ARROW_RIGHT}
-    </button>
+    <div class="drawer-foot-nav">
+      <button class="btn btn-sm btn-ghost" type="button" data-open-case="${prevProject.id}" data-case-cycle="true" aria-label="Previous project: ${escapeHtml(prevProject.title)}" title="Previous: ${escapeHtml(prevProject.title)}">
+        ${ICON_ARROW_LEFT}
+        <span>Prev</span>
+      </button>
+      <button class="btn btn-sm btn-ghost" type="button" data-open-case="${nextProject.id}" data-case-cycle="true" aria-label="Next project: ${escapeHtml(nextProject.title)}" title="Next: ${escapeHtml(nextProject.title)}">
+        <span>Next</span>
+        ${ICON_ARROW_RIGHT}
+      </button>
+    </div>
   `;
 
   drawer.hidden = false;
@@ -1183,4 +1266,287 @@ document.addEventListener('DOMContentLoaded', () => {
       closeMobileMenu(true);
     }
   });
+
+  // Frieren-inspired AI Portfolio Guide Chatbot
+  const guideFab = document.getElementById('guideFab');
+  const guidePanel = document.getElementById('guidePanel');
+  const guideClose = document.getElementById('guideClose');
+  const guideMessages = document.getElementById('guideMessages');
+  const guideChips = document.getElementById('guideChips');
+  const guideForm = document.getElementById('guideForm');
+  const guideInput = document.getElementById('guideInput');
+  const guideSend = document.getElementById('guideSend');
+  const guideIntroOverlay = document.getElementById('guideIntroOverlay');
+  const guideIntroGif = document.getElementById('guideIntroGif');
+  const guideIntroSkip = document.getElementById('guideIntroSkip');
+  const letterModal = document.getElementById('letterModal');
+  const letterKicker = document.getElementById('letterKicker');
+  const letterTitle = document.getElementById('letterTitle');
+  const letterBody = document.getElementById('letterBody');
+  const letterClose = document.getElementById('letterClose');
+  const letterCloseBtn = document.getElementById('letterCloseBtn');
+
+  const renderSecretNote = (note) => {
+    if (!note || !letterBody) return;
+    if (letterKicker) letterKicker.textContent = note.kicker || '';
+    if (letterTitle) letterTitle.textContent = note.title || '';
+    const stanzaHtml = (lines, boldLast = 0) =>
+      `<div class="letter-stanza">${(Array.isArray(lines) ? lines : [])
+        .map((line, i, arr) =>
+          boldLast > 0 && i >= arr.length - boldLast
+            ? `<p><strong>${escapeHtml(line)}</strong></p>`
+            : `<p>${escapeHtml(line)}</p>`
+        )
+        .join('')}</div>`;
+    const closingHtml = (Array.isArray(note.closing) ? note.closing : [])
+      .map((line) => escapeHtml(line))
+      .join('<br />');
+    letterBody.innerHTML = [
+      note.salutation ? `<p class="letter-salutation">${escapeHtml(note.salutation)}</p>` : '',
+      note.p1 ? `<p class="letter-prose">${escapeHtml(note.p1)}</p>` : '',
+      note.leadin ? `<p class="letter-leadin"><strong>${escapeHtml(note.leadin)}</strong></p>` : '',
+      Array.isArray(note.stanza1) ? stanzaHtml(note.stanza1, 2) : '',
+      note.bridge ? `<p>${escapeHtml(note.bridge)}</p>` : '',
+      Array.isArray(note.stanza2) ? stanzaHtml(note.stanza2, 0) : '',
+      note.p2 ? `<p class="letter-prose">${escapeHtml(note.p2)}</p>` : '',
+      note.p3 ? `<p class="letter-prose">${escapeHtml(note.p3)}</p>` : '',
+      closingHtml ? `<p class="letter-closing">${closingHtml}</p>` : ''
+    ].join('');
+  };
+
+  const openLetterModal = (note) => {
+    if (!letterModal) return;
+    renderSecretNote(note);
+    letterModal.hidden = false;
+    syncBackgroundInert();
+    if (letterClose) letterClose.focus();
+  };
+
+  const closeLetterModal = () => {
+    if (!letterModal || letterModal.hidden) return;
+    letterModal.hidden = true;
+    syncBackgroundInert();
+    if (guideFab) guideFab.focus();
+  };
+
+  if (letterClose) letterClose.addEventListener('click', closeLetterModal);
+  if (letterCloseBtn) letterCloseBtn.addEventListener('click', closeLetterModal);
+  if (letterModal) {
+    letterModal.addEventListener('click', (event) => {
+      if (event.target === letterModal) closeLetterModal();
+    });
+  }
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && letterModal && !letterModal.hidden) {
+      closeLetterModal();
+    }
+  });
+
+  if (guideFab && guidePanel && guideMessages && guideForm && guideInput && guideSend) {
+    const guideHistory = [];
+    let guideBusy = false;
+
+    const formatGuideInline = (raw) => {
+      let safe = escapeHtml(raw);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(
+        /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+      safe = safe.replace(
+        /(^|[\s(])(https?:\/\/[^\s<)]+)/g,
+        '$1<a href="$2" target="_blank" rel="noopener noreferrer">$2</a>'
+      );
+      return safe;
+    };
+
+    const formatGuideHtml = (raw) => {
+      const lines = String(raw || '').split(/\r?\n/);
+      const out = [];
+      let inList = false;
+
+      const closeList = () => {
+        if (inList) {
+          out.push('</ul>');
+          inList = false;
+        }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          continue;
+        }
+        const bulletMatch = /^[-*•]\s+(.*)$/.exec(trimmed);
+        if (bulletMatch) {
+          if (!inList) {
+            out.push('<ul class="guide-list">');
+            inList = true;
+          }
+          out.push(`<li>${formatGuideInline(bulletMatch[1])}</li>`);
+        } else {
+          closeList();
+          out.push(`<p>${formatGuideInline(trimmed)}</p>`);
+        }
+      }
+      closeList();
+      return out.join('');
+    };
+
+    const appendGuideMsg = (role, text) => {
+      const bubble = document.createElement('div');
+      bubble.className = `guide-msg ${role === 'user' ? 'guide-msg-user' : 'guide-msg-bot'}`;
+      if (role === 'user') {
+        const p = document.createElement('p');
+        p.textContent = text;
+        bubble.appendChild(p);
+      } else {
+        bubble.innerHTML = formatGuideHtml(text);
+      }
+      guideMessages.appendChild(bubble);
+      guideMessages.scrollTop = guideMessages.scrollHeight;
+      return bubble;
+    };
+
+    let introFadeTimer = null;
+    let introHoldTimer = null;
+
+    const finishGuideIntro = () => {
+      if (!guideIntroOverlay || guideIntroOverlay.hidden) return;
+      clearTimeout(introHoldTimer);
+      guideIntroOverlay.classList.remove('is-visible');
+      guideIntroOverlay.classList.add('is-fading');
+      clearTimeout(introFadeTimer);
+      introFadeTimer = setTimeout(() => {
+        guideIntroOverlay.hidden = true;
+        guideIntroOverlay.classList.remove('is-fading');
+        if (!guidePanel.hidden) guideInput.focus();
+      }, 820);
+    };
+
+    const playGuideIntro = () => {
+      if (!guideIntroOverlay || !guideIntroGif) {
+        guideInput.focus();
+        return;
+      }
+      clearTimeout(introFadeTimer);
+      clearTimeout(introHoldTimer);
+      guideIntroOverlay.classList.remove('is-fading', 'is-visible');
+      guideIntroOverlay.hidden = false;
+      // Restart GIF playback cleanly each time the panel opens
+      guideIntroGif.src = `assets/frieren.gif?t=${Date.now()}`;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          guideIntroOverlay.classList.add('is-visible');
+        });
+      });
+      introHoldTimer = setTimeout(finishGuideIntro, 2600);
+    };
+
+    if (guideIntroGif) {
+      guideIntroGif.addEventListener('error', finishGuideIntro);
+    }
+
+    if (guideIntroSkip) {
+      guideIntroSkip.addEventListener('click', finishGuideIntro);
+    }
+
+    const setGuideOpen = (open) => {
+      guidePanel.hidden = !open;
+      guideFab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        playGuideIntro();
+      } else {
+        clearTimeout(introHoldTimer);
+        clearTimeout(introFadeTimer);
+        if (guideIntroOverlay) {
+          guideIntroOverlay.hidden = true;
+          guideIntroOverlay.classList.remove('is-fading', 'is-visible');
+        }
+      }
+    };
+
+    const sendGuideQuestion = async (rawText) => {
+      const text = String(rawText || '').trim();
+      if (!text || guideBusy) return;
+
+      guideBusy = true;
+      guideSend.disabled = true;
+      guideInput.value = '';
+      appendGuideMsg('user', text);
+
+      const typingEl = document.createElement('div');
+      typingEl.className = 'guide-msg guide-msg-bot guide-typing';
+      typingEl.setAttribute('aria-label', 'Thinking');
+      typingEl.innerHTML = '<span></span><span></span><span></span>';
+      guideMessages.appendChild(typingEl);
+      guideMessages.scrollTop = guideMessages.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: guideHistory.slice(-6) })
+        });
+        typingEl.remove();
+
+        if (res.status === 404) {
+          appendGuideMsg(
+            'model',
+            'The AI endpoint (/api/chat) only runs once deployed on Vercel (or locally via `npx vercel dev`). In the meantime, feel free to explore the projects or email arlindo.mayoruc@gmail.com!'
+          );
+          return;
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          appendGuideMsg('model', data?.error || 'Sorry, the grimoire hit a snag. Please try again in a moment.');
+          return;
+        }
+
+        const reply = data?.reply || 'I could not find an answer for that.';
+        appendGuideMsg('model', reply);
+        guideHistory.push({ role: 'user', text });
+        guideHistory.push({ role: 'model', text: reply });
+        if (data?.openNote) {
+          setTimeout(() => openLetterModal(data.openNote), 450);
+        }
+      } catch {
+        typingEl.remove();
+        appendGuideMsg('model', 'Could not reach the AI guide right now. Please try again or email arlindo.mayoruc@gmail.com.');
+      } finally {
+        guideBusy = false;
+        guideSend.disabled = false;
+        guideInput.focus();
+      }
+    };
+
+    guideFab.addEventListener('click', () => {
+      setGuideOpen(guidePanel.hidden);
+    });
+
+    if (guideClose) {
+      guideClose.addEventListener('click', () => setGuideOpen(false));
+    }
+
+    if (guideChips) {
+      guideChips.addEventListener('click', (event) => {
+        const chip = event.target.closest('[data-guide-prompt]');
+        if (!chip) return;
+        sendGuideQuestion(chip.getAttribute('data-guide-prompt'));
+      });
+    }
+
+    guideForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendGuideQuestion(guideInput.value);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !guidePanel.hidden) {
+        setGuideOpen(false);
+        guideFab.focus();
+      }
+    });
+  }
 });
